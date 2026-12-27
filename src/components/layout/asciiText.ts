@@ -109,7 +109,8 @@ function drawWord(ctx: CanvasRenderingContext2D, word: Word, progress: number) {
  * Plays the on-screen text of `root` forming from, or dissolving into, ASCII.
  * Everything is painted on `canvas` while the real text is hidden with CSS, so the
  * DOM React owns, the layout and what screen readers see never change.
- * Returns a function that stops the animation and shows the real text.
+ * Dissolved text stays hidden until the returned function is called, which stops the
+ * animation and shows the real text.
  */
 export function animateAsciiText(
   root: HTMLElement,
@@ -121,22 +122,26 @@ export function animateAsciiText(
   const ctx = canvas.getContext('2d');
   const startScroll = window.scrollY;
   let frame = 0;
-  let stopped = false;
+  let ended = false;
 
   root.classList.add('ascii-text-hidden');
 
-  const stop = () => {
-    if (stopped) return;
-    stopped = true;
+  const end = () => {
+    if (ended) return;
+    ended = true;
     cancelAnimationFrame(frame);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', finish);
-    root.classList.remove('ascii-text-hidden');
     canvas.style.display = 'none';
   };
+  const stop = () => {
+    end();
+    root.classList.remove('ascii-text-hidden');
+  };
   const finish = () => {
-    if (stopped) return;
-    stop();
+    if (ended) return;
+    if (direction === 'form') stop();
+    else end();
     onDone?.();
   };
   // Only on-screen words are painted, so moving away shows the real text at once.
@@ -145,7 +150,7 @@ export function animateAsciiText(
   };
 
   const start = () => {
-    if (stopped) return;
+    if (ended) return;
     if (!ctx) {
       finish();
       return;

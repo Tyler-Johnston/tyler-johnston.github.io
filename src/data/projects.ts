@@ -9,84 +9,36 @@ export interface Project {
   imageUrl?: string;
   imagePosition?: string;
   projectUrl?: string;
+  liveUrl?: string;
   techStack: string[];
   category: ProjectCategory;
   featured?: boolean;
   archived?: boolean;
 }
 
-export interface FlagshipProject {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  imageUrl: string;
-  imagePosition?: string;
-  techStack: string[];
-  achievements: string[];
-  cta: { label: string; href: string; variant: 'filled' | 'outline' | 'light' }[];
-}
-
-export const flagshipProjects: FlagshipProject[] = [
+export const projects: Project[] = [
   {
     id: 'flashcard-dungeon',
     title: 'Flashcard Dungeon',
-    subtitle: 'Angular 17+ / TypeScript / Supabase',
     description:
-      'A full-stack, general-purpose study app that pairs FSRS-6 spaced repetition with unlockable characters, a monster bestiary, deck notes, and multiple study modes.',
+      'A study app that pairs spaced repetition with RPG combat, syncs across devices and works offline.',
     imageUrl: fdDecksHome,
     imagePosition: 'top',
-    techStack: ['Angular', 'TypeScript', 'IndexedDB', 'Supabase', 'PostgreSQL'],
-    achievements: [
-      'Row-level security scoping every table by user, with purchase writes routed through server-side functions only',
-      'Real-time sync across every device, layered on an offline-first IndexedDB core',
-      'FSRS-6 scheduling with a randomized retrieval study built in for my NOVA IMS MSc thesis',
-      'Full test suite spanning app and database logic, run in CI behind hardened security headers',
-    ],
-    cta: [
-      { label: 'View Project', href: '/projects/flashcard-dungeon', variant: 'filled' },
-      { label: 'Live Site', href: 'https://flashcarddungeon.com/', variant: 'outline' },
-    ],
+    projectUrl: '/projects/flashcard-dungeon',
+    liveUrl: 'https://flashcarddungeon.com/',
+    techStack: ['Angular', 'TypeScript', 'IndexedDB', 'Supabase'],
+    category: 'webDev',
+    featured: true,
   },
   {
     id: 'parallax-poker',
     title: 'Parallax Poker',
-    subtitle: 'C# / Godot 4',
     description:
-      'A character-driven poker roguelite with a rules-correct Texas Hold\'em engine, personality-driven AI, and Monte Carlo balance testing.',
-    imageUrl: ppKing,
-    techStack: ['C#', 'Godot 4', 'Python', 'Pandas'],
-    achievements: [
-      'Rules-correct Hold\'em engine covering all-ins, raise reopening, and uncalled chip refunds',
-      '15+ AI behavior parameters with equity, draw, board texture, and tilt logic',
-      '288,000-hand Monte Carlo balancing pipeline used to tune opponent difficulty',
-    ],
-    cta: [{ label: 'View Project', href: '/projects/parallax-poker', variant: 'filled' }],
-  },
-];
-
-export const projects: Project[] = [
-  {
-    id: 'parallax-poker',
-    title: 'Parallax Poker',
-    description:
-      'A C# / Godot 4 poker roguelite with a rules-correct Hold\'em engine, AI decision logic, and Monte Carlo balance testing.',
+      'A poker roguelite with a rules-correct Hold\'em engine and AI opponents balanced over 288,000 simulated hands.',
     imageUrl: ppKing,
     projectUrl: '/projects/parallax-poker',
     techStack: ['C#', 'Godot 4', 'Python', 'Pandas'],
     category: 'gameDev',
-    featured: true,
-  },
-  {
-    id: 'flashcard-dungeon',
-    title: 'Flashcard Dungeon',
-    description:
-      'A full-stack study app pairing FSRS-6 spaced repetition with unlockable characters, a monster bestiary, deck notes, and multiple study modes.',
-    imageUrl: fdDecksHome,
-    imagePosition: 'top',
-    projectUrl: '/projects/flashcard-dungeon',
-    techStack: ['Angular', 'TypeScript', 'IndexedDB', 'Supabase'],
-    category: 'webDev',
     featured: true,
   },
   {

@@ -22,17 +22,13 @@ export function Experience() {
   const location = useLocation();
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
+  // PageTransition opens the page at the linked role; point it out briefly.
   useEffect(() => {
     const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
     if (!scrollTo) return;
-    const el = document.getElementById(scrollTo);
-    if (el) {
-      setTimeout(() => {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setHighlightedId(scrollTo);
-        setTimeout(() => setHighlightedId(null), 1800);
-      }, 100);
-    }
+    setHighlightedId(scrollTo);
+    const timer = setTimeout(() => setHighlightedId(null), 1800);
+    return () => clearTimeout(timer);
   }, [location.state]);
 
   return (
@@ -49,7 +45,7 @@ export function Experience() {
             key={role.id}
             id={role.id}
             mb={i < roles.length - 1 ? 'xl' : 0}
-            style={{ display: 'flex' }}
+            style={{ display: 'flex', scrollMarginTop: 96 }}
           >
             {/* Icon centered on its card, with a line on each side joining it to its neighbors.
                 Hidden on phones, where the cards need the full width. */}
@@ -74,7 +70,7 @@ export function Experience() {
 
             <Card
               ml={{ base: 0, sm: 'md' }}
-              className={highlightedId === role.id ? 'role-highlighted' : undefined}
+              className={highlightedId === role.id ? 'role-card role-highlighted' : 'role-card'}
               style={{
                 flex: 1,
                 minWidth: 0,

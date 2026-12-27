@@ -1,25 +1,14 @@
-import { Card, Image, Text, Group, Stack, Anchor, Badge } from '@mantine/core';
-import { IconBriefcase, IconExternalLink } from '@tabler/icons-react';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { Card, Image, Text, Group, Stack } from '@mantine/core';
 import { Project } from '../../data/projects';
-import { TechBadge } from './TechBadge';
+import { TextLink } from './TextLink';
 
 interface ProjectCardProps {
   project: Project;
+  /** Taller image for the home page, where every project shown is a featured one. */
+  large?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const navigate = useNavigate();
-  const isExperienceLink = project.projectUrl?.startsWith('experience:');
-  const isInternal = project.projectUrl?.startsWith('/');
-
-  function handleExperienceClick(e: React.MouseEvent) {
-    e.preventDefault();
-    const scrollTo = project.projectUrl?.split(':')[1];
-    navigate('/experience', { state: { scrollTo } });
-  }
-
+export function ProjectCard({ project, large = false }: ProjectCardProps) {
   return (
     <Card
       h="100%"
@@ -32,72 +21,40 @@ export function ProjectCard({ project }: ProjectCardProps) {
       className="project-card"
     >
       {project.imageUrl && (
-        <Card.Section style={{ position: 'relative' }}>
+        <Card.Section>
           <Image
             src={project.imageUrl}
-            height={180}
+            h={large ? { base: 210, sm: 240, md: 310 } : 180}
             alt={project.title}
             fallbackSrc="https://placehold.co/400x180/181c26/3e7cb1?text=Project"
             style={{ objectPosition: project.imagePosition ?? 'center' }}
           />
-          {project.featured && (
-            <Badge
-              size="xs"
-              variant="filled"
-              color="accent"
-              style={{ position: 'absolute', top: 12, left: 12 }}
-            >
-              Featured
-            </Badge>
-          )}
         </Card.Section>
       )}
 
       <Stack gap="sm" mt="md" style={{ flex: 1 }}>
-        <Text className="mono-title" size="md" lh={1.3}>
-          {project.title}
-        </Text>
-        <Text size="sm" c="dimmed" lh={1.65} style={{ flex: 1 }}>
+        <Group justify="space-between" align="baseline" gap="xs" wrap="nowrap">
+          <Text className="mono-title" size={large ? 'xl' : 'md'} lh={1.3}>
+            {project.title}
+          </Text>
+          {project.featured && !large && (
+            <Text size="xs" c="dimmed">
+              Featured
+            </Text>
+          )}
+        </Group>
+        <Text size={large ? 'md' : 'sm'} c="dimmed" lh={1.65} style={{ flex: 1 }}>
           {project.description}
         </Text>
-        <Group gap={6} wrap="wrap">
+        <Group component="ul" className="tech-list" gap="4px 14px">
           {project.techStack.map((tech) => (
-            <TechBadge key={tech} label={tech} size="xs" />
+            <li key={tech}>{tech}</li>
           ))}
         </Group>
-        {project.projectUrl &&
-          (isExperienceLink ? (
-            <Anchor
-              href={undefined}
-              onClick={handleExperienceClick}
-              size="sm"
-              c="accent"
-              style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}
-            >
-              View in Experience <IconBriefcase size={14} />
-            </Anchor>
-          ) : isInternal ? (
-            <Anchor
-              component={Link}
-              to={project.projectUrl}
-              size="sm"
-              c="accent"
-              style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}
-            >
-              View Project <IconExternalLink size={14} />
-            </Anchor>
-          ) : (
-            <Anchor
-              href={project.projectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="sm"
-              c="accent"
-              style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}
-            >
-              View Project <IconExternalLink size={14} />
-            </Anchor>
-          ))}
+        <Group gap="lg" mt={4}>
+          {project.projectUrl && <TextLink to={project.projectUrl}>View project</TextLink>}
+          {project.liveUrl && <TextLink to={project.liveUrl}>Live site</TextLink>}
+        </Group>
       </Stack>
     </Card>
   );

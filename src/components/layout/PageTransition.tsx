@@ -19,32 +19,23 @@ interface PageTransitionProps {
  */
 export function PageTransition({ children }: PageTransitionProps) {
   const location = useLocation();
-  const [shown, setShown] = useState(location);
+  // `visit` counts page changes, so returning to the same path still plays the entrance.
+  const [shown, setShown] = useState({ location, visit: 0 });
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stopRef = useRef<() => void>();
+  const latestRef = useRef(location);
+  const stopLeaveRef = useRef<() => void>();
+  const stopEnterRef = useRef<() => void>();
 
-  // Leave: keep the old page up until its text has dissolved.
+  // Enter: position the new page and form its text. Runs before the leave
+  // effect so a click made while this page was rendering can start a fresh leave.
   useLayoutEffect(() => {
-    if (location === shown) return;
-    const page = pageRef.current;
-    const canvas = canvasRef.current;
-    if (location.pathname === shown.pathname || !page || !canvas || prefersReducedMotion()) {
-      setShown(location);
-      return;
-    }
-    stopRef.current?.();
-    const fade = page.animate({ opacity: [1, 0] }, { duration: LEAVE_MS, easing: 'ease-in', fill: 'forwards' });
-    const stopText = animateAsciiText(page, canvas, 'dissolve', LEAVE_MS, () => setShown(location));
-    return () => {
-      stopText();
-      fade.cancel();
-    };
-  }, [location, shown]);
-
-  // Enter: start the new page at the top and form its text.
-  useLayoutEffect(() => {
+    stopLeaveRef.current?.();
+    stopLeaveRef.current = undefined;
     window.scrollTo({ top: 0, behavior: 'instant' });
+    // A link can ask to open the new page at one of its sections.
+    const target = (latestRef.current.state as { scrollTo?: string } | null)?.scrollTo;
+    if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant', block: 'start' });
     const page = pageRef.current;
     const canvas = canvasRef.current;
     if (!page || !canvas || prefersReducedMotion()) return;
@@ -54,13 +45,47 @@ export function PageTransition({ children }: PageTransitionProps) {
       stopText();
       fade.cancel();
     };
-    stopRef.current = stop;
+    stopEnterRef.current = stop;
     return stop;
-  }, [shown.pathname]);
+  }, [shown.visit]);
+
+  // Leave: dissolve the old page, then keep it hidden until the new one replaces it.
+  useLayoutEffect(() => {
+    latestRef.current = location;
+    // A leave already under way lands on the latest location instead of restarting.
+    if (location === shown.location || stopLeaveRef.current) return;
+    if (location.pathname === shown.location.pathname) {
+      setShown((current) => ({ ...current, location }));
+      return;
+    }
+    const showLatest = () =>
+      setShown((current) => ({ location: latestRef.current, visit: current.visit + 1 }));
+    const page = pageRef.current;
+    const canvas = canvasRef.current;
+    if (!page || !canvas || prefersReducedMotion()) {
+      showLatest();
+      return;
+    }
+    // Pick up from the current opacity if the page was still fading in.
+    const opacity = Number(getComputedStyle(page).opacity);
+    stopEnterRef.current?.();
+    const fade = page.animate(
+      { opacity: [opacity, 0] },
+      { duration: LEAVE_MS, easing: 'ease-in', fill: 'forwards' }
+    );
+    const stopText = animateAsciiText(page, canvas, 'dissolve', LEAVE_MS, () => {
+      fade.finish();
+      showLatest();
+    });
+    stopLeaveRef.current = () => {
+      stopText();
+      fade.cancel();
+    };
+  }, [location, shown]);
 
   return (
     <>
-      <div ref={pageRef}>{children(shown)}</div>
+      <div ref={pageRef}>{children(shown.location)}</div>
       <canvas ref={canvasRef} className="ascii-text-canvas" aria-hidden="true" />
     </>
   );

@@ -11,31 +11,15 @@ import {
 } from '@mantine/core';
 import { IconArrowRight, IconMail } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
-import { flagshipProjects } from '../data/projects';
-import { FlagshipCard } from '../components/ui/FlagshipCard';
+import { roles } from '../data/experience';
+import { projects } from '../data/projects';
+import { ProjectCard } from '../components/ui/ProjectCard';
+import { TextLink } from '../components/ui/TextLink';
 import { headshot } from '../data/imageAssets';
 
-const quickFacts = [
-  { label: 'Currently', value: 'Associate Back-End Engineer' },
-  { label: 'Based in', value: 'Porto, Portugal' },
-  { label: 'Studying', value: 'MSc Information Management, NOVA IMS' },
-  { label: 'Language', value: 'Portuguese B1' },
-];
-
-const focusAreas = [
-  {
-    title: 'Software people rely on',
-    detail: 'Full-stack systems, APIs, data flows, and the testing needed to ship them.',
-  },
-  {
-    title: 'Tools that make data clearer',
-    detail: 'Dashboards, analysis workflows, and decision-support tools built from messy real-world data.',
-  },
-  {
-    title: 'Interactive systems with depth',
-    detail: 'Games, simulations, and learning tools where rules, feedback, and progression matter.',
-  },
-];
+const quickFacts = ['Porto, Portugal', 'MSc, NOVA IMS (Jul 2027)', 'AWS Certified', 'Portuguese B1'];
+const featuredProjects = projects.filter((project) => project.featured);
+const recentRoles = roles.slice(0, 3);
 
 export function Landing() {
   return (
@@ -136,85 +120,44 @@ export function Landing() {
             </div>
           </Box>
 
-          <Box
-            className="landing-facts"
-            mt={44}
-            pt={24}
-            style={{
-              borderTop: '1px solid var(--line)',
-            }}
-          >
-            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={{ base: 0, sm: 24 }}>
-              {quickFacts.map((fact) => (
-                <Box
-                  className="landing-fact"
-                  key={fact.label}
-                >
-                  <Text size="sm" c="dimmed">
-                    {fact.label}
-                  </Text>
-                  <Text className="mono-title" size="md" mt={6}>
-                    {fact.value}
-                  </Text>
-                </Box>
-              ))}
-            </SimpleGrid>
-          </Box>
+          <ul className="landing-facts" aria-label="Quick facts">
+            {quickFacts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
         </Container>
       </Box>
 
-      <Container size="lg" py={64}>
-        <Title order={2} mb={32} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.2rem)' }}>
-          Featured projects
-        </Title>
-
-        <Stack gap="xl">
-          {flagshipProjects.map((project, i) => (
-            <FlagshipCard key={project.id} project={project} reverse={i % 2 !== 0} />
+      <Container size="lg" component="section" pb={{ base: 72, md: 96 }}>
+        <div className="section-heading">
+          <Title order={2}>Featured projects</Title>
+          <TextLink to="/projects">All projects</TextLink>
+        </div>
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} large />
           ))}
-        </Stack>
-
-        <Group justify="center" mt={48}>
-          <Button
-            component={Link}
-            to="/projects"
-            variant="outline"
-            rightSection={<IconArrowRight size={16} />}
-          >
-            See All Projects
-          </Button>
-        </Group>
+        </SimpleGrid>
       </Container>
 
-      <Box py={64}>
-        <Container size="lg">
-          <Title order={2} mb={40} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.3rem)' }}>
-            What I build
-          </Title>
-
-          <Stack gap={0}>
-            {focusAreas.map((area, i) => (
-              <Box
-                key={area.title}
-                py={22}
-                style={{
-                  borderTop: i === 0 ? '1px solid var(--line)' : undefined,
-                  borderBottom: '1px solid var(--line)',
-                }}
-              >
-                <Group align="flex-start" gap={28} wrap="wrap">
-                  <Text className="mono-title" style={{ minWidth: 240, fontSize: 'clamp(1.15rem, 2vw, 1.35rem)', lineHeight: 1.25 }}>
-                    {area.title}
-                  </Text>
-                  <Text size="md" c="dimmed" lh={1.7}>
-                    {area.detail}
-                  </Text>
-                </Group>
-              </Box>
-            ))}
-          </Stack>
-        </Container>
-      </Box>
+      <Container size="lg" component="section" pb={{ base: 24, md: 48 }}>
+        <div className="section-heading">
+          <Title order={2}>Experience</Title>
+          <TextLink to="/experience">Full experience</TextLink>
+        </div>
+        <ul className="role-list">
+          {recentRoles.map((role) => (
+            <li key={role.id}>
+              <Link to="/experience" state={{ scrollTo: role.id }} className="role-row">
+                <span className="role-row-period">{role.period}</span>
+                <span className="mono-title">{role.title}</span>
+                <span className="role-row-org">{role.organization}</span>
+                <IconArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </Box>
   );
 }
