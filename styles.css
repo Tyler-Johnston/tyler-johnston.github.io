@@ -1,21 +1,27 @@
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
-@import '@fontsource/ibm-plex-sans/700.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/instrument-sans/700.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
 
 :root {
-  --ink: #13161a;
-  --surface: #1b1f25;
-  --surface-raised: #232830;
-  --line: #2b303a;
-  --line-strong: #3c4350;
-  --text: #e7e4dd;
-  --text-dim: #8e949c;
+  --ink: #10131a;
+  --surface: #181c26;
+  --surface-raised: #222836;
+  --line: #343b4a;
+  --line-strong: #5b6478;
+  --text: #e8eaf0;
+  --text-dim: #a0a8b8;
   --accent: #3e7cb1;
   --accent-hover: #4c8fc7;
   --accent-soft: rgba(62, 124, 177, 0.12);
+  --highlight: #f2b872;
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-body: var(--ink);
+  --mantine-color-dimmed: var(--text-dim);
 }
 
 *,
@@ -43,11 +49,44 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--text);
   background: var(--ink);
+}
+
+h1,
+h2,
+h3,
+.mono-title {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* The one size for every page's main heading. */
+.page-title.page-title {
+  font-size: clamp(2.25rem, 6.6vw, 6rem);
+  line-height: 1.02;
+}
+
+/* Page transition: the real text is hidden while its ASCII version is painted
+   on the canvas above it. See components/layout/PageTransition.tsx. */
+.ascii-text-hidden {
+  -webkit-text-fill-color: transparent;
+}
+
+.ascii-text-canvas {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+}
+
+.mono-title {
+  font-family: var(--mantine-font-family-headings);
+  font-weight: 500;
 }
 
 main {
@@ -64,6 +103,43 @@ a {
   color: var(--accent);
 }
 
+/* Shared look for every button: theme.ts adds this class to all Mantine Buttons,
+   and the project filters use it directly. Outlined by default, solid when
+   primary or selected, amber on hover. The doubled class outranks Mantine's own
+   button styles. */
+.site-button.site-button {
+  --site-button-bg: var(--ink);
+  --site-button-border: var(--line-strong);
+  --site-button-text: var(--text);
+
+  border: 1px solid var(--site-button-border);
+  background: var(--site-button-bg);
+  color: var(--site-button-text);
+  font-family: var(--mantine-font-family-monospace);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-button.site-button:hover {
+  --site-button-bg: var(--highlight);
+  --site-button-border: var(--highlight);
+  --site-button-text: var(--ink);
+}
+
+.site-button.site-button:is([data-variant='filled'], .mantine-Button-root:not([data-variant])):not(:hover),
+.site-button.site-button[aria-selected='true'] {
+  --site-button-bg: var(--text);
+  --site-button-border: var(--text);
+  --site-button-text: var(--ink);
+}
+
+.site-button:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 4px;
+}
+
 .project-card {
   transition: border-color 0.15s ease;
 }
@@ -77,83 +153,29 @@ a {
   border-color: var(--line-strong) !important;
 }
 
-.projects-tabs-list {
-  flex-wrap: nowrap;
+.projects-tabs {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  width: max-content;
-  min-width: 100%;
-  border-bottom: 0 !important;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-snap-type: x proximity;
-}
-
-.projects-tabs-list::-webkit-scrollbar {
-  display: none;
-}
-
-.projects-tabs-list::before {
-  content: none !important;
+  margin-bottom: 32px;
 }
 
 .projects-tab {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  scroll-snap-align: start;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
 }
 
-.projects-tabs-shell {
-  position: relative;
-  padding-bottom: 8px;
-}
-
-.projects-tabs-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.projects-tabs-shell::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--line);
-}
-
-.projects-tabs-scroll {
-  min-width: 0;
-  flex: 1 1 auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding-bottom: 0;
-}
-
-.projects-tabs-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.projects-tabs-shell::after {
-  content: '';
+.ascii-terrain {
   position: absolute;
   top: 0;
-  bottom: 8px;
-  right: 78px;
-  width: 44px;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: clamp(680px, 100vh, 980px);
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--surface));
-}
-
-.projects-archive-tab-list {
-  flex: 0 0 auto;
-  border-bottom: 0 !important;
-}
-
-.projects-archive-tab-list::before {
-  content: none !important;
+  -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 62%, transparent);
+  mask-image: linear-gradient(transparent, #000 130px, #000 62%, transparent);
 }
 
 .landing-hero-image-mobile {
@@ -209,9 +231,9 @@ a {
   width: 32px;
   height: 32px;
   place-items: center;
-  border: 1px solid rgba(231, 228, 221, 0.38);
+  border: 1px solid rgba(232, 234, 240, 0.38);
   border-radius: 50%;
-  background: rgba(19, 22, 26, 0.82);
+  background: rgba(16, 19, 26, 0.82);
   color: var(--text);
   opacity: 0;
   transform: translateY(3px);
@@ -245,6 +267,12 @@ a {
 
   .project-screenshot-grid--center-last-single > :last-child {
     grid-column: 2;
+  }
+}
+
+@media (min-width: 62em) {
+  .projects-tab-archive {
+    margin-left: auto;
   }
 }
 
@@ -304,14 +332,12 @@ a {
   }
 
   .landing-hero-title {
-    font-size: clamp(2rem, 8vw, 2.75rem) !important;
-    line-height: 1.04 !important;
-    letter-spacing: -0.03em !important;
+    font-size: clamp(1.75rem, 7.6vw, 2.75rem) !important;
+    line-height: 1.1 !important;
   }
 
   .landing-hero-image-desktop {
     padding: 10px !important;
-    border-radius: 6px !important;
   }
 
   .landing-hero-image-mobile {
@@ -387,43 +413,6 @@ a {
     padding-left: 0 !important;
   }
 
-  .projects-tabs-list {
-    padding-bottom: 4px;
-  }
-
-  .projects-tabs-row {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    scroll-snap-type: x proximity;
-  }
-
-  .projects-tabs-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .projects-tabs-scroll {
-    flex: 0 0 auto;
-    overflow: visible;
-  }
-
-  .projects-tabs-list {
-    min-width: max-content;
-  }
-
-  .projects-archive-tab-list {
-    scroll-snap-align: start;
-  }
-
-  .projects-tab {
-    min-height: 42px;
-    padding-inline: 14px;
-  }
-
-  .projects-tabs-shell::after {
-    display: none;
-  }
-
   .case-proof-item {
     border-right: none !important;
     display: block;
@@ -469,15 +458,11 @@ a {
   }
 
   .landing-hero-title {
-    font-size: clamp(1.8rem, 10vw, 2.35rem) !important;
+    font-size: clamp(1.55rem, 7.6vw, 2.35rem) !important;
   }
 
   .landing-hero-image-desktop {
     padding: 8px !important;
-  }
-
-  .projects-tabs-list {
-    grid-template-columns: 1fr;
   }
 
   .flagship-image {

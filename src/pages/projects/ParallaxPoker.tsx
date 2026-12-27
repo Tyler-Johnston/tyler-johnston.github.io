@@ -140,7 +140,7 @@ export function ParallaxPoker() {
             {techStack.join(' · ').toUpperCase()}
           </Text>
 
-          <Title order={1} style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', fontWeight: 700, lineHeight: 1.06 }}>
+          <Title order={1} className="page-title">
             Parallax Poker
           </Title>
 
@@ -164,12 +164,11 @@ export function ParallaxPoker() {
           p={0}
           style={{
             overflow: 'hidden',
-            borderRadius: 6,
             border: '1px solid var(--line)',
             background: 'var(--surface)',
           }}
         >
-          <ZoomableProjectImage src={ppKing} alt="Parallax Poker boss opponent" fallbackSrc="https://placehold.co/1200x780/1b1f25/3e7cb1?text=Parallax+Poker" />
+          <ZoomableProjectImage src={ppKing} alt="Parallax Poker boss opponent" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Parallax+Poker" />
         </Box>
       </SimpleGrid>
 
@@ -194,7 +193,7 @@ export function ParallaxPoker() {
               <Text size="sm" c="dimmed" mb={6}>
                 {point.label}
               </Text>
-              <Title order={3} style={{ fontWeight: 700, lineHeight: 1.05 }}>
+              <Title order={3} style={{ lineHeight: 1.05 }}>
                 {point.value}
               </Title>
             </Box>
@@ -203,7 +202,7 @@ export function ParallaxPoker() {
       </Box>
 
       <Stack gap={4} mb={20}>
-        <Title order={2} style={{ fontWeight: 700 }}>
+        <Title order={2}>
           Depth you can verify
         </Title>
         <Text size="sm" c="dimmed" maw={920} lh={1.7}>
@@ -231,7 +230,6 @@ export function ParallaxPoker() {
                 style={{
                   width: 38,
                   height: 38,
-                  borderRadius: 6,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -278,7 +276,7 @@ export function ParallaxPoker() {
                   borderBottom: index < 2 ? '1px solid var(--line)' : 'none',
                 }}
               >
-                <Title order={3} style={{ fontWeight: 700, marginBottom: 8 }}>
+                <Title order={3} style={{ marginBottom: 8 }}>
                   {block.title}
                 </Title>
                 <Text size="sm" c="dimmed" lh={1.7}>
@@ -291,7 +289,7 @@ export function ParallaxPoker() {
       </Box>
 
       <Box mb={24}>
-        <Title order={2} style={{ fontWeight: 700 }}>
+        <Title order={2}>
           Distinct personalities
         </Title>
         <Text size="sm" c="dimmed" maw={720} lh={1.7}>
@@ -308,10 +306,9 @@ export function ParallaxPoker() {
               overflow: 'hidden',
               border: '1px solid var(--line)',
               background: 'var(--surface)',
-              borderRadius: 6,
             }}
           >
-            <ZoomableProjectImage src={shot.src} alt={shot.label} fallbackSrc="https://placehold.co/600x400/1b1f25/3e7cb1?text=Project" />
+            <ZoomableProjectImage src={shot.src} alt={shot.label} fallbackSrc="https://placehold.co/600x400/181c26/3e7cb1?text=Project" />
             <Stack gap={6} p="md">
               <Group justify="space-between" align="flex-start" gap="md">
                 <Box>
@@ -341,7 +338,6 @@ export function ParallaxPoker() {
           component={Link}
           to="/projects"
           variant="outline"
-          color="accent"
           leftSection={<IconArrowLeft size={16} />}
         >
           Back to Projects

@@ -7,7 +7,6 @@ import {
   Box,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { IconCode } from '@tabler/icons-react';
 import { NavLink } from 'react-router-dom';
 import classes from './Navbar.module.css';
 
@@ -40,8 +39,7 @@ export function Navbar() {
       <Box component="header" className={classes.header}>
         <div className={classes.inner}>
           <NavLink to="/" className={classes.logo}>
-            <IconCode size={20} stroke={2} />
-            <Text fw={700} size="sm" ml={6} style={{ letterSpacing: '-0.02em' }}>
+            <Text className="mono-title" size="lg">
               Tyler Johnston
             </Text>
           </NavLink>
@@ -65,12 +63,9 @@ export function Navbar() {
         opened={drawerOpen}
         onClose={close}
         title={
-          <Group>
-            <IconCode size={18} />
-            <Text fw={700} size="sm">
-              Tyler Johnston
-            </Text>
-          </Group>
+          <Text className="mono-title">
+            Tyler Johnston
+          </Text>
         }
         position="right"
         size="xs"

@@ -38,7 +38,7 @@ export function About() {
   return (
     <Container size="lg" py={60}>
       <Stack gap={12} mb={52}>
-        <Title order={1} style={{ fontSize: 'clamp(1.9rem, 4vw, 2.7rem)', fontWeight: 700 }}>
+        <Title order={1} className="page-title">
           Tyler Johnston
         </Title>
       </Stack>
@@ -47,16 +47,15 @@ export function About() {
         <Box
           p={{ base: 8, md: 16 }}
           style={{
-            borderRadius: 8,
             border: '1px solid var(--line)',
             background: 'var(--surface)',
           }}
         >
-          <Box style={{ overflow: 'hidden', borderRadius: 4, border: '1px solid var(--line)' }}>
+          <Box style={{ overflow: 'hidden', border: '1px solid var(--line)' }}>
             <Image
               src={grad}
               alt="Tyler Johnston at Utah State University in cap and gown"
-              fallbackSrc="https://placehold.co/600x720/1b1f25/3e7cb1?text=Tyler+Johnston"
+              fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
             />
           </Box>
         </Box>
@@ -86,7 +85,6 @@ export function About() {
               component="a"
               href="/cv.pdf"
               target="_blank"
-              color="accent"
               leftSection={<IconDownload size={16} />}
             >
               Download CV
@@ -95,7 +93,6 @@ export function About() {
               component={Link}
               to="/experience"
               variant="outline"
-              color="accent"
               leftSection={<IconBriefcase size={16} />}
             >
               View Experience
@@ -119,16 +116,15 @@ export function About() {
           <Box
             p={{ base: 8, md: 16 }}
             style={{
-              borderRadius: 8,
               border: '1px solid var(--line)',
               background: 'var(--surface)',
             }}
           >
-            <Box style={{ overflow: 'hidden', borderRadius: 4, border: '1px solid var(--line)' }}>
+            <Box style={{ overflow: 'hidden', border: '1px solid var(--line)' }}>
               <Image
                 src={grad}
                 alt="Tyler Johnston at Utah State University in cap and gown"
-                fallbackSrc="https://placehold.co/600x720/1b1f25/3e7cb1?text=Tyler+Johnston"
+                fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
               />
             </Box>
           </Box>
@@ -136,7 +132,7 @@ export function About() {
       </SimpleGrid>
 
       <Stack gap={4} mb={22}>
-        <Title order={2} style={{ fontWeight: 700 }}>
+        <Title order={2}>
           Stack and toolset
         </Title>
       </Stack>
@@ -165,7 +161,7 @@ export function About() {
       </Box>
 
       <Stack gap={4} mb={22}>
-        <Title order={2} style={{ fontWeight: 700 }}>
+        <Title order={2}>
           Academic background
         </Title>
       </Stack>
@@ -192,7 +188,6 @@ export function About() {
                     minWidth: 150,
                     width: 150,
                     height: 88,
-                    borderRadius: 6,
                     background: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -209,7 +204,7 @@ export function About() {
                 </Box>
               </Anchor>
               <Stack className="about-row-content" gap={6}>
-                <Title order={3} style={{ fontWeight: 700, fontSize: 'clamp(1.15rem, 2vw, 1.35rem)' }}>
+                <Title order={3} style={{ fontSize: 'clamp(1.15rem, 2vw, 1.35rem)' }}>
                   NOVA IMS
                 </Title>
                 <Text size="sm" c="dimmed">
@@ -240,7 +235,6 @@ export function About() {
                     minWidth: 150,
                     width: 150,
                     height: 88,
-                    borderRadius: 6,
                     background: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -257,7 +251,7 @@ export function About() {
                 </Box>
               </Anchor>
               <Stack className="about-row-content" gap={6}>
-                <Title order={3} style={{ fontWeight: 700, fontSize: 'clamp(1.15rem, 2vw, 1.35rem)' }}>
+                <Title order={3} style={{ fontSize: 'clamp(1.15rem, 2vw, 1.35rem)' }}>
                   Utah State University
                 </Title>
                 <Text size="sm" c="dimmed">
@@ -280,7 +274,6 @@ export function About() {
           component={Link}
           to="/"
           variant="outline"
-          color="accent"
           leftSection={<IconArrowLeft size={16} />}
         >
           Back to Home

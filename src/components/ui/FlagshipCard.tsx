@@ -54,7 +54,7 @@ export function FlagshipCard({ project, reverse = false }: FlagshipCardProps) {
               objectFit: 'cover',
               objectPosition: project.imagePosition ?? 'center',
             }}
-            fallbackSrc="https://placehold.co/600x400/1b1f25/3e7cb1?text=Project"
+            fallbackSrc="https://placehold.co/600x400/181c26/3e7cb1?text=Project"
           />
         </Box>
 
@@ -63,7 +63,7 @@ export function FlagshipCard({ project, reverse = false }: FlagshipCardProps) {
             <Text size="sm" c="dimmed" mb={4} style={{ fontFamily: 'var(--mantine-font-family-monospace)' }}>
               {project.subtitle}
             </Text>
-            <Text size="xl" fw={700} lh={1.15}>
+            <Text className="mono-title" size="xl" lh={1.15}>
               {project.title}
             </Text>
           </div>
@@ -102,7 +102,6 @@ export function FlagshipCard({ project, reverse = false }: FlagshipCardProps) {
                 <Button
                   key={btn.label}
                   variant={btn.variant}
-                  color="accent"
                   component={Link}
                   to={btn.href}
                   size="sm"
@@ -113,7 +112,6 @@ export function FlagshipCard({ project, reverse = false }: FlagshipCardProps) {
                 <Button
                   key={btn.label}
                   variant={btn.variant}
-                  color="accent"
                   component="a"
                   href={btn.href}
                   target="_blank"

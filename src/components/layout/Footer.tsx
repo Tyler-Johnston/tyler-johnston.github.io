@@ -17,7 +17,7 @@ export function Footer() {
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <Group justify="space-between" wrap="wrap" gap="lg" align="flex-start">
           <Stack gap={4}>
-            <Text size="sm" fw={700}>
+            <Text className="mono-title" size="sm">
               Tyler Johnston
             </Text>
             <Text size="sm" c="dimmed">

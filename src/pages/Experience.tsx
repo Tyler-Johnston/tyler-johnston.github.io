@@ -37,7 +37,7 @@ export function Experience() {
   return (
     <Container size="lg" py={60}>
       <Stack gap={4} mb={40}>
-        <Title order={1} style={{ fontSize: 'clamp(1.9rem, 4vw, 2.7rem)', fontWeight: 700 }}>
+        <Title order={1} className="page-title">
           Career timeline
         </Title>
       </Stack>
@@ -76,7 +76,7 @@ export function Experience() {
                 <Stack gap="sm">
                   <Box>
                     <Group justify="space-between" wrap="wrap" gap="xs">
-                      <Text fw={700} size="lg">
+                      <Text className="mono-title" size="lg">
                         {role.title}
                       </Text>
                       <Text size="xs" c="dimmed" fw={500}>
@@ -136,7 +136,6 @@ export function Experience() {
           component={Link}
           to="/about"
           variant="outline"
-          color="accent"
           rightSection={<IconArrowRight size={16} />}
         >
           See About Me

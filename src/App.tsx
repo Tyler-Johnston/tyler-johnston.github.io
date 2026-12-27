@@ -5,6 +5,7 @@ import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { usePageTracking } from '../hooks/usePageTracking';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { Navbar } from './components/layout/Navbar';
+import { PageTransition } from './components/layout/PageTransition';
 import { Footer } from './components/layout/Footer';
 import { Landing } from './pages/Landing';
 import { Projects } from './pages/Projects';
@@ -12,7 +13,6 @@ import { About } from './pages/About';
 import { Experience } from './pages/Experience';
 import { FlashcardDungeon } from './pages/projects/FlashcardDungeon';
 import { ParallaxPoker } from './pages/projects/ParallaxPoker';
-import Scroll from './Scroll';
 import { theme } from './theme/theme';
 
 export default function App() {
@@ -30,20 +30,23 @@ function PageTrackerWrapper() {
   usePageTitle();
   return (
     <>
-      <Scroll />
       <Navbar />
       <main style={{ minHeight: 'calc(100vh - 64px)' }}>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/parallax-poker" element={<ParallaxPoker />} />
-          <Route path="/projects/flashcard-dungeon" element={<FlashcardDungeon />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/about" element={<About />} />
-          {/* Legacy redirects */}
-          <Route path="/portfolio" element={<Projects />} />
-          <Route path="/parallax-poker" element={<ParallaxPoker />} />
-        </Routes>
+        <PageTransition>
+          {(location) => (
+            <Routes location={location}>
+              <Route path="/" element={<Landing />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/parallax-poker" element={<ParallaxPoker />} />
+              <Route path="/projects/flashcard-dungeon" element={<FlashcardDungeon />} />
+              <Route path="/experience" element={<Experience />} />
+              <Route path="/about" element={<About />} />
+              {/* Legacy redirects */}
+              <Route path="/portfolio" element={<Projects />} />
+              <Route path="/parallax-poker" element={<ParallaxPoker />} />
+            </Routes>
+          )}
+        </PageTransition>
       </main>
       <Footer />
     </>

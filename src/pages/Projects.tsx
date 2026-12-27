@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, Card, Container, Group, SimpleGrid, Stack, Tabs, Title } from '@mantine/core';
+import { Button, Container, Group, SimpleGrid, Stack, Tabs, Title } from '@mantine/core';
 import { IconArrowRight } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { categoryLabels, projects, ProjectCategory } from '../data/projects';
@@ -32,7 +32,7 @@ export function Projects() {
       projects
         .filter((project) => !project.archived)
         .sort((a, b) => {
-          const featuredDiff = Number(b.featured) - Number(a.featured);
+          const featuredDiff = Number(!!b.featured) - Number(!!a.featured);
           return featuredDiff !== 0 ? featuredDiff : projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id);
         }),
     [],
@@ -53,40 +53,24 @@ export function Projects() {
 
   return (
     <Container size="lg" py={60}>
-      <Stack gap={4} mb={40}>
-        <Title order={1} style={{ fontSize: 'clamp(1.9rem, 4vw, 2.7rem)', fontWeight: 700 }}>
+      <Stack gap={4} mb={36}>
+        <Title order={1} className="page-title">
           Selected projects
         </Title>
       </Stack>
 
-      <Card
-        mb="xl"
-        style={{
-          border: '1px solid var(--line)',
-          background: 'var(--surface)',
-        }}
-      >
-        <Tabs value={activeTab} onChange={(v) => setActiveTab((v as ProjectTab) ?? 'all')}>
-          <div className="projects-tabs-shell">
-            <div className="projects-tabs-row">
-              <div className="projects-tabs-scroll">
-                <Tabs.List className="projects-tabs-list">
-                  {tabValues.map((tab) => (
-                    <Tabs.Tab key={tab} value={tab} className="projects-tab">
-                      {tab === 'all' ? 'All' : categoryLabels[tab]}
-                    </Tabs.Tab>
-                  ))}
-                </Tabs.List>
-              </div>
-              <Tabs.List className="projects-archive-tab-list">
-                <Tabs.Tab value="archive" className="projects-tab">
-                  Archive
-                </Tabs.Tab>
-              </Tabs.List>
-            </div>
-          </div>
-        </Tabs>
-      </Card>
+      <Tabs unstyled value={activeTab} onChange={(v) => setActiveTab((v as ProjectTab) ?? 'all')}>
+        <Tabs.List className="projects-tabs" aria-label="Filter projects">
+          {tabValues.map((tab) => (
+            <Tabs.Tab key={tab} value={tab} className="site-button projects-tab">
+              {tab === 'all' ? 'All' : categoryLabels[tab]}
+            </Tabs.Tab>
+          ))}
+          <Tabs.Tab value="archive" className="site-button projects-tab projects-tab-archive">
+            Archive
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
 
       <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
         {filtered.map((project) => (
@@ -99,7 +83,6 @@ export function Projects() {
           component={Link}
           to="/experience"
           variant="outline"
-          color="accent"
           rightSection={<IconArrowRight size={16} />}
         >
           See Experience

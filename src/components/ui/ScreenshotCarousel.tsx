@@ -23,7 +23,7 @@ const arrowStyle = {
   width: 30,
   height: 30,
   borderRadius: '50%',
-  background: 'rgba(19, 22, 26, 0.72)',
+  background: 'rgba(16, 19, 26, 0.72)',
   border: '1px solid var(--line-strong)',
   display: 'flex',
   alignItems: 'center',
@@ -76,12 +76,12 @@ export function ScreenshotCarousel({ items }: ScreenshotCarouselProps) {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onClickCapture={handleClickCapture}
-        style={{ position: 'relative', overflow: 'hidden', border: '1px solid var(--line)', borderRadius: 6, background: 'var(--surface)', touchAction: 'pan-y' }}
+        style={{ position: 'relative', overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)', touchAction: 'pan-y' }}
       >
         <ZoomableProjectImage
           src={current.src}
           alt={current.alt}
-          fallbackSrc="https://placehold.co/600x400/1b1f25/3e7cb1?text=Project"
+          fallbackSrc="https://placehold.co/600x400/181c26/3e7cb1?text=Project"
           height={480}
           imagePosition="top"
         />
@@ -116,7 +116,6 @@ export function ScreenshotCarousel({ items }: ScreenshotCarouselProps) {
               style={{
                 height: 6,
                 width: i === index ? 18 : 6,
-                borderRadius: 3,
                 background: i === index ? 'var(--accent)' : 'var(--line-strong)',
                 transition: 'all 0.15s ease',
               }}

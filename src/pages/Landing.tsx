@@ -9,11 +9,11 @@ import {
   Box,
   Image,
 } from '@mantine/core';
-import { motion } from 'framer-motion';
 import { IconArrowRight, IconMail } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { flagshipProjects } from '../data/projects';
 import { FlagshipCard } from '../components/ui/FlagshipCard';
+import { AsciiTerrain } from '../components/ui/AsciiTerrain';
 import { headshot } from '../data/imageAssets';
 
 const quickFacts = [
@@ -40,7 +40,8 @@ const focusAreas = [
 
 export function Landing() {
   return (
-    <Box>
+    <Box pos="relative">
+      <AsciiTerrain />
       <Box py={{ base: 48, md: 72 }}>
         <Container size="lg">
           <Box
@@ -52,11 +53,7 @@ export function Landing() {
               alignItems: 'stretch',
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div>
               <div
                 style={{
                   display: 'flex',
@@ -75,9 +72,8 @@ export function Landing() {
                     order={1}
                     className="landing-hero-title"
                     style={{
-                      fontSize: 'clamp(2rem, 6vw, 3.6rem)',
-                      lineHeight: 1.08,
-                      letterSpacing: '-0.02em',
+                      fontSize: 'clamp(2rem, 3.6vw, 3.1rem)',
+                      lineHeight: 1.12,
                     }}
                   >
                     Full-stack developer building production software, data tools, and game systems.
@@ -87,7 +83,6 @@ export function Landing() {
                     <Box
                       style={{
                         padding: '8px',
-                        borderRadius: 6,
                         border: '1px solid var(--line)',
                         background: 'var(--surface)',
                       }}
@@ -95,14 +90,13 @@ export function Landing() {
                       <Box
                         style={{
                           overflow: 'hidden',
-                          borderRadius: 3,
                           border: '1px solid var(--line)',
                         }}
                       >
                         <Image
                           src={headshot}
                           alt="Tyler Johnston"
-                          fallbackSrc="https://placehold.co/600x720/1b1f25/3e7cb1?text=Tyler+Johnston"
+                          fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
                         />
                       </Box>
                     </Box>
@@ -118,7 +112,6 @@ export function Landing() {
                       component={Link}
                       to="/experience"
                       size="md"
-                      color="accent"
                       rightSection={<IconArrowRight size={16} />}
                     >
                       See Experience
@@ -129,7 +122,6 @@ export function Landing() {
                       target="_blank"
                       size="md"
                       variant="outline"
-                      color="accent"
                     >
                       Download CV
                     </Button>
@@ -138,7 +130,6 @@ export function Landing() {
                       href="mailto:contact.tylerjohnston@proton.me"
                       size="md"
                       variant="outline"
-                      color="accent"
                       leftSection={<IconMail size={16} />}
                     >
                       Email me
@@ -146,18 +137,13 @@ export function Landing() {
                   </Group>
                 </Stack>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-            >
+            <div>
               <Box
                 className="landing-hero-image-desktop"
                 style={{
                   padding: '16px',
-                  borderRadius: 8,
                   border: '1px solid var(--line)',
                   background: 'var(--surface)',
                 }}
@@ -165,18 +151,17 @@ export function Landing() {
                 <Box
                   style={{
                     overflow: 'hidden',
-                    borderRadius: 4,
                     border: '1px solid var(--line)',
                   }}
                 >
                   <Image
                     src={headshot}
                     alt="Tyler Johnston"
-                    fallbackSrc="https://placehold.co/600x720/1b1f25/3e7cb1?text=Tyler+Johnston"
+                    fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
                   />
                 </Box>
               </Box>
-            </motion.div>
+            </div>
           </Box>
 
           <Box
@@ -200,7 +185,7 @@ export function Landing() {
                   <Text size="sm" c="dimmed">
                     {fact.label}
                   </Text>
-                  <Text fw={700} size="lg" mt={6}>
+                  <Text className="mono-title" size="md" mt={6}>
                     {fact.value}
                   </Text>
                 </Box>
@@ -210,38 +195,8 @@ export function Landing() {
         </Container>
       </Box>
 
-      <Box py={64}>
-        <Container size="lg">
-          <Title order={2} mb={40} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.3rem)', fontWeight: 700 }}>
-            What I build
-          </Title>
-
-          <Stack gap={0}>
-            {focusAreas.map((area, i) => (
-              <Box
-                key={area.title}
-                py={22}
-                style={{
-                  borderTop: i === 0 ? '1px solid var(--line)' : undefined,
-                  borderBottom: '1px solid var(--line)',
-                }}
-              >
-                <Group align="flex-start" gap={28} wrap="wrap">
-                  <Text fw={700} style={{ minWidth: 240, fontSize: 'clamp(1.15rem, 2vw, 1.35rem)', lineHeight: 1.25 }}>
-                    {area.title}
-                  </Text>
-                  <Text size="md" c="dimmed" lh={1.7}>
-                    {area.detail}
-                  </Text>
-                </Group>
-              </Box>
-            ))}
-          </Stack>
-        </Container>
-      </Box>
-
       <Container size="lg" py={64}>
-        <Title order={2} mb={32} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.2rem)', fontWeight: 700 }}>
+        <Title order={2} mb={32} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.2rem)' }}>
           My best work
         </Title>
 
@@ -256,13 +211,42 @@ export function Landing() {
             component={Link}
             to="/projects"
             variant="outline"
-            color="accent"
             rightSection={<IconArrowRight size={16} />}
           >
             See All Projects
           </Button>
         </Group>
       </Container>
+
+      <Box py={64}>
+        <Container size="lg">
+          <Title order={2} mb={40} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.3rem)' }}>
+            What I build
+          </Title>
+
+          <Stack gap={0}>
+            {focusAreas.map((area, i) => (
+              <Box
+                key={area.title}
+                py={22}
+                style={{
+                  borderTop: i === 0 ? '1px solid var(--line)' : undefined,
+                  borderBottom: '1px solid var(--line)',
+                }}
+              >
+                <Group align="flex-start" gap={28} wrap="wrap">
+                  <Text className="mono-title" style={{ minWidth: 240, fontSize: 'clamp(1.15rem, 2vw, 1.35rem)', lineHeight: 1.25 }}>
+                    {area.title}
+                  </Text>
+                  <Text size="md" c="dimmed" lh={1.7}>
+                    {area.detail}
+                  </Text>
+                </Group>
+              </Box>
+            ))}
+          </Stack>
+        </Container>
+      </Box>
     </Box>
   );
 }

@@ -94,7 +94,6 @@ function HighlightCard({ item }: { item: Highlight }) {
       style={{
         background: 'var(--surface-raised)',
         border: '1px solid var(--line)',
-        borderRadius: 6,
         padding: 22,
         display: 'flex',
         flexDirection: 'column',
@@ -105,7 +104,6 @@ function HighlightCard({ item }: { item: Highlight }) {
         style={{
           width: 38,
           height: 38,
-          borderRadius: 6,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -210,7 +208,7 @@ export function FlashcardDungeon() {
                 {techStack.join(' · ').toUpperCase()}
               </Text>
 
-              <Title order={1} style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', fontWeight: 700, lineHeight: 1.06 }}>
+              <Title order={1} className="page-title">
                 Flashcard Dungeon
               </Title>
 
@@ -227,12 +225,11 @@ export function FlashcardDungeon() {
                 className="fd-hero-image-mobile"
                 style={{
                   overflow: 'hidden',
-                  borderRadius: 6,
                   border: '1px solid var(--line)',
                   background: 'var(--surface)',
                 }}
               >
-                <ZoomableProjectImage src={fdDecksHome} alt="Flashcard Dungeon deck list with today's quests" fallbackSrc="https://placehold.co/1200x780/1b1f25/3e7cb1?text=Flashcard+Dungeon" />
+                <ZoomableProjectImage src={fdDecksHome} alt="Flashcard Dungeon deck list with today's quests" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
               </Box>
 
               <Text size="lg" c="dimmed" maw={720} lh={1.75}>
@@ -248,7 +245,6 @@ export function FlashcardDungeon() {
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="filled"
-                  color="accent"
                   leftSection={<IconExternalLink size={16} />}
                 >
                   Visit Live Site
@@ -262,18 +258,17 @@ export function FlashcardDungeon() {
           className="fd-hero-image-desktop"
           style={{
             overflow: 'hidden',
-            borderRadius: 6,
             border: '1px solid var(--line)',
             background: 'var(--surface)',
           }}
         >
-          <ZoomableProjectImage src={fdDecksHome} alt="Flashcard Dungeon deck list with today's quests" fallbackSrc="https://placehold.co/1200x780/1b1f25/3e7cb1?text=Flashcard+Dungeon" />
+          <ZoomableProjectImage src={fdDecksHome} alt="Flashcard Dungeon deck list with today's quests" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
         </Box>
       </SimpleGrid>
 
       <Box style={{ borderTop: '1px solid var(--line)' }} pt={56} mb={64}>
         <Stack gap={4} mb={24}>
-          <Title order={2} style={{ fontWeight: 700 }}>
+          <Title order={2}>
             Not just another flashcard app
           </Title>
           <Text size="sm" c="dimmed" maw={680} lh={1.7}>
@@ -292,7 +287,7 @@ export function FlashcardDungeon() {
 
       <Box style={{ borderTop: '1px solid var(--line)' }} pt={56} mb={64}>
         <Stack gap={4} mb={24}>
-          <Title order={2} style={{ fontWeight: 700 }}>
+          <Title order={2}>
             Built as a research platform
           </Title>
           <Text size="sm" c="dimmed" maw={680} lh={1.7}>
@@ -325,7 +320,7 @@ export function FlashcardDungeon() {
                 <Text size="md" c="accent" style={{ fontFamily: 'var(--mantine-font-family-monospace)', flexShrink: 0 }}>
                   {chapter.number}
                 </Text>
-                <Title order={3} style={{ fontWeight: 700, fontSize: '1.6rem', flex: 1, minWidth: 0 }}>
+                <Title order={3} style={{ fontSize: '1.6rem', flex: 1, minWidth: 0 }}>
                   {chapter.title}
                 </Title>
               </Group>
@@ -342,7 +337,6 @@ export function FlashcardDungeon() {
           component={Link}
           to="/projects"
           variant="outline"
-          color="accent"
           leftSection={<IconArrowLeft size={16} />}
         >
           Back to Projects

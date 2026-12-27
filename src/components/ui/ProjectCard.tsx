@@ -37,7 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             src={project.imageUrl}
             height={180}
             alt={project.title}
-            fallbackSrc="https://placehold.co/400x180/1b1f25/3e7cb1?text=Project"
+            fallbackSrc="https://placehold.co/400x180/181c26/3e7cb1?text=Project"
             style={{ objectPosition: project.imagePosition ?? 'center' }}
           />
           {project.featured && (
@@ -54,7 +54,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       )}
 
       <Stack gap="sm" mt="md" style={{ flex: 1 }}>
-        <Text fw={700} size="md" lh={1.3}>
+        <Text className="mono-title" size="md" lh={1.3}>
           {project.title}
         </Text>
         <Text size="sm" c="dimmed" lh={1.65} style={{ flex: 1 }}>

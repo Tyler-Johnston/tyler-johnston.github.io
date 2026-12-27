@@ -19,33 +19,33 @@ export const theme = createTheme({
   colors: {
     accent,
   },
-  fontFamily: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif',
-  fontFamilyMonospace: '"IBM Plex Mono", "SFMono-Regular", Consolas, monospace',
+  fontFamily: '"Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+  fontFamilyMonospace: '"Geist Mono", "SFMono-Regular", Consolas, monospace',
   headings: {
-    fontFamily: '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif',
-    fontWeight: '700',
+    fontFamily: '"Geist Mono", "SFMono-Regular", Consolas, monospace',
+    fontWeight: '500',
   },
   radius: {
-    xs: '3px',
-    sm: '4px',
-    md: '6px',
-    lg: '8px',
+    xs: '0',
+    sm: '0',
+    md: '0',
+    lg: '0',
     xl: '10px',
   },
   defaultRadius: 'sm',
   other: {
-    ink: '#13161A',
-    surface: '#1B1F25',
-    surfaceRaised: '#232830',
-    line: '#2B303A',
-    lineStrong: '#3C4350',
-    text: '#E7E4DD',
-    textDim: '#8E949C',
+    ink: '#10131a',
+    surface: '#181c26',
+    surfaceRaised: '#222836',
+    line: '#343b4a',
+    lineStrong: '#5b6478',
+    text: '#e8eaf0',
+    textDim: '#a0a8b8',
   },
   components: {
     Button: {
-      defaultProps: {
-        radius: 'sm',
+      classNames: {
+        root: 'site-button',
       },
     },
     Card: {
