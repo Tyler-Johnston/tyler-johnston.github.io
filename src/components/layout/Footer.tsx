@@ -23,7 +23,7 @@ export function Footer() {
               Back-end engineer in Porto. {year}
             </Text>
             <Group gap="sm" wrap="wrap" mt={4}>
-              <Anchor href="/cv.pdf" target="_blank" c="accent" size="sm">
+              <Anchor href="/cv.pdf" target="_blank" c="dimmed" size="sm">
                 <Group gap={4}>
                   <IconDownload size={14} />
                   CV
