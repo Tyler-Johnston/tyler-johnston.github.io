@@ -3,8 +3,6 @@
 // Site
 import headshot from '../../images/tyler-johnston-headshot.jpg';
 import grad from '../../images/grad.jpeg';
-import usuLogo from '../../images/usu_logo.webp';
-import novaImsLogo from '../../images/nova_ims_logo.webp';
 
 // Parallax Poker characters
 import ppKing from '../../images/parallax_poker/ppKing.webp';
@@ -58,8 +56,6 @@ import facialExpression from '../../images/other_projects/facial-expression-reco
 
 export {
   headshot,
-  usuLogo,
-  novaImsLogo,
   grad,
   ppKing,
   ppOldWizard,

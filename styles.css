@@ -385,27 +385,41 @@ a {
   }
 }
 
-.about-photo-mobile {
-  display: none;
+/* Label on the left, details on the right; stacked on phones. */
+.detail-list,
+.detail-row dd,
+.skill-list {
+  margin: 0;
+  padding: 0;
 }
 
-.about-photo-desktop {
-  display: block;
-}
-
-/* Dividers belong to the cells, so they follow the rows however many there are. */
-.about-skills-grid > * {
-  padding-right: 16px;
-}
-
-.about-skills-grid > :nth-child(even) {
-  border-left: 1px solid var(--line);
-  padding-left: 16px;
-  padding-right: 0;
-}
-
-.about-skills-grid > :nth-child(n + 3) {
+.detail-list {
   border-top: 1px solid var(--line);
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-row dt {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  list-style: none;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 15px;
+  letter-spacing: -0.02em;
 }
 
 .case-proof-strip .case-proof-item {
@@ -457,33 +471,6 @@ a {
 
   .fd-chapter-media {
     order: 1;
-  }
-
-  .about-photo-mobile {
-    display: block;
-    margin: 8px 0 4px;
-  }
-
-  .about-photo-desktop {
-    display: none !important;
-  }
-
-  .about-row-inner {
-    gap: 14px !important;
-    align-items: center !important;
-  }
-
-  .about-row-label {
-    width: 64px !important;
-    min-width: 64px !important;
-    height: 64px !important;
-    padding: 8px !important;
-    flex: 0 0 auto;
-  }
-
-  .about-row-content {
-    flex: 1 1 auto;
-    min-width: 0;
   }
 
   .about-split-left {
@@ -570,5 +557,22 @@ a {
   .role-row svg {
     grid-column: 2;
     grid-row: 1 / span 3;
+  }
+
+  .detail-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-list {
+    gap: 6px 18px;
+    font-size: 14px;
+  }
+}
+
+/* Once the About page is one column, its photo leads. */
+@media (max-width: 991px) {
+  .about-photo {
+    order: -1;
+    max-width: 560px;
   }
 }

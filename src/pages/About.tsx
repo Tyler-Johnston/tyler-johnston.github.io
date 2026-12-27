@@ -1,80 +1,57 @@
-import {
-  Container,
-  Title,
-  Text,
-  Group,
-  Stack,
-  SimpleGrid,
-  Button,
-  Box,
-  Image,
-  Anchor,
-} from '@mantine/core';
-import {
-  IconArrowLeft,
-  IconBriefcase,
-  IconDownload,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconMail,
-} from '@tabler/icons-react';
+import { Anchor, Box, Button, Container, Group, Image, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { IconArrowLeft, IconBriefcase, IconDownload, IconMail } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
-import { grad, usuLogo, novaImsLogo } from '../data/imageAssets';
+import { grad } from '../data/imageAssets';
 import { skillGroups } from '../data/experience';
-import { TechBadge } from '../components/ui/TechBadge';
+
+const education = [
+  {
+    school: 'NOVA IMS',
+    url: 'https://www.novaims.unl.pt/',
+    location: 'Lisbon, Portugal',
+    degree: 'M.S. Information Management, Business Intelligence',
+    detail: 'Currently enrolled, expected July 2027',
+  },
+  {
+    school: 'Utah State University',
+    url: 'https://www.usu.edu/',
+    location: 'Logan, Utah, USA',
+    degree: 'B.S. Computer Science, Mathematics minor',
+    detail: 'Magna Cum Laude, GPA 3.92 / 4.00, Presidential Scholarship',
+  },
+];
 
 export function About() {
   return (
     <Container size="lg" py={60}>
-      <Stack gap={12} mb={52}>
-        <Title order={1} className="page-title">
-          Tyler Johnston
-        </Title>
-      </Stack>
+      <Title order={1} className="page-title" mb={{ base: 28, md: 52 }}>
+        About me
+      </Title>
 
-      <Box className="about-photo-mobile" mb={24}>
-        <Box
-          p={{ base: 8, md: 16 }}
-          style={{
-            border: '1px solid var(--line)',
-            background: 'var(--surface)',
-          }}
-        >
-          <Box style={{ overflow: 'hidden', border: '1px solid var(--line)' }}>
-            <Image
-              src={grad}
-              alt="Tyler Johnston at Utah State University in cap and gown"
-              fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
-            />
-          </Box>
-        </Box>
-      </Box>
-
-      <SimpleGrid cols={{ base: 1, md: 2 }} spacing={56} mb={72} style={{ alignItems: 'start' }}>
+      <SimpleGrid
+        cols={{ base: 1, md: 2 }}
+        spacing={{ base: 28, md: 56 }}
+        mb={{ base: 64, md: 88 }}
+        style={{ alignItems: 'start' }}
+      >
         <Stack gap="lg">
-          <Text size="md" lh={1.85} c="dimmed">
-            I’m a developer from Nashville, now based in Portugal, interested in building thoughtful
-            software at the intersection of technology, data, and everyday learning.
+          <Text size="xl" lh={1.6}>
+            I’m a back-end engineer from Nashville, now living in Porto, Portugal.
           </Text>
-
-          <Text size="md" lh={1.85} c="dimmed">
-            I’m currently an Associate Back-End Engineer at WPP Enterprise Solutions, working mostly
-            with Shopify for an e-commerce client. Alongside my role, I’m pursuing an MSc in Information Management at NOVA IMS, specializing in Business
+          <Text lh={1.8} c="dimmed">
+            I work at WPP Enterprise Solutions, mostly with Shopify for an e-commerce client. I’m also
+            finishing an MSc in Information Management at NOVA IMS, specializing in Business
             Intelligence.
           </Text>
-
-          <Text size="md" lh={1.85} c="dimmed">
-            My path has taken me through web development, research, teaching, and applied data work.
-            I enjoy taking software from an early idea through implementation, testing, and the details
-            that make it dependable in production.
+          <Text lh={1.8} c="dimmed">
+            Before that, I built workflow applications for aerospace and steel-manufacturing teams,
+            worked on computer vision research, and helped teach C++ at Utah State. Outside of work, I
+            build games and learning tools like{' '}
+            <Link to="/projects/parallax-poker">Parallax Poker</Link> and{' '}
+            <Link to="/projects/flashcard-dungeon">Flashcard Dungeon</Link>.
           </Text>
-          <Group gap="sm" wrap="wrap" mt={4}>
-            <Button
-              component="a"
-              href="/cv.pdf"
-              target="_blank"
-              leftSection={<IconDownload size={16} />}
-            >
+          <Group gap="sm" mt={4}>
+            <Button component="a" href="/cv.pdf" target="_blank" leftSection={<IconDownload size={16} />}>
               Download CV
             </Button>
             <Button
@@ -85,185 +62,80 @@ export function About() {
             >
               View Experience
             </Button>
-          </Group>
-
-          <Group gap="xs" mt={2}>
-            <Anchor href="https://github.com/tyler-johnston" target="_blank" rel="noopener noreferrer" c="dimmed">
-              <IconBrandGithub size={20} />
-            </Anchor>
-            <Anchor href="https://linkedin.com/in/tylerjohnstonn" target="_blank" rel="noopener noreferrer" c="dimmed">
-              <IconBrandLinkedin size={20} />
-            </Anchor>
-            <Anchor href="mailto:contact.tylerjohnston@proton.me" c="dimmed">
-              <IconMail size={20} />
-            </Anchor>
+            <Button
+              component="a"
+              href="mailto:contact.tylerjohnston@proton.me"
+              variant="outline"
+              leftSection={<IconMail size={16} />}
+            >
+              Email me
+            </Button>
           </Group>
         </Stack>
 
-        <Box className="about-photo-desktop">
-          <Box
-            p={{ base: 8, md: 16 }}
-            style={{
-              border: '1px solid var(--line)',
-              background: 'var(--surface)',
-            }}
-          >
-            <Box style={{ overflow: 'hidden', border: '1px solid var(--line)' }}>
-              <Image
-                src={grad}
-                alt="Tyler Johnston at Utah State University in cap and gown"
-                fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
-              />
-            </Box>
-          </Box>
+        <Box
+          className="about-photo"
+          p={{ base: 8, md: 16 }}
+          style={{ border: '1px solid var(--line)', background: 'var(--surface)' }}
+        >
+          <Image
+            src={grad}
+            alt="Tyler Johnston at Utah State University in cap and gown"
+            style={{ border: '1px solid var(--line)' }}
+            fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
+          />
         </Box>
       </SimpleGrid>
 
-      <Stack gap={4} mb={22}>
-        <Title order={2}>
-          Skills and certifications
-        </Title>
-      </Stack>
-
-      <Box
-        mb={56}
-        py={4}
-        style={{
-          borderTop: '1px solid var(--line)',
-        }}
-      >
-        <SimpleGrid className="about-skills-grid" cols={2} spacing={0}>
+      <Box component="section" mb={{ base: 64, md: 88 }}>
+        <div className="section-heading">
+          <Title order={2}>Skills and certifications</Title>
+        </div>
+        <dl className="detail-list">
           {skillGroups.map((group) => (
-            <Stack key={group.title} gap="sm" py={18}>
-              <Text size="sm" c="dimmed">
-                {group.title}
-              </Text>
-              <Group gap={6} wrap="wrap">
-                {group.items.map((item) => (
-                  <TechBadge key={item} label={item} size="lg" />
-                ))}
-              </Group>
-            </Stack>
+            <div key={group.title} className="detail-row">
+              <dt>{group.title}</dt>
+              <dd>
+                <ul className="skill-list">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
-        </SimpleGrid>
+        </dl>
       </Box>
 
-      <Stack gap={4} mb={22}>
-        <Title order={2}>
-          Academic background
-        </Title>
-      </Stack>
-
-      <Box
-        mb={56}
-        style={{
-          borderTop: '1px solid var(--line)',
-        }}
-      >
-        <Stack gap={0}>
-          <Box className="about-row" py={22} style={{ borderBottom: '1px solid var(--line)' }}>
-            <Group className="about-row-inner" align="flex-start" gap={28} wrap="nowrap">
-              <Anchor
-                href="https://www.novaims.unl.pt/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit NOVA IMS website"
-                style={{ display: 'block' }}
-              >
-                <Box
-                  className="about-row-label"
-                  style={{
-                    minWidth: 150,
-                    width: 150,
-                    height: 88,
-                    background: '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: 14,
-                    flex: '0 0 auto',
-                  }}
-                >
-                  <Image
-                    src={novaImsLogo}
-                    alt="Nova IMS logo"
-                    style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto' }}
-                  />
-                </Box>
-              </Anchor>
-              <Stack className="about-row-content" gap={6}>
-                <Title order={3} style={{ fontSize: 'clamp(1.15rem, 2vw, 1.35rem)' }}>
-                  NOVA IMS
-                </Title>
-                <Text size="sm" c="dimmed">
-                  Lisbon, Portugal
-                </Text>
-                <Text size="md" c="dimmed" lh={1.7}>
-                  M.S. Information Management, Business Intelligence
+      <Box component="section">
+        <div className="section-heading">
+          <Title order={2}>Academic background</Title>
+        </div>
+        <dl className="detail-list">
+          {education.map((entry) => (
+            <div key={entry.school} className="detail-row">
+              <dt>
+                <Anchor href={entry.url} target="_blank" rel="noopener noreferrer" inherit c="inherit">
+                  {entry.school}
+                </Anchor>
+                <br />
+                {entry.location}
+              </dt>
+              <dd>
+                <Text className="mono-title" lh={1.5} mb={4}>
+                  {entry.degree}
                 </Text>
                 <Text size="sm" c="dimmed">
-                  Currently enrolled, expected July 2027
+                  {entry.detail}
                 </Text>
-              </Stack>
-            </Group>
-          </Box>
-
-          <Box className="about-row" py={22}>
-            <Group className="about-row-inner" align="flex-start" gap={28} wrap="nowrap">
-              <Anchor
-                href="https://www.usu.edu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Utah State University website"
-                style={{ display: 'block' }}
-              >
-                <Box
-                  className="about-row-label"
-                  style={{
-                    minWidth: 150,
-                    width: 150,
-                    height: 88,
-                    background: '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: 14,
-                    flex: '0 0 auto',
-                  }}
-                >
-                  <Image
-                    src={usuLogo}
-                    alt="Utah State University logo"
-                    style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto' }}
-                  />
-                </Box>
-              </Anchor>
-              <Stack className="about-row-content" gap={6}>
-                <Title order={3} style={{ fontSize: 'clamp(1.15rem, 2vw, 1.35rem)' }}>
-                  Utah State University
-                </Title>
-                <Text size="sm" c="dimmed">
-                  Logan, Utah, USA
-                </Text>
-                <Text size="md" c="dimmed" lh={1.7}>
-                  B.S. Computer Science, Mathematics minor
-                </Text>
-                <Text size="sm" c="dimmed">
-                  Magna Cum Laude, GPA 3.92 / 4.00, Presidential Scholarship
-                </Text>
-              </Stack>
-            </Group>
-          </Box>
-        </Stack>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Box>
 
       <Group justify="center" mt={48}>
-        <Button
-          component={Link}
-          to="/"
-          variant="outline"
-          leftSection={<IconArrowLeft size={16} />}
-        >
+        <Button component={Link} to="/" variant="outline" leftSection={<IconArrowLeft size={16} />}>
           Back to Home
         </Button>
       </Group>
