@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   Container,
+  Flex,
   Group,
   List,
   SimpleGrid,
@@ -44,30 +45,39 @@ export function Experience() {
 
       <Stack gap={0}>
         {roles.map((role, i) => (
-          <Box key={role.id} id={role.id} style={{ display: 'grid', gridTemplateColumns: '40px 1fr', gap: 0 }}>
-            <Box style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <ThemeIcon color="accent" variant="light" size="md" radius="xl" style={{ zIndex: 1 }}>
+          <Box
+            key={role.id}
+            id={role.id}
+            mb={i < roles.length - 1 ? 'xl' : 0}
+            style={{ display: 'flex' }}
+          >
+            {/* Icon centered on its card, with a line on each side joining it to its neighbors.
+                Hidden on phones, where the cards need the full width. */}
+            <Box
+              visibleFrom="sm"
+              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flex: '0 0 40px' }}
+            >
+              <Box style={{ width: 2, flex: 1, background: i > 0 ? 'var(--line)' : undefined }} />
+              <ThemeIcon color="accent" variant="light" size="md" radius="xl">
                 <IconBriefcase size={14} />
               </ThemeIcon>
-              {i < roles.length - 1 && (
-                <Box
-                  style={{
-                    width: 2,
-                    flex: 1,
-                    minHeight: 40,
-                    background: 'var(--line)',
-                    marginTop: 8,
-                    marginBottom: 8,
-                  }}
-                />
-              )}
+              <Box
+                style={{
+                  width: 2,
+                  flex: 1,
+                  background: i < roles.length - 1 ? 'var(--line)' : undefined,
+                  // Reach across the space between cards to the next role's line.
+                  marginBottom: i < roles.length - 1 ? 'calc(-1 * var(--mantine-spacing-xl))' : 0,
+                }}
+              />
             </Box>
 
             <Card
-              mb={i < roles.length - 1 ? 'xl' : 0}
-              ml="md"
+              ml={{ base: 0, sm: 'md' }}
               className={highlightedId === role.id ? 'role-highlighted' : undefined}
               style={{
+                flex: 1,
+                minWidth: 0,
                 border: '1px solid var(--line)',
                 background: 'var(--surface)',
               }}
@@ -75,14 +85,20 @@ export function Experience() {
               <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl">
                 <Stack gap="sm">
                   <Box>
-                    <Group justify="space-between" wrap="wrap" gap="xs">
+                    <Flex
+                      direction={{ base: 'column', sm: 'row' }}
+                      align={{ base: 'flex-start', sm: 'center' }}
+                      justify="space-between"
+                      wrap="wrap"
+                      gap="xs"
+                    >
                       <Text className="mono-title" size="lg">
                         {role.title}
                       </Text>
                       <Text size="xs" c="dimmed" fw={500}>
                         {role.period}
                       </Text>
-                    </Group>
+                    </Flex>
                     <Text c="accent" size="sm" fw={600}>
                       {role.organization}
                     </Text>

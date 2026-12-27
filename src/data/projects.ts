@@ -93,7 +93,7 @@ export const projects: Project[] = [
     id: 'absentee-analysis',
     title: 'Absentee Analysis',
     description:
-      'An HR analysis project that clusters absenteeism risk groups and predicts risk membership with a Random Forest model.',
+      'Groups employee records into three profiles, compares their absence patterns, and matches new employees to a profile with a Random Forest model.',
     imageUrl: absentee,
     projectUrl: 'https://github.com/Tyler-Johnston/Absentee-Analysis',
     techStack: ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn'],

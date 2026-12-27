@@ -20,7 +20,12 @@ export function TechBadge({ label, size = 'sm' }: TechBadgeProps) {
           fontWeight: 500,
           color: 'var(--text-dim)',
           borderColor: 'var(--line)',
+          // Long labels wrap instead of being cut off on narrow screens.
+          height: 'auto',
+          minHeight: 'var(--badge-height)',
+          lineHeight: 1.4,
         },
+        label: { whiteSpace: 'normal', overflow: 'visible' },
       }}
     >
       {label}

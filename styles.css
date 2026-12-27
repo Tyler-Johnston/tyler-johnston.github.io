@@ -176,14 +176,16 @@ a {
   pointer-events: none;
   -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 62%, transparent);
   mask-image: linear-gradient(transparent, #000 130px, #000 62%, transparent);
+  transition: opacity 0.4s ease;
 }
 
-.landing-hero-image-mobile {
-  display: none;
+/* Inner pages have more body text on top of it. */
+.ascii-terrain[data-quiet] {
+  opacity: 0.6;
 }
 
-.landing-hero-image-desktop {
-  display: block;
+.landing-fact {
+  padding: 6px 0 22px;
 }
 
 .fd-hero-image-mobile {
@@ -291,8 +293,19 @@ a {
   display: block;
 }
 
-.about-skills-grid {
-  position: relative;
+/* Dividers belong to the cells, so they follow the rows however many there are. */
+.about-skills-grid > * {
+  padding-right: 16px;
+}
+
+.about-skills-grid > :nth-child(even) {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+  padding-right: 0;
+}
+
+.about-skills-grid > :nth-child(n + 3) {
+  border-top: 1px solid var(--line);
 }
 
 .case-proof-strip .case-proof-item {
@@ -301,28 +314,6 @@ a {
 
 .case-proof-strip .case-proof-item:last-child {
   border-right: none;
-}
-
-.about-skills-grid::before {
-  content: '';
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: calc(50% - 0.5px);
-  width: 1px;
-  background: var(--line);
-  pointer-events: none;
-}
-
-.about-skills-grid::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(50% - 0.5px);
-  height: 1px;
-  background: var(--line);
-  pointer-events: none;
 }
 
 @media (max-width: 768px) {
@@ -336,18 +327,9 @@ a {
     line-height: 1.1 !important;
   }
 
-  .landing-hero-image-desktop {
-    padding: 10px !important;
-  }
-
-  .landing-hero-image-mobile {
-    display: block;
-    max-width: 300px;
-    margin: 18px auto 12px;
-  }
-
-  .landing-hero-image-desktop {
-    display: none !important;
+  .landing-hero-image {
+    max-width: 360px;
+    padding: 8px !important;
   }
 
   .fd-hero-image-mobile {
@@ -440,15 +422,17 @@ a {
     padding-bottom: 0 !important;
     margin-bottom: 0;
   }
+}
 
+/* Quick facts are one column only below Mantine's sm breakpoint (768px). */
+@media (max-width: 767px) {
   .landing-fact {
-    border-right: none !important;
     border-bottom: 1px solid var(--line);
-    padding: 14px 16px !important;
+    padding: 14px 0;
   }
 
   .landing-fact:last-child {
-    border-bottom: none !important;
+    border-bottom: none;
   }
 }
 
@@ -459,10 +443,6 @@ a {
 
   .landing-hero-title {
     font-size: clamp(1.55rem, 7.6vw, 2.35rem) !important;
-  }
-
-  .landing-hero-image-desktop {
-    padding: 8px !important;
   }
 
   .flagship-image {

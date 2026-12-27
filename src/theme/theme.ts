@@ -54,6 +54,13 @@ export const theme = createTheme({
         padding: 'xl',
       },
     },
+    // Icons sit beside the first line of an item, not the middle of a wrapped one.
+    List: {
+      styles: {
+        itemWrapper: { alignItems: 'flex-start' },
+        itemIcon: { display: 'flex', marginTop: 2 },
+      },
+    },
     Badge: {
       defaultProps: {
         radius: 'xs',

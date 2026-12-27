@@ -9,56 +9,21 @@ export interface Role {
   techStack: string[];
 }
 
-export interface EducationEntry {
-  id: string;
-  institution: string;
-  location: string;
-  period: string;
-  degree: string;
-  details: string;
-}
-
 export interface SkillGroup {
   title: string;
   items: string[];
 }
 
-export const education: EducationEntry[] = [
-  {
-    id: 'nova-ims',
-    institution: 'Nova IMS',
-    location: 'Lisbon, Portugal',
-    period: 'Sep 2025 - Feb 2027',
-    degree: "Master's in Information Management",
-    details: 'Business Intelligence Specialization - Currently Enrolled',
-  },
-  {
-    id: 'usu',
-    institution: 'Utah State University',
-    location: 'Logan, Utah (USA)',
-    period: 'Aug 2020 - May 2024',
-    degree: 'B.S. in Computer Science, Minor in Mathematics',
-    details: 'Magna Cum Laude | GPA: 3.92 / 4.00 | Presidential Scholarship',
-  },
-];
-
 export const skillGroups: SkillGroup[] = [
+  { title: 'Programming', items: ['C#', 'TypeScript', 'JavaScript', 'Python', 'Java', 'C++'] },
+  { title: 'Frameworks', items: ['.NET', 'React.js', 'Angular', 'REST APIs', 'Shopify (Liquid)'] },
   {
-    title: 'Programming',
-    items: ['C#', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C++', 'Oracle SQL', 'PostgreSQL'],
+    title: 'Cloud & DevOps',
+    items: ['AWS', 'Docker', 'Supabase', 'Firebase', 'Git', 'CI/CD', 'Agile/Scrum', 'QA'],
   },
-  {
-    title: 'Frameworks & Tools',
-    items: ['.NET', 'REST APIs', 'React.js', 'Angular', 'Docker', 'Firebase', 'AWS', 'Supabase'],
-  },
-  {
-    title: 'DevOps & QA',
-    items: ['Git', 'Agile/Scrum', 'CI/CD', 'Debugging', 'Application Testing', 'QA', 'Production Support'],
-  },
-  {
-    title: 'Data & BI',
-    items: ['Power BI', 'Microsoft Fabric', 'Data Pipelines', 'Geospatial Analysis', 'Pandas'],
-  },
+  { title: 'Data & BI', items: ['Oracle SQL', 'PostgreSQL', 'Power BI', 'Microsoft Fabric', 'Pandas'] },
+  { title: 'Certifications', items: ['AWS Certified Cloud Practitioner (Nov 2026)'] },
+  { title: 'Languages', items: ['English (Native)', 'Portuguese (B1)'] },
 ];
 
 export const roles: Role[] = [
@@ -69,14 +34,13 @@ export const roles: Role[] = [
     period: 'Sep 2026 - Present',
     location: 'Porto, Portugal',
     description: [
-      'Working with AWS during initial onboarding, with planned back-end development in TypeScript and AI systems work for the e-commerce sector.',
+      'Back-end engineering for an e-commerce client, working mostly with Shopify.',
     ],
     highlights: [
-      'Working with AWS during initial onboarding',
-      'Planned back-end development in TypeScript',
-      'AI systems work for the e-commerce sector',
+      'Audited 2,100+ custom code entries in a multi-market Shopify theme using AI coding tools, scoring each for risk and finding that more than half had exact copies elsewhere in the theme',
+      'Completed AWS training during onboarding and earned the AWS Certified Cloud Practitioner certification',
     ],
-    techStack: ['AWS', 'TypeScript'],
+    techStack: ['Shopify', 'Liquid', 'JavaScript'],
   },
   {
     id: 'footprints',
@@ -85,13 +49,12 @@ export const roles: Role[] = [
     period: 'Mar 2024 - Aug 2025',
     location: 'Logan, UT',
     description: [
-      'Built and maintained production workflow applications for aerospace and steel-manufacturing engineering teams using C#/.NET, REST APIs, JavaScript, Ext JS, jQuery, Oracle SQL, 4D, and Visual Basic.',
+      'Built and maintained production workflow applications for aerospace and steel-manufacturing engineering teams using C#/.NET, REST APIs, Oracle SQL, JavaScript (Ext JS, jQuery), 4D, and Visual Basic.',
     ],
     highlights: [
-      'Completed 240+ full-stack development tasks across Agile sprints',
-      'Served as a dedicated QA owner for full-stack releases before deployment',
-      'Optimized SQL queries, service-layer logic, and data retrieval workflows',
-      'Translated stakeholder requirements into front-end, backend, database, API, and workflow automation features',
+      'Completed 240+ full-stack tasks across Agile sprints, turning stakeholder requirements into working features',
+      'Served as a dedicated QA owner for releases, testing changes across the stack and tracing defects to their root cause',
+      'Optimized SQL queries, service-layer logic, and data retrieval across production systems',
     ],
     techStack: ['C#', '.NET', 'REST APIs', 'JavaScript', 'Ext JS', 'jQuery', 'Oracle SQL', '4D', 'Visual Basic'],
   },
@@ -103,12 +66,10 @@ export const roles: Role[] = [
     location: 'Logan, UT',
     description: [
       'Built computer vision pipelines using YOLOv8 and Roboflow to detect curb ramps, pedestrian signage, and traffic lights in Google Street View imagery for ADA compliance analysis.',
-      'Automated image retrieval, GPS metadata extraction, and data preprocessing workflows to create geospatial datasets and heatmaps for city-scale accessibility evaluation.',
     ],
     highlights: [
-      'YOLOv8 and Roboflow pipelines for curb ramps, pedestrian signage, and traffic lights',
-      'Automated image retrieval, GPS metadata extraction, and preprocessing workflows',
-      'Geospatial datasets and heatmaps for city-scale accessibility evaluation',
+      'Automated image retrieval and GPS metadata extraction',
+      'Built geospatial datasets and accessibility heatmaps for cities including Salt Lake City and Logan, Utah',
     ],
     techStack: ['Python', 'YOLOv8', 'Roboflow', 'OpenCV', 'Google Street View'],
   },
@@ -119,13 +80,11 @@ export const roles: Role[] = [
     period: 'Aug 2023 - Dec 2023',
     location: 'Logan, UT',
     description: [
-      'Designed a custom C++ std::vector prototype using templates, iterators, and manual memory management to optimize large-dataset allocation and demonstrate advanced data structure design.',
-      'Held weekly office hours and graded assignments for an upper-division C++ course, providing debugging support on memory management, templates, iterators, and STL containers.',
+      'Built homework prototypes for an upper-division C++ course, including a custom std::vector with templates, iterators, and manual memory management.',
     ],
     highlights: [
-      'Custom std::vector prototype for large-dataset allocation',
-      'Templates, iterators, and manual memory management for advanced data structure design',
-      'Weekly office hours and assignment grading for an upper-division C++ course',
+      'Held weekly office hours, helping students debug templates, iterators, and STL containers',
+      'Graded student assignments',
     ],
     techStack: ['C++20', 'Templates', 'Iterators', 'STL', 'Manual Memory Management'],
   },
@@ -136,14 +95,11 @@ export const roles: Role[] = [
     period: 'Mar 2023 - Jun 2023',
     location: 'Remote',
     description: [
-      'Developed a full-stack workflow design tool using React, React Flow, C#/.NET, and Docker microservices, enabling users to create process workflows through a responsive drag-and-drop interface instead of manual XML editing.',
-      'Enabled JSON and XML workflow configuration import/export through Docker-integrated services, reducing manual configuration errors and improving developer productivity.',
+      'Developed a full-stack workflow design tool using React, React Flow, C#/.NET, and Docker microservices.',
     ],
     highlights: [
-      'React Flow process designer for workflow creation',
-      'C#/.NET API integrated with Docker microservices',
-      'JSON and XML workflow import/export support',
-      'Reduced manual configuration errors with a drag-and-drop workflow editor',
+      'Replaced manual XML editing with a drag-and-drop interface',
+      'Added JSON and XML import and export for workflow configurations',
     ],
     techStack: ['React', 'React Flow', 'C#', '.NET', 'Docker', 'JSON', 'XML'],
   },

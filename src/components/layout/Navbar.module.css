@@ -13,9 +13,10 @@
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  max-width: 1160px;
+  /* Same width and padding as <Container size="lg">, so the logo lines up with page content. */
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 var(--mantine-spacing-lg);
+  padding: 0 var(--mantine-spacing-md);
 }
 
 .logo {

@@ -3,6 +3,8 @@ const RAMP = ' .:-=+*oa#%@';
 const MONO = '"Geist Mono", monospace';
 const MONO_ADVANCE = 0.6;
 const SCROLL_TOLERANCE = 40;
+// Forming starts here so the first frame already shows characters, not a blank page.
+const FORM_START = 0.25;
 
 interface Word {
   text: string;
@@ -164,8 +166,9 @@ export function animateAsciiText(
     const startTime = performance.now();
     const tick = (now: number) => {
       const elapsed = clamp01((now - startTime) / duration);
+      const progress = direction === 'form' ? FORM_START + elapsed * (1 - FORM_START) : 1 - elapsed;
       ctx.clearRect(0, 0, width, height);
-      words.forEach((word) => drawWord(ctx, word, direction === 'form' ? elapsed : 1 - elapsed));
+      words.forEach((word) => drawWord(ctx, word, progress));
       if (elapsed >= 1) finish();
       else frame = requestAnimationFrame(tick);
     };

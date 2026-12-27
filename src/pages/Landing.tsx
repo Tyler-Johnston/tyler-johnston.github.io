@@ -13,14 +13,13 @@ import { IconArrowRight, IconMail } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { flagshipProjects } from '../data/projects';
 import { FlagshipCard } from '../components/ui/FlagshipCard';
-import { AsciiTerrain } from '../components/ui/AsciiTerrain';
 import { headshot } from '../data/imageAssets';
 
 const quickFacts = [
-  { label: 'Currently', value: 'WPP Enterprise Solutions' },
+  { label: 'Currently', value: 'Associate Back-End Engineer' },
   { label: 'Based in', value: 'Porto, Portugal' },
+  { label: 'Studying', value: 'MSc Information Management, NOVA IMS' },
   { label: 'Language', value: 'Portuguese B1' },
-  { label: 'Study', value: 'NOVA IMS MSc' },
 ];
 
 const focusAreas = [
@@ -40,8 +39,7 @@ const focusAreas = [
 
 export function Landing() {
   return (
-    <Box pos="relative">
-      <AsciiTerrain />
+    <Box>
       <Box py={{ base: 48, md: 72 }}>
         <Container size="lg">
           <Box
@@ -64,10 +62,6 @@ export function Landing() {
                 }}
               >
                 <Stack gap="lg">
-                  <Text size="sm" c="dimmed">
-                    Porto, Portugal
-                  </Text>
-
                   <Title
                     order={1}
                     className="landing-hero-title"
@@ -76,45 +70,23 @@ export function Landing() {
                       lineHeight: 1.12,
                     }}
                   >
-                    Full-stack developer building production software, data tools, and game systems.
+                    I build production software, data tools, and games.
                   </Title>
 
-                  <Box className="landing-hero-image-mobile">
-                    <Box
-                      style={{
-                        padding: '8px',
-                        border: '1px solid var(--line)',
-                        background: 'var(--surface)',
-                      }}
-                    >
-                      <Box
-                        style={{
-                          overflow: 'hidden',
-                          border: '1px solid var(--line)',
-                        }}
-                      >
-                        <Image
-                          src={headshot}
-                          alt="Tyler Johnston"
-                          fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
-                        />
-                      </Box>
-                    </Box>
-                  </Box>
                   <Text size="lg" c="dimmed" maw={720} lh={1.8}>
-                    I’m Tyler Johnston, a full-stack developer based in Porto. I build client-facing
-                    applications, backend services, data tools, and workflow systems using C#/.NET,
-                    TypeScript, Python, and SQL.
+                    I’m Tyler Johnston, a back-end engineer at WPP Enterprise Solutions, working mostly
+                    with Shopify. Before that, I built workflow applications for aerospace and
+                    steel-manufacturing teams.
                   </Text>
 
                   <Group gap="sm" wrap="wrap">
                     <Button
                       component={Link}
-                      to="/experience"
+                      to="/projects"
                       size="md"
                       rightSection={<IconArrowRight size={16} />}
                     >
-                      See Experience
+                      See Projects
                     </Button>
                     <Button
                       component="a"
@@ -141,7 +113,7 @@ export function Landing() {
 
             <div>
               <Box
-                className="landing-hero-image-desktop"
+                className="landing-hero-image"
                 style={{
                   padding: '16px',
                   border: '1px solid var(--line)',
@@ -172,15 +144,11 @@ export function Landing() {
               borderTop: '1px solid var(--line)',
             }}
           >
-            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={0}>
-              {quickFacts.map((fact, i) => (
+            <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing={{ base: 0, sm: 24 }}>
+              {quickFacts.map((fact) => (
                 <Box
                   className="landing-fact"
                   key={fact.label}
-                  style={{
-                    padding: '6px 18px 22px',
-                    borderRight: i < quickFacts.length - 1 ? '1px solid var(--line)' : 'none',
-                  }}
                 >
                   <Text size="sm" c="dimmed">
                     {fact.label}
@@ -197,7 +165,7 @@ export function Landing() {
 
       <Container size="lg" py={64}>
         <Title order={2} mb={32} style={{ fontSize: 'clamp(1.7rem, 4vw, 2.2rem)' }}>
-          My best work
+          Featured projects
         </Title>
 
         <Stack gap="xl">

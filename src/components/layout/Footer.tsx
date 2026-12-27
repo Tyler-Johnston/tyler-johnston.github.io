@@ -1,4 +1,4 @@
-import { Group, Text, ActionIcon, Box, Stack, Anchor } from '@mantine/core';
+import { Container, Group, Text, ActionIcon, Box, Stack, Anchor } from '@mantine/core';
 import { IconBrandGithub, IconBrandLinkedin, IconMail, IconDownload } from '@tabler/icons-react';
 
 export function Footer() {
@@ -8,20 +8,19 @@ export function Footer() {
     <Box
       component="footer"
       py="xl"
-      px="lg"
       mt={80}
       style={{
         borderTop: '1px solid var(--line)',
       }}
     >
-      <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+      <Container size="lg">
         <Group justify="space-between" wrap="wrap" gap="lg" align="flex-start">
           <Stack gap={4}>
             <Text className="mono-title" size="sm">
               Tyler Johnston
             </Text>
             <Text size="sm" c="dimmed">
-              Full-stack developer in Porto. {year}
+              Back-end engineer in Porto. {year}
             </Text>
             <Group gap="sm" wrap="wrap" mt={4}>
               <Anchor href="/cv.pdf" target="_blank" c="accent" size="sm">
@@ -70,7 +69,7 @@ export function Footer() {
             </ActionIcon>
           </Group>
         </Group>
-      </div>
+      </Container>
     </Box>
   );
 }

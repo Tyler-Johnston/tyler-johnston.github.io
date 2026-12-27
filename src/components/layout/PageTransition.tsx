@@ -2,9 +2,9 @@ import { ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { Location, useLocation } from 'react-router-dom';
 import { animateAsciiText } from './asciiText';
 
-const LEAVE_MS = 260;
-const ENTER_MS = 800;
-const FADE_IN_MS = 320;
+const LEAVE_MS = 160;
+const ENTER_MS = 560;
+const FADE_IN_MS = 220;
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

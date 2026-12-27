@@ -20,19 +20,8 @@ import {
 } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { grad, usuLogo, novaImsLogo } from '../data/imageAssets';
+import { skillGroups } from '../data/experience';
 import { TechBadge } from '../components/ui/TechBadge';
-
-const programming = ['C#', 'TypeScript', 'JavaScript', 'Python', 'SQL'];
-const frameworks = ['.NET', 'REST APIs', 'React.js', 'Angular 17+', 'Docker'];
-const dataAndBI = ['Pandas', 'Power BI', 'Microsoft Fabric', 'Supabase'];
-const devOpsAndQA = ['Git', 'Agile/Scrum', 'CI/CD', 'Unit Testing', 'QA workflows'];
-
-const skillGroups = [
-  { title: 'Programming', items: programming },
-  { title: 'Frameworks & Tools', items: frameworks },
-  { title: 'Data & BI', items: dataAndBI },
-  { title: 'DevOps & QA', items: devOpsAndQA },
-];
 
 export function About() {
   return (
@@ -69,9 +58,8 @@ export function About() {
           </Text>
 
           <Text size="md" lh={1.85} c="dimmed">
-            I’m currently an Associate Back-end Engineer at WPP Enterprise Solutions, working with AWS
-            and preparing for TypeScript and AI systems work in the e-commerce sector. Alongside my
-            role, I’m pursuing an MSc in Information Management at NOVA IMS, specializing in Business
+            I’m currently an Associate Back-End Engineer at WPP Enterprise Solutions, working mostly
+            with Shopify for an e-commerce client. Alongside my role, I’m pursuing an MSc in Information Management at NOVA IMS, specializing in Business
             Intelligence.
           </Text>
 
@@ -133,7 +121,7 @@ export function About() {
 
       <Stack gap={4} mb={22}>
         <Title order={2}>
-          Stack and toolset
+          Skills and certifications
         </Title>
       </Stack>
 
@@ -144,7 +132,7 @@ export function About() {
           borderTop: '1px solid var(--line)',
         }}
       >
-        <SimpleGrid className="about-skills-grid" cols={2} spacing={{ base: 16, md: 32 }}>
+        <SimpleGrid className="about-skills-grid" cols={2} spacing={0}>
           {skillGroups.map((group) => (
             <Stack key={group.title} gap="sm" py={18}>
               <Text size="sm" c="dimmed">
@@ -214,7 +202,7 @@ export function About() {
                   M.S. Information Management, Business Intelligence
                 </Text>
                 <Text size="sm" c="dimmed">
-                  Currently enrolled, expected 2027
+                  Currently enrolled, expected July 2027
                 </Text>
               </Stack>
             </Group>

@@ -6,6 +6,7 @@ import { usePageTracking } from '../hooks/usePageTracking';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { Navbar } from './components/layout/Navbar';
 import { PageTransition } from './components/layout/PageTransition';
+import { AsciiTerrain } from './components/ui/AsciiTerrain';
 import { Footer } from './components/layout/Footer';
 import { Landing } from './pages/Landing';
 import { Projects } from './pages/Projects';
@@ -32,6 +33,7 @@ function PageTrackerWrapper() {
     <>
       <Navbar />
       <main style={{ minHeight: 'calc(100vh - 64px)' }}>
+        <AsciiTerrain />
         <PageTransition>
           {(location) => (
             <Routes location={location}>
