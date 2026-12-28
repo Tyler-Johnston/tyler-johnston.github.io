@@ -81,7 +81,7 @@ export function About() {
           <Image
             src={grad}
             alt="Tyler Johnston at Utah State University in cap and gown"
-            style={{ border: '1px solid var(--line)' }}
+            style={{ border: '1px solid var(--line)', aspectRatio: '3 / 2' }}
             fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
           />
         </Box>

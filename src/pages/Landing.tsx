@@ -113,6 +113,8 @@ export function Landing() {
                   <Image
                     src={headshot}
                     alt="Tyler Johnston"
+                    // Reserves the photo's space so the centred copy doesn't jump when it loads.
+                    style={{ aspectRatio: '4 / 5' }}
                     fallbackSrc="https://placehold.co/600x720/181c26/3e7cb1?text=Tyler+Johnston"
                   />
                 </Box>
