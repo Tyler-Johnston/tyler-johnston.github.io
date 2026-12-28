@@ -86,7 +86,7 @@ function drawWord(ctx: CanvasRenderingContext2D, word: Word, progress: number) {
     return;
   }
 
-  // Proportional words resolve whole; their stand-in is scaled to the same width.
+  // Proportional words resolve whole; their stand-in is scaled to about the same width.
   const q = resolved(0);
   if (q >= 1) {
     ctx.globalAlpha = 1;
@@ -100,9 +100,12 @@ function drawWord(ctx: CanvasRenderingContext2D, word: Word, progress: number) {
     glyphs += RAMP[Math.floor(q * (8 + 4 * hash(i, word.id)))];
   }
   ctx.globalAlpha = 0.82;
-  ctx.font = `400 ${word.width / (word.text.length * MONO_ADVANCE)}px ${MONO}`;
+  // Whole-pixel sizes let words share rasterised glyphs; a size per word stutters on phones.
+  const size = Math.max(1, Math.round(word.width / (word.text.length * MONO_ADVANCE)));
+  const inset = (word.width - size * word.text.length * MONO_ADVANCE) / 2;
+  ctx.font = `400 ${size}px ${MONO}`;
   ctx.letterSpacing = '0px';
-  ctx.fillText(glyphs, word.x, word.baseline);
+  ctx.fillText(glyphs, word.x + inset, word.baseline);
 }
 
 /**

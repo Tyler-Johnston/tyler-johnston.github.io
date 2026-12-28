@@ -12,7 +12,7 @@ const CELL_HEIGHT = 16;
 const FRAME_MS = 60;
 const GLIDE_EASE_MS = 260;
 const GLIDE_DONE = 0.004;
-const SHADE_OPACITY = [0.1, 0.2, 0.34, 0.52, 0.8];
+const SHADES = [0.1, 0.2, 0.34, 0.52, 0.8].map((opacity) => `rgba(255, 255, 255, ${opacity})`);
 const NARROW_WIDTH = 820;
 
 // Where along the landscape each page looks; the view glides between them.
@@ -35,16 +35,14 @@ function terrainHeight(u: number, v: number, t: number) {
 }
 
 // Faint on the left, behind the copy, and strongest on the right.
-function createShades(ctx: CanvasRenderingContext2D, width: number) {
+function createTint(ctx: CanvasRenderingContext2D, width: number) {
   const narrow = width < NARROW_WIDTH;
-  return SHADE_OPACITY.map((opacity) => {
-    const gradient = ctx.createLinearGradient(0, 0, width, 0);
-    gradient.addColorStop(0, `rgba(150, 164, 196, ${opacity * (narrow ? 0.3 : 0.16)})`);
-    gradient.addColorStop(0.55, `rgba(150, 164, 196, ${opacity * (narrow ? 0.3 : 0.24)})`);
-    gradient.addColorStop(0.8, `rgba(135, 175, 206, ${opacity * (narrow ? 0.34 : 0.8)})`);
-    gradient.addColorStop(1, `rgba(76, 143, 199, ${opacity * (narrow ? 0.42 : 1)})`);
-    return gradient;
-  });
+  const gradient = ctx.createLinearGradient(0, 0, width, 0);
+  gradient.addColorStop(0, `rgba(150, 164, 196, ${narrow ? 0.3 : 0.16})`);
+  gradient.addColorStop(0.55, `rgba(150, 164, 196, ${narrow ? 0.3 : 0.24})`);
+  gradient.addColorStop(0.8, `rgba(135, 175, 206, ${narrow ? 0.34 : 0.8})`);
+  gradient.addColorStop(1, `rgba(76, 143, 199, ${narrow ? 0.42 : 1})`);
+  return gradient;
 }
 
 /** Decorative animated landscape shared by every page; stays mounted across routes. */
@@ -68,7 +66,7 @@ export function AsciiTerrain() {
 
     let width = 0;
     let height = 0;
-    let shades: CanvasGradient[] = [];
+    let tint: CanvasGradient | undefined;
     let pointer = 0.5;
     let drift = 0.5;
     let camera = stillPosition ?? positionRef.current;
@@ -77,6 +75,7 @@ export function AsciiTerrain() {
     let frame = 0;
 
     const draw = () => {
+      if (!tint) return;
       const cols = Math.ceil(width / CELL_WIDTH);
       const rows = Math.ceil(height / CELL_HEIGHT);
       const aspect = width / height;
@@ -85,21 +84,27 @@ export function AsciiTerrain() {
 
       for (let row = 0; row < rows; row++) {
         const v = (row / rows) * 2.1;
-        const lines = shades.map(() => new Array<string>(cols).fill(' '));
+        const lines = SHADES.map(() => new Array<string>(cols).fill(' '));
         for (let col = 0; col < cols; col++) {
           const u = (col / cols) * aspect * 1.15 + (drift - 0.5) * 0.5 + camera;
           const z = terrainHeight(u, v, t);
           const slope = z - terrainHeight(u - 0.045, v - 0.05, t);
           const level = Math.max(0, Math.min(0.999, 0.42 + z * 0.42 + slope * 2.6));
-          lines[Math.floor(level * shades.length)][col] = RAMP[Math.floor(level * RAMP.length)];
+          lines[Math.floor(level * SHADES.length)][col] = RAMP[Math.floor(level * RAMP.length)];
         }
         lines.forEach((line, i) => {
           const text = line.join('');
           if (!text.trim()) return;
-          ctx.fillStyle = shades[i];
+          ctx.fillStyle = SHADES[i];
           ctx.fillText(text, 0, row * CELL_HEIGHT);
         });
       }
+
+      // Tint the finished frame once: filling text with a gradient is very slow in Safari.
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = tint;
+      ctx.fillRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'source-over';
     };
 
     const resize = () => {
@@ -112,7 +117,7 @@ export function AsciiTerrain() {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.font = FONT;
       ctx.textBaseline = 'top';
-      shades = createShades(ctx, width);
+      tint = createTint(ctx, width);
       draw();
     };
 
@@ -131,6 +136,8 @@ export function AsciiTerrain() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      // Taps and scrolls would make the landscape lurch sideways.
+      if (event.pointerType === 'touch') return;
       pointer = event.clientX / window.innerWidth;
     };
 
