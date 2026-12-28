@@ -23,7 +23,7 @@ export const skillGroups: SkillGroup[] = [
   },
   { title: 'Data & BI', items: ['Oracle SQL', 'PostgreSQL', 'Power BI', 'Microsoft Fabric', 'Pandas'] },
   { title: 'Certifications', items: ['AWS Certified Cloud Practitioner (Nov 2026)'] },
-  { title: 'Languages', items: ['English (Native)', 'Portuguese (B1)'] },
+  { title: 'Languages', items: ['English (Native)', 'Portuguese (B1, certified by LanguageCraft)'] },
 ];
 
 export const roles: Role[] = [
@@ -40,7 +40,7 @@ export const roles: Role[] = [
       'Audited 2,100+ custom code entries in a multi-market Shopify theme using AI coding tools, scoring each for risk and finding that more than half had exact copies elsewhere in the theme',
       'Completed AWS training during onboarding and earned the AWS Certified Cloud Practitioner certification',
     ],
-    techStack: ['Shopify', 'Liquid', 'JavaScript'],
+    techStack: ['Shopify', 'Liquid', 'JavaScript', 'TypeScript', 'AWS'],
   },
   {
     id: 'footprints',
@@ -49,9 +49,10 @@ export const roles: Role[] = [
     period: 'Mar 2024 - Aug 2025',
     location: 'Logan, UT',
     description: [
-      'Built and maintained production workflow applications for aerospace and steel-manufacturing engineering teams using C#/.NET, REST APIs, Oracle SQL, JavaScript (Ext JS, jQuery), 4D, and Visual Basic.',
+      'Built and maintained production workflow applications for aerospace and steel-manufacturing engineering teams.',
     ],
     highlights: [
+      'Helped modernize engineering software for a long-standing aerospace client, replacing a legacy 4D system of many separate parts with a single C#/.NET back end and a JavaScript front end',
       'Completed 240+ full-stack tasks across Agile sprints, turning stakeholder requirements into working features',
       'Served as a dedicated QA owner for releases, testing changes across the stack and tracing defects to their root cause',
       'Optimized SQL queries, service-layer logic, and data retrieval across production systems',
@@ -65,13 +66,13 @@ export const roles: Role[] = [
     period: 'Jan 2024 - May 2024',
     location: 'Logan, UT',
     description: [
-      'Built computer vision pipelines using YOLOv8 and Roboflow to detect curb ramps, pedestrian signage, and traffic lights in Google Street View imagery for ADA compliance analysis.',
+      'Built computer vision pipelines to detect curb ramps, pedestrian signage, and traffic lights in Google Street View imagery, to help assess street accessibility under the Americans with Disabilities Act (ADA).',
     ],
     highlights: [
       'Automated image retrieval and GPS metadata extraction',
       'Built geospatial datasets and accessibility heatmaps for cities including Salt Lake City and Logan, Utah',
     ],
-    techStack: ['Python', 'YOLOv8', 'Roboflow', 'OpenCV', 'Google Street View'],
+    techStack: ['Python', 'YOLOv8', 'Roboflow', 'OpenCV'],
   },
   {
     id: 'cpp-ta',
@@ -80,13 +81,14 @@ export const roles: Role[] = [
     period: 'Aug 2023 - Dec 2023',
     location: 'Logan, UT',
     description: [
-      'Built homework prototypes for an upper-division C++ course, including a custom std::vector with templates, iterators, and manual memory management.',
+      'Supported students in an upper-division modern C++ course and prototyped new homework assignments for future semesters.',
     ],
     highlights: [
-      'Held weekly office hours, helping students debug templates, iterators, and STL containers',
-      'Graded student assignments',
+      'Built several assignment prototypes, including a templated vector class that stores its elements in a linked list of fixed-size buckets and splits each bucket as it fills',
+      'Wrote custom bidirectional iterators for the vector and tested its insert, remove, and bucket-splitting logic with GoogleTest',
+      'Graded assignments and held weekly office hours, helping students debug templates, iterators, and STL containers',
     ],
-    techStack: ['C++20', 'Templates', 'Iterators', 'STL', 'Manual Memory Management'],
+    techStack: ['C++20', 'STL', 'CMake', 'GoogleTest'],
   },
   {
     id: 'sdl',
@@ -95,12 +97,13 @@ export const roles: Role[] = [
     period: 'Mar 2023 - Jun 2023',
     location: 'Remote',
     description: [
-      'Developed a full-stack workflow design tool using React, React Flow, C#/.NET, and Docker microservices.',
+      'Developed a full-stack visual workflow editor that replaced manual XML editing, letting users build pipelines by dragging, dropping, and connecting nodes.',
     ],
     highlights: [
-      'Replaced manual XML editing with a drag-and-drop interface',
-      'Added JSON and XML import and export for workflow configurations',
+      'Built the drag-and-drop canvas with React Flow, giving each node its own editable parameters',
+      'Added JSON and XML import and export, so finished workflows no longer had to be written by hand',
+      'Worked across the React front end and the .NET microservices behind it, running in Docker',
     ],
-    techStack: ['React', 'React Flow', 'C#', '.NET', 'Docker', 'JSON', 'XML'],
+    techStack: ['React', 'React Flow', 'C#', '.NET', 'Docker'],
   },
 ];
