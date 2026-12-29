@@ -46,9 +46,9 @@ export function About() {
           <Text lh={1.8} c="dimmed">
             Before that, I built workflow applications for aerospace and steel-manufacturing teams,
             worked on computer vision research, and helped teach C++ at Utah State. Outside of work, I
-            build games and learning tools like{' '}
-            <Link to="/projects/parallax-poker" className="inline-link">Parallax Poker</Link> and{' '}
-            <Link to="/projects/flashcard-dungeon" className="inline-link">Flashcard Dungeon</Link>.
+            build learning tools and games like{' '}
+            <Link to="/projects/flashcard-dungeon" className="inline-link">Flashcard Dungeon</Link> and{' '}
+            <Link to="/projects/parallax-poker" className="inline-link">Parallax Poker</Link>.
           </Text>
           <Group gap="sm" mt={4}>
             <Button component="a" href="/cv.pdf" target="_blank" leftSection={<IconDownload size={16} />}>

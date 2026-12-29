@@ -33,12 +33,8 @@ import blockbuilder from '../../images/other_projects/blockbuilder.webp';
 import aws from '../../images/other_projects/aws-widget-requests-thumbnail.svg';
 import vinyltracker from '../../images/other_projects/vinyltracker.webp';
 import snakegame from '../../images/other_projects/snakegame.webp';
-import lunarlander from '../../images/other_projects/lunarlander.webp';
-import maze from '../../images/other_projects/maze.webp';
 import absentee from '../../images/other_projects/absentee-analysis-thumbnail.svg';
 import jobMarket from '../../images/other_projects/utah-programmer-job-market-analysis-thumbnail.svg';
-import customerBehavior from '../../images/other_projects/customer-behavior-analysis-thumbnail.svg';
-import cartpole from '../../images/other_projects/cartpole1.webp';
 import bees from '../../images/other_projects/beehive-weight-prediction-thumbnail.svg';
 import facialExpression from '../../images/other_projects/facial-expression-recognition-thumbnail.svg';
 
@@ -69,12 +65,8 @@ export {
   aws,
   vinyltracker,
   snakegame,
-  lunarlander,
-  maze,
   absentee,
   jobMarket,
-  customerBehavior,
-  cartpole,
   bees,
   facialExpression,
 };

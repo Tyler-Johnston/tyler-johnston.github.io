@@ -5,10 +5,9 @@ import { Link } from 'react-router-dom';
 import { categoryLabels, projects, ProjectCategory } from '../data/projects';
 import { ProjectCard } from '../components/ui/ProjectCard';
 
-type ProjectTab = 'all' | 'archive' | ProjectCategory;
+type ProjectTab = 'all' | ProjectCategory;
 
-const tabValues: Array<'all' | ProjectCategory> = ['all', 'webDev', 'gameDev', 'dataAnalytics', 'machineLearning'];
-const archiveOrder = ['cartpole-rl', 'lunar-lander', 'customer-behavior', 'maze-game'];
+const tabValues: ProjectTab[] = ['all', 'webDev', 'gameDev', 'dataAnalytics', 'machineLearning'];
 
 // Manual strength ranking (proudest work first within each category); featured projects
 // are pinned ahead of this via the featured sort key below.
@@ -29,27 +28,16 @@ export function Projects() {
 
   const orderedProjects = useMemo(
     () =>
-      projects
-        .filter((project) => !project.archived)
-        .sort((a, b) => {
-          const featuredDiff = Number(!!b.featured) - Number(!!a.featured);
-          return featuredDiff !== 0 ? featuredDiff : projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id);
-        }),
+      [...projects].sort((a, b) => {
+        const featuredDiff = Number(!!b.featured) - Number(!!a.featured);
+        return featuredDiff !== 0 ? featuredDiff : projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id);
+      }),
     [],
   );
 
-  const archivedProjects = useMemo(
-    () => projects
-      .filter((project) => project.archived)
-      .sort((a, b) => archiveOrder.indexOf(a.id) - archiveOrder.indexOf(b.id)),
-    [],
-  );
-
-  const filtered = activeTab === 'archive'
-    ? archivedProjects
-    : activeTab === 'all'
-      ? orderedProjects
-      : orderedProjects.filter((project) => project.category === activeTab);
+  const filtered = activeTab === 'all'
+    ? orderedProjects
+    : orderedProjects.filter((project) => project.category === activeTab);
 
   return (
     <Container size="lg" py={60}>
@@ -66,9 +54,6 @@ export function Projects() {
               {tab === 'all' ? 'All' : categoryLabels[tab]}
             </Tabs.Tab>
           ))}
-          <Tabs.Tab value="archive" className="site-button projects-tab projects-tab-archive">
-            Archive
-          </Tabs.Tab>
         </Tabs.List>
       </Tabs>
 

@@ -399,12 +399,6 @@ a {
   }
 }
 
-@media (min-width: 62em) {
-  .projects-tab-archive {
-    margin-left: auto;
-  }
-}
-
 @media (hover: none) {
   .project-image-trigger__hint {
     opacity: 1;

@@ -1,4 +1,4 @@
-import { fdBattleHero, absentee, aws, vinyltracker, snakegame, lunarlander, maze, jobMarket, customerBehavior, cartpole, bees, facialExpression, ppKing } from './imageAssets';
+import { fdBattleHero, absentee, aws, vinyltracker, snakegame, jobMarket, bees, facialExpression, ppKing } from './imageAssets';
 
 export type ProjectCategory = 'webDev' | 'gameDev' | 'dataAnalytics' | 'machineLearning';
 
@@ -13,7 +13,6 @@ export interface Project {
   techStack: string[];
   category: ProjectCategory;
   featured?: boolean;
-  archived?: boolean;
 }
 
 export const projects: Project[] = [
@@ -83,28 +82,6 @@ export const projects: Project[] = [
     category: 'gameDev',
   },
   {
-    id: 'lunar-lander',
-    title: 'Lunar Lander',
-    description:
-      'A physics-based lunar descent simulator with procedurally generated terrain, fuel management, and high scores.',
-    imageUrl: lunarlander,
-    projectUrl: 'https://github.com/Tyler-Johnston/Lunar-Lander',
-    techStack: ['C#', '.NET', 'MonoGame'],
-    category: 'gameDev',
-    archived: true,
-  },
-  {
-    id: 'maze-game',
-    title: 'Maze Game',
-    description:
-      'Procedurally generated mazes with guaranteed solvable paths across multiple grid sizes.',
-    imageUrl: maze,
-    projectUrl: 'https://github.com/Tyler-Johnston/Maze-Game',
-    techStack: ['C#', '.NET', 'MonoGame'],
-    category: 'gameDev',
-    archived: true,
-  },
-  {
     id: 'utah-job-market',
     title: 'Utah Programmer Job Market Analysis',
     description:
@@ -113,28 +90,6 @@ export const projects: Project[] = [
     projectUrl: 'https://github.com/Tyler-Johnston/Utah-Programmer-Job-Market-Analysis',
     techStack: ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn'],
     category: 'dataAnalytics',
-  },
-  {
-    id: 'customer-behavior',
-    title: 'Customer Behavior Analysis',
-    description:
-      'A logistic-regression and SVM study of shopper purchase intent and bank customer churn.',
-    imageUrl: customerBehavior,
-    projectUrl: 'https://github.com/Tyler-Johnston/Customer-Behavior-Analysis',
-    techStack: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn'],
-    category: 'dataAnalytics',
-    archived: true,
-  },
-  {
-    id: 'cartpole-rl',
-    title: 'CartPole RL',
-    description:
-      'A reinforcement learning agent trained with DQN to balance a pole on a cart.',
-    imageUrl: cartpole,
-    projectUrl: 'https://github.com/Tyler-Johnston/cs5600-cartpole-reinforcement-learning',
-    techStack: ['Python', 'PyTorch', 'OpenAI Gym'],
-    category: 'machineLearning',
-    archived: true,
   },
   {
     id: 'beehive-weight',
