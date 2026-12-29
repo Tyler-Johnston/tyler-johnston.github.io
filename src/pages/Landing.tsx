@@ -17,14 +17,19 @@ import { ProjectCard } from '../components/ui/ProjectCard';
 import { TextLink } from '../components/ui/TextLink';
 import { headshot } from '../data/imageAssets';
 
-const quickFacts = ['Porto, Portugal', 'MSc, NOVA IMS (Jul 2027)', 'AWS Certified', 'Portuguese B1'];
+const quickFacts = [
+  { label: 'Based in', value: 'Porto', detail: 'Portugal' },
+  { label: 'Works with', value: 'C#, TypeScript', detail: 'React, Angular, SQL' },
+  { label: 'Studying', value: 'MSc at NOVA IMS', detail: 'Finishing Jul 2027' },
+  { label: 'Languages', value: 'English (native)', detail: 'Portuguese (B1)' },
+];
 const featuredProjects = projects.filter((project) => project.featured);
 const recentRoles = roles.slice(0, 3);
 
 export function Landing() {
   return (
     <Box>
-      <Box py={{ base: 48, md: 72 }}>
+      <Box pt={{ base: 48, md: 72 }} pb={48}>
         <Container size="lg">
           <Box
             className="landing-hero-grid"
@@ -122,11 +127,15 @@ export function Landing() {
             </div>
           </Box>
 
-          <ul className="landing-facts" aria-label="Quick facts">
+          <dl className="landing-facts" aria-label="Quick facts">
             {quickFacts.map((fact) => (
-              <li key={fact}>{fact}</li>
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+                <dd className="landing-facts-detail">{fact.detail}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Container>
       </Box>
 

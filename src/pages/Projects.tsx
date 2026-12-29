@@ -13,8 +13,8 @@ const archiveOrder = ['cartpole-rl', 'lunar-lander', 'customer-behavior', 'maze-
 // Manual strength ranking (proudest work first within each category); featured projects
 // are pinned ahead of this via the featured sort key below.
 const projectOrder = [
-  'parallax-poker',
   'flashcard-dungeon',
+  'parallax-poker',
   'vinyl-tracker',
   'aws-widget-requests',
   'multiplayer-snake',
