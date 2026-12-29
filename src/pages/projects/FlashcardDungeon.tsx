@@ -13,6 +13,7 @@ import { IconArrowLeft, IconExternalLink, IconShieldCheck, IconRefresh, IconFlas
 import { Link } from 'react-router-dom';
 import {
   fdBattleHero,
+  fdBattleHeroClip,
   fdBattleStandard,
   fdBattleMultipleChoice,
   fdBattleActiveRecall,
@@ -58,6 +59,15 @@ const researchHighlights = [
     title: 'A schedule the research cannot touch',
     text: 'Extra practice is logged without rescheduling a card, and retries or reconnects never count the same review twice.',
   },
+];
+
+// When each answer in battle_hero.mp4 is on screen, until the next question. Pausing then
+// goes back to just before that answer was picked, where the clip has a keyframe.
+const heroAnswers = [
+  { from: 1.6, until: 2.567, to: 1.41 },
+  { from: 4.16, until: 5.167, to: 3.98 },
+  { from: 6.73, until: 7.733, to: 6.54 },
+  { from: 9.23, until: Infinity, to: 9.04 },
 ];
 
 type Highlight = (typeof highlights)[number];
@@ -108,7 +118,7 @@ interface Shot {
 const reviewBattles: Shot[] = [
   { src: fdBattleStandard, label: 'Standard', note: 'Reveal the card, then grade your own recall. The grade sets when the card comes back.' },
   { src: fdBattleActiveRecall, label: 'Active Recall', note: 'No options to lean on. Type the answer from memory.' },
-  { src: fdBattleSpellSprint, label: 'Spell Sprint', note: 'Rebuild the word from scrambled letters before the timer runs out.' },
+  { src: fdBattleSpellSprint, label: 'Spell Sprint', note: 'Spell the word from a tray of letters before the timer runs out.' },
 ];
 
 const practiceBattles: Shot[] = [
@@ -213,7 +223,7 @@ export function FlashcardDungeon() {
                   background: 'var(--surface)',
                 }}
               >
-                <ZoomableProjectImage src={fdBattleHero} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
+                <ZoomableProjectImage src={fdBattleHero} clipSrc={fdBattleHeroClip} clipPauseSkips={heroAnswers} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
               </Box>
 
               <Text size="lg" c="dimmed" maw={720} lh={1.75} style={{ textWrap: 'pretty' }}>
@@ -246,7 +256,7 @@ export function FlashcardDungeon() {
             background: 'var(--surface)',
           }}
         >
-          <ZoomableProjectImage src={fdBattleHero} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
+          <ZoomableProjectImage src={fdBattleHero} clipSrc={fdBattleHeroClip} clipPauseSkips={heroAnswers} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
         </Box>
       </SimpleGrid>
 

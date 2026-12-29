@@ -1,6 +1,9 @@
 import { Image, Modal, UnstyledButton } from '@mantine/core';
+import { useState } from 'react';
 import { useDisclosure } from '@mantine/hooks';
 import { IconZoomIn } from '@tabler/icons-react';
+import { ClipErrorBoundary } from './ClipErrorBoundary';
+import { LoopingClip, type PauseSkip } from './LoopingClip';
 
 interface ZoomableProjectImageProps {
   src: string;
@@ -8,25 +11,44 @@ interface ZoomableProjectImageProps {
   fallbackSrc: string;
   height?: number;
   imagePosition?: string;
+  /** A looping video to show in place of the image, which becomes its still and its fallback. */
+  clipSrc?: string;
+  clipPauseSkips?: readonly PauseSkip[];
 }
 
 /** A self-contained screenshot trigger and full-size viewer for project pages. */
-export function ZoomableProjectImage({ src, alt, fallbackSrc, height, imagePosition }: ZoomableProjectImageProps) {
+export function ZoomableProjectImage({ src, alt, fallbackSrc, height, imagePosition, clipSrc, clipPauseSkips }: ZoomableProjectImageProps) {
+  const [clipFailed, setClipFailed] = useState(false);
+  const clip = clipFailed ? undefined : clipSrc;
+  const showStill = () => setClipFailed(true);
   const [opened, { open, close }] = useDisclosure(false);
 
   return (
     <>
-      <UnstyledButton className="project-image-trigger" onClick={open} aria-label={`Open ${alt} screenshot at full size`}>
-        <Image
-          src={src}
-          alt={alt}
-          fallbackSrc={fallbackSrc}
-          height={height}
-          fit={height ? 'contain' : undefined}
-          style={height ? { objectPosition: imagePosition ?? 'center' } : undefined}
-        />
-        <span className="project-image-trigger__hint" aria-hidden="true"><IconZoomIn size={18} /></span>
-      </UnstyledButton>
+      <div style={{ position: 'relative' }}>
+        {clip && (
+          <ClipErrorBoundary onError={showStill}>
+            <LoopingClip src={clip} still={src} alt={alt} pauseSkips={clipPauseSkips} onError={showStill} />
+          </ClipErrorBoundary>
+        )}
+        <UnstyledButton
+          className={clip ? 'project-image-trigger project-image-trigger--overlay' : 'project-image-trigger'}
+          onClick={open}
+          aria-label={`Open ${alt} ${clip ? 'clip' : 'screenshot'} at full size`}
+        >
+          {!clip && (
+            <Image
+              src={src}
+              alt={alt}
+              fallbackSrc={fallbackSrc}
+              height={height}
+              fit={height ? 'contain' : undefined}
+              style={height ? { objectPosition: imagePosition ?? 'center' } : undefined}
+            />
+          )}
+          <span className="project-image-trigger__hint" aria-hidden="true"><IconZoomIn size={18} /></span>
+        </UnstyledButton>
+      </div>
 
       <Modal
         opened={opened}
@@ -38,7 +60,20 @@ export function ZoomableProjectImage({ src, alt, fallbackSrc, height, imagePosit
         overlayProps={{ backgroundOpacity: 0.8, blur: 5 }}
         styles={{ content: { background: 'var(--surface)' }, header: { background: 'var(--surface)' } }}
       >
-        <Image src={src} alt={alt} fallbackSrc={fallbackSrc} fit="contain" style={{ maxHeight: '78dvh' }} />
+        {clip ? (
+          <ClipErrorBoundary onError={showStill}>
+            <LoopingClip
+              src={clip}
+              still={src}
+              alt={alt}
+              pauseSkips={clipPauseSkips}
+              onError={showStill}
+              style={{ maxWidth: 'calc(78dvh * 1088 / 1192)', marginInline: 'auto' }}
+            />
+          </ClipErrorBoundary>
+        ) : (
+          <Image src={src} alt={alt} fallbackSrc={fallbackSrc} fit="contain" style={{ maxHeight: '78dvh' }} />
+        )}
       </Modal>
     </>
   );

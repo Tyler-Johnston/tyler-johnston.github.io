@@ -17,6 +17,7 @@ import ppBoyWizard from '../../images/parallax_poker/ppBoyWizard.webp';
 
 // Flashcard Dungeon screenshots
 import fdBattleHero from '../../images/flashcard_dungeon/battle_hero.webp';
+import fdBattleHeroClip from '../../images/flashcard_dungeon/battle_hero.mp4';
 import fdBattleStandard from '../../images/flashcard_dungeon/battle_standard.webp';
 import fdBattleMultipleChoice from '../../images/flashcard_dungeon/battle_multiple_choice.webp';
 import fdBattleActiveRecall from '../../images/flashcard_dungeon/battle_active_recall.webp';
@@ -51,6 +52,7 @@ export {
   ppSteve,
   ppMalandro,
   fdBattleHero,
+  fdBattleHeroClip,
   fdBattleStandard,
   fdBattleMultipleChoice,
   fdBattleActiveRecall,
