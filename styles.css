@@ -222,6 +222,19 @@ a {
   font-weight: 400;
 }
 
+/* The negative margin keeps the label from making its row taller than a plain title. */
+.featured-label {
+  flex: none;
+  margin-block: -3px;
+  padding: 2px 8px;
+  background: var(--highlight);
+  color: var(--ink);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .section-heading {
   display: flex;
   flex-wrap: wrap;

@@ -37,11 +37,7 @@ export function ProjectCard({ project, large = false }: ProjectCardProps) {
           <Text className="mono-title" size={large ? 'xl' : 'md'} lh={1.3}>
             {project.title}
           </Text>
-          {project.featured && !large && (
-            <Text size="xs" c="dimmed">
-              Featured
-            </Text>
-          )}
+          {project.featured && !large && <span className="featured-label">Featured</span>}
         </Group>
         <Text size={large ? 'md' : 'sm'} c="dimmed" lh={1.65} style={{ flex: 1 }}>
           {project.description}
