@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Container,
   Title,
@@ -8,81 +9,54 @@ import {
   Button,
   Box,
 } from '@mantine/core';
-import { IconArrowLeft, IconExternalLink, IconShieldCheck, IconRefresh, IconFlask, IconDatabase, IconSchool, IconArrowsShuffle, IconLock } from '@tabler/icons-react';
+import { IconArrowLeft, IconExternalLink, IconShieldCheck, IconRefresh, IconFlask, IconArrowsShuffle, IconLock } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import {
-  fdDecksHome,
-  fdRoadmap,
-  fdRoadmapPersonal,
-  fdRoadmapCurated,
-  fdAvatarSelect,
-  fdShopHub,
-  fdBattleFlip,
+  fdBattleHero,
+  fdBattleStandard,
   fdBattleMultipleChoice,
   fdBattleActiveRecall,
+  fdBattleSpellSprint,
   fdBattleMatching,
   fdBattleWordSort,
-  fdBattleSpellSprint,
-  fdBattleAudioChoice,
-  fdBattleAudioRecall,
   fdBestiary,
-  fdBestiaryDetail,
-  fdBestiaryDetail2,
-  fdIconPack,
-  fdCardEditor,
-  fdDeckNotes,
-  fdCardAudioTts,
-  fdProfile,
-  fdQuests,
+  fdMap,
+  fdRoadmap,
+  fdFighterSelect,
 } from '../../data/imageAssets';
+import { ProjectScreenshotGrid } from '../../components/ui/ProjectScreenshotGrid';
 import { ZoomableProjectImage } from '../../components/ui/ZoomableProjectImage';
-import { ScreenshotCarousel, CarouselItem } from '../../components/ui/ScreenshotCarousel';
 
 const techStack = ['Angular', 'TypeScript', 'IndexedDB', 'Supabase', 'PostgreSQL'];
 
 const highlights = [
   {
-    icon: IconShieldCheck,
-    title: "Every user's data, isolated by design",
-    text: 'Decks, cards, and progress are scoped per user with row-level security, and sensitive writes like purchases run through server-side Edge Functions and Postgres RPCs instead of trusting the client.',
-  },
-  {
-    icon: IconDatabase,
-    title: 'Works offline, no exceptions',
-    text: 'IndexedDB is the local source of truth on every device, so studying never depends on having a connection.',
-  },
-  {
     icon: IconRefresh,
-    title: 'Realtime sync across every device',
-    text: 'Supabase Postgres Changes push deck and progress updates to every open device within seconds, with a fallback sync path if the connection ever drops.',
+    title: 'Study offline, sync later',
+    text: 'Reviews are saved to IndexedDB first, so studying does not wait on a connection. Supabase then syncs decks and progress across devices.',
+  },
+  {
+    icon: IconShieldCheck,
+    title: 'Private by design',
+    text: 'Row-level security scopes decks, cards, and progress to each user. Purchases run through server-side functions instead of trusting the browser.',
   },
   {
     icon: IconFlask,
-    title: 'Tested across the whole stack',
-    text: 'Vitest covers the Angular client, and pgTAP covers server-side Postgres logic directly, so test coverage doesn\'t stop at the edge of the database.',
+    title: 'Tested down to the database',
+    text: 'More than 500 Vitest files cover the Angular app, and pgTAP tests check the Postgres logic directly.',
   },
 ];
 
 const researchHighlights = [
   {
-    icon: IconSchool,
-    title: 'A versioned study protocol',
-    text: 'The app doubles as the research platform for my NOVA IMS MSc thesis, prepared for a pilot study with a versioned study protocol.',
-  },
-  {
     icon: IconArrowsShuffle,
-    title: 'Randomized supplementary retrieval',
-    text: 'Previously reviewed cards that are not yet due are sampled at random without replacement, so extra retrieval practice can be studied without disturbing the regular schedule.',
-  },
-  {
-    icon: IconDatabase,
-    title: 'An append-only research ledger',
-    text: 'Every study event is written to an append-only IndexedDB ledger and synced idempotently to Supabase Postgres, so retries and reconnects never duplicate or rewrite the record.',
+    title: 'Randomized extra practice',
+    text: 'Some cards that are not due yet are drawn at random for extra practice, so later recall can be compared with similar cards that were not drawn.',
   },
   {
     icon: IconLock,
-    title: 'Scheduling the research cannot touch',
-    text: 'FSRS-6 updates only run against single-use review authorizations, and supplementary retrieval is logged without ever rescheduling a card.',
+    title: 'A schedule the research cannot touch',
+    text: 'Extra practice is logged without rescheduling a card, and retries or reconnects never count the same review twice.',
   },
 ];
 
@@ -125,72 +99,82 @@ function HighlightCard({ item }: { item: Highlight }) {
   );
 }
 
-interface Chapter {
-  number: string;
-  title: string;
-  description: string;
-  items: CarouselItem[];
+interface Shot {
+  src: string;
+  label: string;
+  note: string;
 }
 
-const chapters: Chapter[] = [
-  {
-    number: '01',
-    title: 'Create your own decks and cards',
-    description: 'Create your own decks, populate them with cards using the card editor, generate Google TTS audio in multiple languages, add icon packs for visuals, and keep personal notes right in the app.',
-    items: [
-      { src: fdCardEditor, alt: 'Deck card editor', label: 'Card editor', note: 'Every card can be searched, tagged, and edited inline, front and back, without leaving the deck.' },
-      { src: fdCardAudioTts, alt: 'TTS audio generation', label: 'Audio generation', note: 'Any deck can be sent through Google TTS to generate spoken audio in the language and voice you choose.' },
-      { src: fdIconPack, alt: 'Icon pack picker', label: 'Icon packs', note: 'Cards can be given visuals from a built-in icon library instead of hunting down your own art.' },
-      { src: fdDeckNotes, alt: 'Deck reference notes', label: 'Deck notes', note: 'Each deck can carry its own reference notes, like conjugation tables and grammar explanations.' },
-    ],
-  },
-  {
-    number: '02',
-    title: 'Follow custom or curated roadmaps',
-    description: 'Follow a curated roadmap or build your own from scratch, laid out as a skill tree, with a growing catalog of curated language and knowledge tracks to pull from.',
-    items: [
-      { src: fdRoadmap, alt: 'Skill-tree roadmap', label: 'Skill-tree layout', note: 'Curriculum content is mapped as a skill tree, with a boss "Section Review" at the end of every zone.' },
-      { src: fdRoadmapPersonal, alt: 'Personal roadmap', label: 'Personal roadmaps', note: 'Custom roadmaps you build yourself sit alongside a one-tap option to create a new one from scratch.' },
-      { src: fdRoadmapCurated, alt: 'Curated roadmap', label: 'Curated tracks', note: 'The built-in catalog spans general-knowledge and language starter packs, from Spanish to German.' },
-    ],
-  },
-  {
-    number: '03',
-    title: 'Battle through different study modes',
-    description: 'Study through a mix of modes that test recall differently, from a quick flip-and-grade review to typed recall, matching, word reconstruction, and audio-based challenges.',
-    items: [
-      { src: fdBattleFlip, alt: 'Standard flip battle mode', label: 'Standard', note: 'The baseline mechanic: reveal the card, then grade your own recall, the same way Anki does.' },
-      { src: fdBattleMultipleChoice, alt: 'Multiple choice battle mode', label: 'Multiple Choice', note: 'Pick the right answer from four options. The distractors are chosen deliberately, not pulled at random.' },
-      { src: fdBattleActiveRecall, alt: 'Active recall battle mode', label: 'Active Recall', note: 'No options to lean on: type the answer outright before it counts as correct.' },
-      { src: fdBattleMatching, alt: 'Matching pairs battle mode', label: 'Matching Pairs', note: 'Match every prompt on the board to its answer before the round runs out.' },
-      { src: fdBattleWordSort, alt: 'Word sort battle mode', label: 'Word Sort', note: 'Rebuild a sentence by tapping its words back into the right order.' },
-      { src: fdBattleSpellSprint, alt: 'Spell sprint battle mode', label: 'Spell Sprint', note: 'Race the clock by rebuilding a word from scrambled letter tiles.' },
-      { src: fdBattleAudioChoice, alt: 'Audio choice battle mode', label: 'Audio Choice', note: 'The prompt is spoken instead of printed. Listen, then pick the right answer from the options below.' },
-      { src: fdBattleAudioRecall, alt: 'Audio recall battle mode', label: 'Audio Recall', note: 'Same spoken prompt, no options this time: type what you heard from memory.' },
-    ],
-  },
-  {
-    number: '04',
-    title: 'Fill out your monster bestiary',
-    description: 'Study cards and defeat enemies to fill out your bestiary across all 4 dungeons, with a full encounter history and codex entry for every monster.',
-    items: [
-      { src: fdBestiary, alt: 'Bestiary zone', label: 'Bestiary zones', note: 'The Undergrowth\'s tiered monster roster, from the common Spore up to the boss Rootwretch.' },
-      { src: fdBestiaryDetail, alt: 'Monster record detail', label: 'Encounter history', note: 'Every monster keeps its own record: a line of lore, a battle profile, and a history of wins and losses.' },
-      { src: fdBestiaryDetail2, alt: 'Monster codex detail', label: 'Monster codex', note: 'Records also log rare shiny encounters and a "Defeated By" roster of which characters have checked it off.' },
-    ],
-  },
-  {
-    number: '05',
-    title: 'Level up as you study',
-    description: 'Gain XP, earn gold to spend in the shop, unlock new characters, track your stats in your profile, and chase daily quests as you study.',
-    items: [
-      { src: fdProfile, alt: 'Player profile and streaks', label: 'Streaks & profile', note: 'Streaks, levels, recall rate, and a 30-day review history keep the study side of the loop visible.' },
-      { src: fdAvatarSelect, alt: 'Unlockable character select', label: 'Unlockable characters', note: 'Every unlockable character carries a passive that changes the run, from bonus gold to bonus damage.' },
-      { src: fdShopHub, alt: 'In-game shop', label: 'Shop', note: 'Gold earned in runs buys travel between dungeon regions and unlocks the wider roadmap catalog.' },
-      { src: fdQuests, alt: 'Practice quests', label: 'Quests', note: 'Achievements span combat, study, practice, and roadmap progress.' },
-    ],
-  },
+const reviewBattles: Shot[] = [
+  { src: fdBattleStandard, label: 'Standard', note: 'Reveal the card, then grade your own recall. The grade sets when the card comes back.' },
+  { src: fdBattleActiveRecall, label: 'Active Recall', note: 'No options to lean on. Type the answer from memory.' },
+  { src: fdBattleSpellSprint, label: 'Spell Sprint', note: 'Rebuild the word from scrambled letters before the timer runs out.' },
 ];
+
+const practiceBattles: Shot[] = [
+  { src: fdBattleMultipleChoice, label: 'Multiple Choice', note: 'Pick the right answer out of four to land a hit.' },
+  { src: fdBattleMatching, label: 'Matching Pairs', note: 'Match every prompt to its answer.' },
+  { src: fdBattleWordSort, label: 'Word Sort', note: 'Tap the words into order to rebuild the translation.' },
+];
+
+const world: Shot[] = [
+  { src: fdMap, label: 'The map', note: 'Clear a room, then choose where to go next: the chapel, the great hall, or on toward the keep.' },
+  { src: fdBestiary, label: 'Bestiary', note: 'Four dungeons with seven enemies each. Every one you meet gets its own record.' },
+  { src: fdRoadmap, label: 'Roadmaps', note: 'Guided courses laid out lesson by lesson, or build your own from your decks.' },
+  { src: fdFighterSelect, label: 'Fighters', note: 'Unlock characters as you level up, each with perks that change a run.' },
+];
+
+function ShotGrid({ shots }: { shots: Shot[] }) {
+  return (
+    <ProjectScreenshotGrid itemCount={shots.length} baseColumns={1} smallColumns={2} spacing="lg">
+      {shots.map((shot) => (
+        <Box
+          key={shot.label}
+          style={{ overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}
+        >
+          <ZoomableProjectImage src={shot.src} alt={shot.label} fallbackSrc="https://placehold.co/600x726/181c26/3e7cb1?text=Project" />
+          <Stack gap={6} p="md">
+            <Text fw={700}>{shot.label}</Text>
+            <Text size="sm" c="dimmed" lh={1.6}>
+              {shot.note}
+            </Text>
+          </Stack>
+        </Box>
+      ))}
+    </ProjectScreenshotGrid>
+  );
+}
+
+function BattleGroup({ title, barColor, note, shots }: { title: string; barColor: string; note: string; shots: Shot[] }) {
+  return (
+    <Box>
+      <Group gap="sm" mb={6}>
+        <Box aria-hidden style={{ width: 44, height: 6, background: barColor }} />
+        <Title order={3} size="h4">
+          {title}
+        </Title>
+      </Group>
+      <Text size="sm" c="dimmed" maw={680} lh={1.7} mb="md">
+        {note}
+      </Text>
+      <ShotGrid shots={shots} />
+    </Box>
+  );
+}
+
+function Section({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+  return (
+    <Box component="section" style={{ borderTop: '1px solid var(--line)' }} pt={56} mb={64}>
+      <Stack gap={4} mb={24}>
+        <Title order={2}>{title}</Title>
+        <Text size="sm" c="dimmed" maw={680} lh={1.7}>
+          {intro}
+        </Text>
+      </Stack>
+      {children}
+    </Box>
+  );
+}
 
 export function FlashcardDungeon() {
   return (
@@ -229,13 +213,13 @@ export function FlashcardDungeon() {
                   background: 'var(--surface)',
                 }}
               >
-                <ZoomableProjectImage src={fdDecksHome} alt="Flashcard Dungeon deck list with today's quests" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
+                <ZoomableProjectImage src={fdBattleHero} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
               </Box>
 
-              <Text size="lg" c="dimmed" maw={720} lh={1.75}>
-                A full-stack, general-purpose study app that pairs FSRS-6 spaced repetition with
-                unlockable characters, a monster bestiary, deck notes, and multiple study modes. It
-                also serves as the research platform for my NOVA IMS MSc thesis.
+              <Text size="lg" c="dimmed" maw={720} lh={1.75} style={{ textWrap: 'pretty' }}>
+                Flashcard Dungeon turns studying into a dungeon crawl. Every right answer strikes an
+                enemy, and spaced repetition (FSRS-6) decides when each card comes back. I built it to
+                learn Portuguese after moving to Portugal, and now hold a B1 certificate.
               </Text>
 
               <Group gap="sm" wrap="wrap">
@@ -262,75 +246,58 @@ export function FlashcardDungeon() {
             background: 'var(--surface)',
           }}
         >
-          <ZoomableProjectImage src={fdDecksHome} alt="Flashcard Dungeon deck list with today's quests" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
+          <ZoomableProjectImage src={fdBattleHero} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
         </Box>
       </SimpleGrid>
 
-      <Box style={{ borderTop: '1px solid var(--line)' }} pt={56} mb={64}>
-        <Stack gap={4} mb={24}>
-          <Title order={2}>
-            Not just another flashcard app
-          </Title>
-          <Text size="sm" c="dimmed" maw={680} lh={1.7}>
-            Each study session earns XP, unlocks new characters, advances your bestiary, and builds
-            up gold to spend in the shop. What makes it worth trusting is everything underneath:
-            private by default, works offline, stays in sync, and genuinely tested.
-          </Text>
+      <Section
+        title="Every card is a fight"
+        intro="Eight study modes, including two that work by ear, fall into two groups. The color of your health bar tells you which one you are in."
+      >
+        <Stack gap={48}>
+          <BattleGroup
+            title="Review: green health bar"
+            barColor="#2f9e5b"
+            note="These modes make you recall the answer yourself, so they count. Answering a card that is due sets when you see it next."
+            shots={reviewBattles}
+          />
+          <BattleGroup
+            title="Practice: blue health bar"
+            barColor="#2f6fc4"
+            note="Picking, matching, and rebuilding are easier than recalling, so these modes never change the schedule. The enemies and XP are the same, and you can play as much as you like."
+            shots={practiceBattles}
+          />
         </Stack>
+      </Section>
 
-        <SimpleGrid cols={2} spacing="lg">
+      <Section
+        title="A reason to come back"
+        intro="Runs earn XP, fill in the bestiary, and lead deeper into the castle. Daily quests and achievements pay gold for the shop. You can write or import your own decks, add spoken audio and icons, and keep notes beside them."
+      >
+        <ShotGrid shots={world} />
+      </Section>
+
+      <Section
+        title="Under the hood"
+        intro="The game only works if people can trust it with their study history, so a lot of care goes into keeping that history safe and correct."
+      >
+        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="lg">
           {highlights.map((item) => (
             <HighlightCard key={item.title} item={item} />
           ))}
         </SimpleGrid>
-      </Box>
+      </Section>
 
-      <Box style={{ borderTop: '1px solid var(--line)' }} pt={56} mb={64}>
-        <Stack gap={4} mb={24}>
-          <Title order={2}>
-            Built as a research platform
-          </Title>
-          <Text size="sm" c="dimmed" maw={680} lh={1.7}>
-            Flashcard Dungeon is also the platform for my MSc thesis at NOVA IMS. The same app people
-            study with is set up to run a controlled pilot study, without the research changing how
-            their cards are scheduled.
-          </Text>
-        </Stack>
-
-        <SimpleGrid cols={2} spacing="lg">
+      <Section
+        title="The platform for my thesis"
+        intro="My MSc thesis at NOVA IMS asks whether extra practice, before a card is due, helps people remember it later. The app is being prepared to run that study."
+      >
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
           {researchHighlights.map((item) => (
             <HighlightCard key={item.title} item={item} />
           ))}
         </SimpleGrid>
-      </Box>
-
-      {chapters.map((chapter, index) => (
-        <Box
-          key={chapter.number}
-          style={{ borderTop: '1px solid var(--line)' }}
-          pt={48}
-          mb={index < chapters.length - 1 ? 48 : 0}
-        >
-          <div className="fd-chapter-grid">
-            <div className="fd-chapter-media">
-              <ScreenshotCarousel items={chapter.items} />
-            </div>
-            <Stack gap={16}>
-              <Group align="baseline" gap={12} wrap="nowrap">
-                <Text size="md" c="accent" style={{ fontFamily: 'var(--mantine-font-family-monospace)', flexShrink: 0 }}>
-                  {chapter.number}
-                </Text>
-                <Title order={3} style={{ fontSize: '1.6rem', flex: 1, minWidth: 0 }}>
-                  {chapter.title}
-                </Title>
-              </Group>
-              <Text size="md" c="dimmed" lh={1.65} maw={520}>
-                {chapter.description}
-              </Text>
-            </Stack>
-          </div>
-        </Box>
-      ))}
+      </Section>
 
       <Group justify="center" mt={48}>
         <Button

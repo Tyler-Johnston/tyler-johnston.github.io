@@ -16,29 +16,17 @@ import ppOldWizard from '../../images/parallax_poker/ppOldWizard.webp';
 import ppBoyWizard from '../../images/parallax_poker/ppBoyWizard.webp';
 
 // Flashcard Dungeon screenshots
-import fdShopHub from '../../images/flashcard_dungeon/shop_travel.webp';
-import fdDecksHome from '../../images/flashcard_dungeon/decks_home.webp';
-import fdRoadmap from '../../images/flashcard_dungeon/roadmap_core_blocks.webp';
-import fdRoadmapPersonal from '../../images/flashcard_dungeon/roadmap_personal.webp';
-import fdRoadmapCurated from '../../images/flashcard_dungeon/roadmap_curated.webp';
-import fdAvatarSelect from '../../images/flashcard_dungeon/avatar_select.webp';
-import fdBattleFlip from '../../images/flashcard_dungeon/battle_flip_reveal.webp';
-import fdBattleWordSort from '../../images/flashcard_dungeon/battle_word_sort.webp';
-import fdBattleSpellSprint from '../../images/flashcard_dungeon/battle_spell_sprint.png';
-import fdBattleMatching from '../../images/flashcard_dungeon/battle_matching_flags.webp';
+import fdBattleHero from '../../images/flashcard_dungeon/battle_hero.webp';
+import fdBattleStandard from '../../images/flashcard_dungeon/battle_standard.webp';
 import fdBattleMultipleChoice from '../../images/flashcard_dungeon/battle_multiple_choice.webp';
 import fdBattleActiveRecall from '../../images/flashcard_dungeon/battle_active_recall.webp';
-import fdBattleAudioChoice from '../../images/flashcard_dungeon/battle_audio_choice.webp';
-import fdBattleAudioRecall from '../../images/flashcard_dungeon/battle_audio_recall.webp';
-import fdBestiary from '../../images/flashcard_dungeon/bestiary_undergrowth.webp';
-import fdBestiaryDetail from '../../images/flashcard_dungeon/bestiary_monster_detail.webp';
-import fdBestiaryDetail2 from '../../images/flashcard_dungeon/bestiary_monster_detail_2.webp';
-import fdIconPack from '../../images/flashcard_dungeon/deck_icon_pack.webp';
-import fdCardEditor from '../../images/flashcard_dungeon/deck_card_editor.webp';
-import fdDeckNotes from '../../images/flashcard_dungeon/deck_notes.webp';
-import fdCardAudioTts from '../../images/flashcard_dungeon/deck_audio_tts.webp';
-import fdProfile from '../../images/flashcard_dungeon/profile_streak.webp';
-import fdQuests from '../../images/flashcard_dungeon/quests_practice.webp';
+import fdBattleSpellSprint from '../../images/flashcard_dungeon/battle_spell_sprint.webp';
+import fdBattleMatching from '../../images/flashcard_dungeon/battle_matching.webp';
+import fdBattleWordSort from '../../images/flashcard_dungeon/battle_word_sort.webp';
+import fdBestiary from '../../images/flashcard_dungeon/bestiary_bastion.webp';
+import fdMap from '../../images/flashcard_dungeon/map_bastion.webp';
+import fdRoadmap from '../../images/flashcard_dungeon/roadmap_portuguese.webp';
+import fdFighterSelect from '../../images/flashcard_dungeon/fighter_select.webp';
 
 // Other projects
 import blockbuilder from '../../images/other_projects/blockbuilder.webp';
@@ -66,29 +54,17 @@ export {
   ppCowboy,
   ppSteve,
   ppMalandro,
-  fdShopHub,
-  fdDecksHome,
-  fdRoadmap,
-  fdRoadmapPersonal,
-  fdRoadmapCurated,
-  fdAvatarSelect,
-  fdBattleFlip,
-  fdBattleWordSort,
-  fdBattleSpellSprint,
-  fdBattleMatching,
+  fdBattleHero,
+  fdBattleStandard,
   fdBattleMultipleChoice,
   fdBattleActiveRecall,
-  fdBattleAudioChoice,
-  fdBattleAudioRecall,
+  fdBattleSpellSprint,
+  fdBattleMatching,
+  fdBattleWordSort,
   fdBestiary,
-  fdBestiaryDetail,
-  fdBestiaryDetail2,
-  fdIconPack,
-  fdCardEditor,
-  fdDeckNotes,
-  fdCardAudioTts,
-  fdProfile,
-  fdQuests,
+  fdMap,
+  fdRoadmap,
+  fdFighterSelect,
   blockbuilder,
   aws,
   vinyltracker,

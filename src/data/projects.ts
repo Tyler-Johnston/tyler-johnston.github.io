@@ -1,4 +1,4 @@
-import { fdDecksHome, absentee, aws, vinyltracker, snakegame, lunarlander, maze, jobMarket, customerBehavior, cartpole, bees, facialExpression, ppKing } from './imageAssets';
+import { fdBattleHero, absentee, aws, vinyltracker, snakegame, lunarlander, maze, jobMarket, customerBehavior, cartpole, bees, facialExpression, ppKing } from './imageAssets';
 
 export type ProjectCategory = 'webDev' | 'gameDev' | 'dataAnalytics' | 'machineLearning';
 
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: 'Flashcard Dungeon',
     description:
       'A study app that pairs spaced repetition with RPG combat, syncs across devices and works offline.',
-    imageUrl: fdDecksHome,
+    imageUrl: fdBattleHero,
     imagePosition: 'top',
     projectUrl: '/projects/flashcard-dungeon',
     liveUrl: 'https://flashcarddungeon.com/',
