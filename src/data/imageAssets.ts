@@ -156,6 +156,7 @@ import fdIconCat from '../../images/flashcard_dungeon/icons/cat.svg';
 import fdBestiaryFighters from '../../images/flashcard_dungeon/bestiary_fighters.webp';
 import fdWardenUnknown from '../../images/flashcard_dungeon/enemies/warden_unknown.webp';
 import fdMap from '../../images/flashcard_dungeon/map_bastion.webp';
+import fdMapClip from '../../images/flashcard_dungeon/map_bastion.mp4';
 import fdWarden from '../../images/flashcard_dungeon/enemies/warden.webp';
 import fdWardenShiny from '../../images/flashcard_dungeon/enemies/warden_shiny.webp';
 import fdFighterSteve from '../../images/flashcard_dungeon/fighters/steve.webp';
@@ -330,6 +331,7 @@ export {
   fdBestiaryFighters,
   fdWardenUnknown,
   fdMap,
+  fdMapClip,
   fdWarden,
   fdWardenShiny,
   fdFighterSteve,

@@ -16,6 +16,8 @@ interface LoopingClipProps {
   /** The clip's first frame: shown while it loads, and to visitors who prefer reduced motion. */
   still: string;
   alt: string;
+  /** Width / height. */
+  ratio: string;
   /** Busy moments, in seconds: pausing inside one jumps to the calm frame at `to`. */
   pauseSkips?: readonly PauseSkip[];
   /** The browser cannot load or play the clip. */
@@ -24,7 +26,7 @@ interface LoopingClipProps {
 }
 
 /** A silent looping clip with a pause button. It plays only while on screen. */
-export function LoopingClip({ src, still, alt, pauseSkips = [], onError, style }: LoopingClipProps) {
+export function LoopingClip({ src, still, alt, ratio, pauseSkips = [], onError, style }: LoopingClipProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -93,7 +95,7 @@ export function LoopingClip({ src, still, alt, pauseSkips = [], onError, style }
 
   return (
     <div className="looping-clip" style={style}>
-      <video ref={videoRef} src={src} poster={still} aria-label={alt} width={1088} height={1192} muted loop playsInline preload="none" onError={onError} />
+      <video ref={videoRef} src={src} poster={still} aria-label={alt} style={{ aspectRatio: ratio }} muted loop playsInline preload="none" onError={onError} />
       <canvas ref={canvasRef} aria-hidden="true" />
       <UnstyledButton
         className="looping-clip__toggle"

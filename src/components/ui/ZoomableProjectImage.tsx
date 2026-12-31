@@ -33,7 +33,7 @@ export function ZoomableProjectImage({ src, alt, fallbackSrc, ratio, eager, heig
       <div style={{ position: 'relative' }}>
         {clip && (
           <ClipErrorBoundary onError={showStill}>
-            <LoopingClip src={clip} still={src} alt={alt} pauseSkips={clipPauseSkips} onError={showStill} />
+            <LoopingClip src={clip} still={src} alt={alt} ratio={ratio} pauseSkips={clipPauseSkips} onError={showStill} />
           </ClipErrorBoundary>
         )}
         <UnstyledButton
@@ -72,9 +72,10 @@ export function ZoomableProjectImage({ src, alt, fallbackSrc, ratio, eager, heig
               src={clip}
               still={src}
               alt={alt}
+              ratio={ratio}
               pauseSkips={clipPauseSkips}
               onError={showStill}
-              style={{ maxWidth: 'calc(78dvh * 1088 / 1192)', marginInline: 'auto' }}
+              style={{ maxWidth: `calc(78dvh * ${ratio})`, marginInline: 'auto' }}
             />
           </ClipErrorBoundary>
         ) : (

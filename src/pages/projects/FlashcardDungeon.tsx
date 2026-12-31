@@ -152,6 +152,7 @@ import {
   fdBestiaryFighters,
   fdWardenUnknown,
   fdMap,
+  fdMapClip,
   fdWarden,
   fdDragonEgg,
   fdSquire,
@@ -275,6 +276,7 @@ interface Dungeon {
   boss: Enemy;
   bossPlace: string;
   map?: string;
+  mapClip?: string;
 }
 
 const dungeons: Dungeon[] = [
@@ -285,6 +287,7 @@ const dungeons: Dungeon[] = [
     enemy: enemy.dragonEgg,
     shiny: fdDragonEggShiny,
     map: fdMap,
+    mapClip: fdMapClip,
     places: [
       { name: 'Chapel', enemies: [enemy.dragonEgg, enemy.warden, enemy.vanguard] },
       { name: 'Great hall', enemies: [enemy.squire, enemy.warden, enemy.vanguard] },
@@ -677,7 +680,7 @@ function Route() {
         </div>
         <Box className="route-map" style={{ overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}>
           {dungeon.map ? (
-            <ZoomableProjectImage ratio="1190 / 1210" src={dungeon.map} alt={`Map of ${dungeon.name}, with three paths to choose from`} fallbackSrc="https://placehold.co/600x610/181c26/3e7cb1?text=Project" />
+            <ZoomableProjectImage ratio="1190 / 1210" src={dungeon.map} clipSrc={dungeon.mapClip} alt={`Map of ${dungeon.name}, with three paths to choose from`} fallbackSrc="https://placehold.co/600x610/181c26/3e7cb1?text=Project" />
           ) : (
             <div className="map-soon">
               <img src={dungeon.icon} alt="" width={96} height={96} />
