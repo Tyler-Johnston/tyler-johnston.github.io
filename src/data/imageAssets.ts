@@ -84,7 +84,6 @@ import fdDungeonLabyrinth from '../../images/flashcard_dungeon/dungeons/labyrint
 import fdDungeonHollow from '../../images/flashcard_dungeon/dungeons/hollow.webp';
 import fdDungeonDrain from '../../images/flashcard_dungeon/dungeons/drain.webp';
 import fdGoldStreak from '../../images/flashcard_dungeon/gold/streak.webp';
-import fdGoldSword from '../../images/flashcard_dungeon/gold/sword.webp';
 import fdDrainSword from '../../images/flashcard_dungeon/gold/sword_drain.webp';
 import fdDrainChestplate from '../../images/flashcard_dungeon/gold/chestplate_drain.webp';
 import fdDrainBoots from '../../images/flashcard_dungeon/gold/boots_drain.webp';
@@ -145,7 +144,7 @@ import fdRetroPhone from '../../images/flashcard_dungeon/icons/retro_cellphone.p
 import fdRetroLaptop from '../../images/flashcard_dungeon/icons/retro_laptop.png';
 import fdRetroCamera from '../../images/flashcard_dungeon/icons/retro_camera.png';
 import fdRpgBackpack from '../../images/flashcard_dungeon/icons/rpg_backpack.webp';
-import fdRpgLetter from '../../images/flashcard_dungeon/icons/rpg_letter.webp';
+import fdRpgDiamond from '../../images/flashcard_dungeon/icons/rpg_diamond.webp';
 import fdRpgCoins from '../../images/flashcard_dungeon/icons/rpg_coins.webp';
 import fdFlagJapanCircle from '../../images/flashcard_dungeon/icons/flag_japan_circle.webp';
 import fdFlagBrazilHeart from '../../images/flashcard_dungeon/icons/flag_brazil_heart.webp';
@@ -259,7 +258,6 @@ export {
   fdDungeonHollow,
   fdDungeonDrain,
   fdGoldStreak,
-  fdGoldSword,
   fdDrainSword,
   fdDrainChestplate,
   fdDrainBoots,
@@ -320,7 +318,7 @@ export {
   fdRetroLaptop,
   fdRetroCamera,
   fdRpgBackpack,
-  fdRpgLetter,
+  fdRpgDiamond,
   fdRpgCoins,
   fdFlagJapanCircle,
   fdFlagBrazilHeart,

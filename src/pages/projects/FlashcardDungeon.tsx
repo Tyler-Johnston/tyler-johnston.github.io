@@ -80,7 +80,6 @@ import {
   fdDungeonHollow,
   fdDungeonDrain,
   fdGoldStreak,
-  fdGoldSword,
   fdDrainSword,
   fdDrainChestplate,
   fdDrainBoots,
@@ -141,7 +140,7 @@ import {
   fdRetroLaptop,
   fdRetroCamera,
   fdRpgBackpack,
-  fdRpgLetter,
+  fdRpgDiamond,
   fdRpgCoins,
   fdFlagJapanCircle,
   fdFlagBrazilHeart,
@@ -545,10 +544,10 @@ const freeIconPacks: IconPack[] = [
     name: 'RPG Icons',
     cards: [
       { icon: fdRpgBackpack, word: 'backpack' },
-      { icon: fdRpgLetter, word: 'letter' },
+      { icon: fdRpgDiamond, word: 'diamond' },
       { icon: fdRpgCoins, word: 'coins' },
     ],
-    extraIcon: fdGoldSword,
+    extraIcon: fdModeBossBattle,
   },
 ];
 
