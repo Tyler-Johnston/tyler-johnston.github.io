@@ -1008,6 +1008,12 @@ a {
   background: var(--surface);
 }
 
+.picture-cards span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
 .picture-cards img {
   object-fit: contain;
   image-rendering: pixelated;
@@ -1023,6 +1029,12 @@ a {
 @media (min-width: 768px) {
   .picture-cards li {
     min-height: 232px;
+  }
+}
+
+@media (max-width: 379px) {
+  .picture-cards span:first-of-type {
+    font-size: 14px;
   }
 }
 
@@ -1057,6 +1069,52 @@ a {
   border-color: var(--highlight);
   background: var(--surface);
   color: var(--text);
+}
+
+.opponent-faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opponent-faces button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.opponent-faces button:hover {
+  border-color: var(--line-strong);
+}
+
+.opponent-faces button[aria-pressed='true'] {
+  border-color: var(--highlight);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.opponent-sprite {
+  image-rendering: pixelated;
+}
+
+/* Holds the screenshot's space while it loads, so switching opponents never moves the page. */
+.opponent-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.opponent-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 /* Four icons in a square, or in a row when only two packs share the width. */
@@ -1549,14 +1607,6 @@ a {
   letter-spacing: -0.02em;
 }
 
-.case-proof-strip .case-proof-item {
-  border-right: 1px solid var(--line);
-}
-
-.case-proof-strip .case-proof-item:last-child {
-  border-right: none;
-}
-
 @media (max-width: 768px) {
   .landing-hero-grid {
     grid-template-columns: 1fr !important;
@@ -1599,34 +1649,6 @@ a {
 
   .about-split-right {
     padding-left: 0 !important;
-  }
-
-  .case-proof-item {
-    border-right: none !important;
-    display: block;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 14px !important;
-    margin-bottom: 14px;
-  }
-
-  .case-proof-item:last-child {
-    border-bottom: none !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0;
-  }
-
-  .parallax-identity-item {
-    border-right: none !important;
-    border-bottom: 1px solid var(--line) !important;
-    padding-right: 0 !important;
-    padding-bottom: 18px !important;
-    margin-bottom: 18px;
-  }
-
-  .parallax-identity-item:last-child {
-    border-bottom: none !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0;
   }
 }
 

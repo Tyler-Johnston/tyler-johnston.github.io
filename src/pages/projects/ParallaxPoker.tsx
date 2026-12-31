@@ -1,14 +1,16 @@
+import { useState } from 'react';
+import { Box, Button, Container, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import {
-  Container,
-  Title,
-  Text,
-  Stack,
-  SimpleGrid,
-  Group,
-  Button,
-  Box,
-} from '@mantine/core';
-import { IconArrowLeft, IconBrain, IconChartBar, IconCpu } from '@tabler/icons-react';
+  IconArrowLeft,
+  IconBrush,
+  IconCards,
+  IconChartBar,
+  IconDice5,
+  IconEye,
+  IconListCheck,
+  IconMasksTheater,
+  IconStairsUp,
+} from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import {
   ppKing,
@@ -20,318 +22,276 @@ import {
   ppMalandro,
   ppOldWizard,
   ppAkalite,
+  ppLooksKing,
+  ppLooksSteve,
+  ppLooksAryll,
+  ppLooksBoyWizard,
+  ppLooksPrincess,
+  ppLooksCowboy,
+  ppLooksMalandro,
+  ppLooksOldWizard,
+  ppLooksAkalite,
 } from '../../data/imageAssets';
-import { ProjectScreenshotGrid } from '../../components/ui/ProjectScreenshotGrid';
+import { projects } from '../../data/projects';
+import { ProjectOverview, ProjectSection, TechLine } from '../../components/ui/ProjectSection';
 import { ZoomableProjectImage } from '../../components/ui/ZoomableProjectImage';
 
-const proofPoints = [
-  { value: '288k', label: 'hands simulated' },
-  { value: '15+', label: 'AI tuning parameters' },
-  { value: '9', label: 'unique opponents' },
+// The same tags as the project card.
+const techStack = projects.find((project) => project.id === 'parallax-poker')?.techStack ?? [];
+
+const pointIcon = { size: 40, stroke: 1.5, color: 'var(--highlight)', style: { flex: 'none' }, 'aria-hidden': true } as const;
+
+const overview = [
+  { icon: <IconCards {...pointIcon} />, name: 'Play', text: 'Texas Hold\u2019em, one opponent at a time. Take all their chips, or cash out while you are ahead.' },
+  { icon: <IconEye {...pointIcon} />, name: 'Read', text: 'Watch their timing, animation, and table talk. Most opponents give something away, if you know where to look.' },
+  { icon: <IconStairsUp {...pointIcon} />, name: 'Climb', text: 'Start with players who bet what they have, and work up to ones who hide everything.' },
+  { icon: <IconDice5 {...pointIcon} />, name: 'Replay', text: 'Names, backgrounds, accessories, and personalities shift each run, so a familiar face can still surprise you.' },
 ];
 
-const highlights = [
+const underTheTable = [
+  { icon: <IconListCheck {...pointIcon} />, name: 'Rules you can trust', text: 'All-ins, reopened raises, and uncalled bets are all handled properly, even in messy hands.' },
+  { icon: <IconMasksTheater {...pointIcon} />, name: 'Opponents with intent', text: 'They weigh their hand, their draws, and the board. Tilt can push them off their game.' },
+  { icon: <IconChartBar {...pointIcon} />, name: 'Tested by simulation', text: 'I compared opponents over 288,000 simulated hands to balance how they play.' },
+  { icon: <IconBrush {...pointIcon} />, name: 'Made by hand', text: 'I created the opponent art, accessories, dialogue, and tells myself.' },
+];
+
+interface Opponent {
+  /** The game picks one of these at random. */
+  names: string[];
+  origin: string;
+  text: string;
+  shot: string;
+  /** Sprite sheet with a row each for the face and two accessories, and a column for each of 16 colors. */
+  looks: string;
+}
+
+/** Easiest table first. */
+const circuits: { name: string; color: string; opponents: Opponent[] }[] = [
   {
-    icon: IconCpu,
-    title: 'Rules before flair',
-    text: 'The engine handles all-ins, raise reopening, and uncalled chip refunds explicitly, so the game state stays trustworthy even in messy hands.',
+    name: 'Green circuit',
+    color: '#46b974',
+    opponents: [
+      {
+        names: ['Lachlan', 'Lachie', 'Junior', 'Joseph', 'Noah', 'Nico', 'Lucas', 'Luke', 'Oliver', 'Ollie', 'Jack', 'Jacko', 'William', 'Willo', 'Steve', 'Stevo'],
+        origin: 'Australian schoolkid',
+        text: 'Honest to a fault. If he bets, he usually has it.',
+        shot: ppSteve,
+        looks: ppLooksSteve,
+      },
+      {
+        names: ['Aryll', 'Ariel', 'Ari', 'Rielle', 'Zoe', 'Zoey', 'Chloe', 'Chloé', 'Lily', 'Liliane', 'Sophia', 'Sofia', 'Amelia', 'Amelie', 'Ava', 'Aveline'],
+        origin: 'Canadian college student',
+        text: 'Emotional, and hard to shake off. Keeps calling to see the next card.',
+        shot: ppAryll,
+        looks: ppLooksAryll,
+      },
+      {
+        names: ['Boy Wizard', 'Wiz Kid', 'Abracadaniel', 'Apprentice', 'Dijkstra', 'Larry', 'Fibonacci', 'Cipher', 'Enigma', 'Mark II', 'David', 'Doctor', 'Beans', 'Tom', 'Scott'],
+        origin: 'English boy wizard',
+        text: 'A showman. Big bluffs and huge bets that look scarier than they are.',
+        shot: ppBoyWizard,
+        looks: ppLooksBoyWizard,
+      },
+    ],
   },
   {
-    icon: IconBrain,
-    title: 'Opponents with intent',
-    text: 'Betting behavior is shaped by hand strength, draw potential, board texture, tilt, and tells, which gives each character a readable personality.',
+    name: 'Red circuit',
+    color: '#e0736b',
+    opponents: [
+      {
+        names: ['Seoyeon', 'Minseo', 'Jimin', 'Princess', 'Minji', 'Jiwon', 'Yunseo', 'Yeeun', 'Jiyun', 'Subin', 'Jiu', 'Seoyun', 'Hyejin', 'Jihyeon', 'Jihye', 'Eunji'],
+        origin: 'South Korean star',
+        text: 'Solid, balanced poker, with a few bluffs mixed in.',
+        shot: ppPrincess,
+        looks: ppLooksPrincess,
+      },
+      {
+        names: ['Jackson', 'Hunter', 'Drifter', 'Cowboy', 'Marshall', 'Austin', 'Dexter', 'Spencer', 'Doug', 'Jerry', 'George', 'Maxwolf', 'Andy', 'Tate', 'Trail', 'John'],
+        origin: 'American cowboy',
+        text: 'Relentless. Plays a wide range of hands and raises to bully the table.',
+        shot: ppCowboy,
+        looks: ppLooksCowboy,
+      },
+      {
+        names: ['Malandro', 'Miguel', 'Gabriel', 'Gustavo', 'Bruno', 'Bento', 'Enzo', 'Ezequiel', 'Marcelo', 'Mateus', 'Raul', 'Roberto', 'Luís', 'Leonardo', 'André', 'Afonso'],
+        origin: 'Brazilian malandro',
+        text: 'Wild and unpredictable, and happy to bluff at any moment.',
+        shot: ppMalandro,
+        looks: ppLooksMalandro,
+      },
+    ],
   },
   {
-    icon: IconChartBar,
-    title: 'Simulation-backed balance',
-    text: 'A headless Godot pipeline plus Python analysis were used to compare opponent matchups across 288,000 hands.',
+    name: 'Blue circuit',
+    color: '#6ba3ee',
+    opponents: [
+      {
+        names: ['King', 'Hassan', 'Mohamed', 'Omar', 'Hamza', 'Brahim', 'Driss', 'Idrissa', 'Ismail', 'Kadin', 'Marrakech', 'Mustafa', 'Nabil', 'Nadim', 'Rayan', 'Youness'],
+        origin: 'Moroccan king',
+        text: 'Bluffs and strong hands in perfect balance. A pure test of skill.',
+        shot: ppKing,
+        looks: ppLooksKing,
+      },
+      {
+        names: ['Dawa', 'Tashi', 'Tenzin', 'Gyatso', 'Dorji', 'Norbu', 'Sonam', 'Wangchuk', 'Ngawang', 'Jigme', 'Jamyang', 'Tshering', 'Passang', 'Dechen', 'Kunzang', 'Phuntsok'],
+        origin: 'Nepali wizard',
+        text: 'He studies your bets and your timing, and reads you right back.',
+        shot: ppOldWizard,
+        looks: ppLooksOldWizard,
+      },
+      {
+        names: ['Akalite', 'Acolyte', 'Helga', 'Hild', 'Osa', 'Osk', 'Fridrika', 'Hrefna', 'Valdis', 'Selma', 'Unnr', 'Boga', 'Soley', 'Seena', 'Nuna', 'Havi'],
+        origin: 'Icelandic aristocrat',
+        text: 'Calls everything, reveals nothing, and has no tells at all.',
+        shot: ppAkalite,
+        looks: ppLooksAkalite,
+      },
+    ],
   },
 ];
 
-const identityBlocks = [
-  {
-    title: 'Tells you can read',
-    text: 'Each opponent has its own tells, so the player is not only reading the board and the bet sizes. The game gives away personality through animation, timing, and behavior shifts that make reads feel earned instead of random.',
-  },
-  {
-    title: 'Distinct table voices',
-    text: 'Opponents also have their own dialogue, which reinforces the personality behind the AI. That makes the table feel like a set of specific rivals rather than a generic betting model.',
-  },
-  {
-    title: 'All built in-house',
-    text: 'All of the opponent art, accessories, dialogue, and tells were created by me, which kept the characters coherent from the first portrait to the last line of table banter.',
-  },
-  {
-    title: 'Run-to-run variety',
-    text: 'Names, backgrounds, accessories, and personality ranges are randomized at spawn, so the same opponent family can still feel fresh from run to run.',
-  },
-];
+const LOOKS = 16;
+const SPRITE_SIZE = 72;
 
-const gallery = [
-  {
-    src: ppSteve,
-    label: 'Steve',
-    archetype: 'Australian Schoolkid',
-    behavior: 'Honest. Plays face-up. If he bets, he usually has it.',
-  },
-  {
-    src: ppAryll,
-    label: 'Aryll',
-    archetype: 'Canadian College Student',
-    behavior: 'The sticky caller. Emotional, but keeps clicking call to see the next card.',
-  },
-  {
-    src: ppBoyWizard,
-    label: 'Boy Wizard',
-    archetype: 'English Boy Wizard',
-    behavior: 'The showman. Big bluffs, huge overbets, and pressure that looks scarier than it is.',
-  },
-  {
-    src: ppPrincess,
-    label: 'Princess',
-    archetype: 'South Korean Star',
-    behavior: 'Balanced baseline poker. Mixes some bluffs, but mostly plays solid math.',
-  },
-  {
-    src: ppCowboy,
-    label: 'Cowboy',
-    archetype: 'American Cowboy',
-    behavior: 'The sheriff. Relentless pressure, wide range, and constant raises to bully the table.',
-  },
-  {
-    src: ppMalandro,
-    label: 'Malandro',
-    archetype: 'Brazilian Malandro',
-    behavior: 'The maniac. Hyper-volatile, unpredictable, and happy to bluff at extreme rates.',
-  },
-  {
-    src: ppKing,
-    label: 'King',
-    archetype: 'Moroccan King',
-    behavior: 'The GTO boss. Balanced bluffs and value bets make him a pure skill test.',
-  },
-  {
-    src: ppOldWizard,
-    label: 'Old Wizard',
-    archetype: 'Tibetan Wizard',
-    behavior: 'The soul reader. He studies betting patterns, timing, and table behavior to read you.',
-  },
-  {
-    src: ppAkalite,
-    label: 'Akalite',
-    archetype: 'Icelandic Aristocrat',
-    behavior: 'The wall. Calls everything, reveals nothing, and gives zero psychological tells.',
-  },
-];
+const roll = (sides: number) => Math.floor(Math.random() * sides);
 
-const techStack = ['C#', 'Godot 4', 'Python', 'Pandas', 'Monte Carlo'];
+/** Gives every opponent a random name and outfit, as each run of the game does. */
+function dealCircuits() {
+  return circuits.map((circuit) => ({
+    ...circuit,
+    opponents: circuit.opponents.map(({ names, ...opponent }) => ({
+      ...opponent,
+      name: names[roll(names.length)],
+      outfit: [roll(LOOKS), roll(LOOKS)],
+    })),
+  }));
+}
+
+function OpponentSprite({ looks, outfit }: { looks: string; outfit: number[] }) {
+  return (
+    <span
+      className="opponent-sprite"
+      style={{
+        width: SPRITE_SIZE,
+        height: SPRITE_SIZE,
+        backgroundImage: `url("${looks}"), url("${looks}"), url("${looks}")`,
+        backgroundSize: `${LOOKS * SPRITE_SIZE}px ${3 * SPRITE_SIZE}px`,
+        // The face goes on top of both accessories.
+        backgroundPosition: [0, ...outfit].map((column, row) => `${-column * SPRITE_SIZE}px ${-row * SPRITE_SIZE}px`).join(', '),
+      }}
+    />
+  );
+}
+
+function Opponents() {
+  const [dealt] = useState(dealCircuits);
+  const [picked, setPicked] = useState(dealt[0].opponents[0]);
+
+  return (
+    <div className="study-split opponents">
+      <Stack gap={24}>
+        {dealt.map((circuit) => (
+          <div key={circuit.name}>
+            <Group gap={12} mb={10}>
+              <Box w={32} h={6} bg={circuit.color} />
+              <Title order={3} fz={16}>
+                {circuit.name}
+              </Title>
+            </Group>
+            <div className="opponent-faces" role="group" aria-label={circuit.name}>
+              {circuit.opponents.map((opponent) => (
+                <button
+                  key={opponent.origin}
+                  type="button"
+                  aria-pressed={opponent === picked}
+                  onClick={() => setPicked(opponent)}
+                >
+                  <OpponentSprite looks={opponent.looks} outfit={opponent.outfit} />
+                  {opponent.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </Stack>
+      <Box className="opponent-card" aria-live="polite">
+        <ZoomableProjectImage key={picked.origin} src={picked.shot} alt={`A hand against the ${picked.origin}`} fallbackSrc="https://placehold.co/1280x720/181c26/3e7cb1?text=Parallax+Poker" />
+        <Stack gap={6} p="md">
+          <Text className="mono-title" size="lg" lh={1.3}>
+            {picked.name}
+          </Text>
+          <Text className="fighter-level">{picked.origin}</Text>
+          <Text size="sm" c="dimmed" lh={1.6} mih="3.2em">
+            {picked.text}
+          </Text>
+        </Stack>
+      </Box>
+    </div>
+  );
+}
+
+function HeroImage({ className }: { className: string }) {
+  return (
+    <Box className={className} style={{ overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}>
+      <ZoomableProjectImage src={ppKing} alt="A hand of poker against the King" fallbackSrc="https://placehold.co/1280x720/181c26/3e7cb1?text=Parallax+Poker" />
+    </Box>
+  );
+}
 
 export function ParallaxPoker() {
   return (
     <Container size="lg" py={60}>
-      <SimpleGrid cols={{ base: 1, md: 2 }} spacing={36} mb={40} style={{ alignItems: 'start' }}>
+      <SimpleGrid cols={{ base: 1, md: 2 }} spacing={36} mb={40} style={{ alignItems: 'center' }}>
         <Stack gap="md">
-          <Text
-            size="sm"
-            c="dimmed"
-            className="project-tech-line-desktop"
-            style={{ fontFamily: 'var(--mantine-font-family-monospace)', letterSpacing: '0.04em' }}
-          >
-            {techStack.join(' · ').toUpperCase()}
-          </Text>
+          <div className="project-tech-line-desktop"><TechLine items={techStack} /></div>
 
           <Title order={1} className="page-title">
             Parallax Poker
           </Title>
 
-          <Text
-            size="sm"
-            c="dimmed"
-            className="project-tech-line-mobile"
-            style={{ fontFamily: 'var(--mantine-font-family-monospace)', letterSpacing: '0.04em' }}
-          >
-            {techStack.join(' · ').toUpperCase()}
+          <div className="project-tech-line-mobile"><TechLine items={techStack} /></div>
+
+          <HeroImage className="fd-hero-image-mobile" />
+
+          <Text size="lg" c="dimmed" maw={720} lh={1.75} style={{ textWrap: 'pretty' }}>
+            A poker roguelite where the real game is reading the character across the table. Inspired by
+            Balatro and Poker Night at the Inventory.
           </Text>
 
-          <Text size="lg" c="dimmed" maw={720} lh={1.75}>
-            A character-driven poker roguelite inspired by Balatro and Poker Night at the Inventory.
-            I built it to be readable, fair, and replayable without hiding the math. It's still in
-            active development, with a Steam release planned down the line.
-          </Text>
+          <Box p="md" maw={720} style={{ border: '1px solid var(--highlight)', background: 'var(--surface)' }}>
+            <Text className="mono-title" c="var(--highlight)" lh={1.3} mb={6}>
+              Work in progress
+            </Text>
+            <Text size="sm" lh={1.7}>
+              This game is still being made, and what you see here may change. More is coming soon, and
+              I&rsquo;ll post updates on this page. A Steam release is planned down the line.
+            </Text>
+          </Box>
         </Stack>
 
-        <Box
-          p={0}
-          style={{
-            overflow: 'hidden',
-            border: '1px solid var(--line)',
-            background: 'var(--surface)',
-          }}
-        >
-          <ZoomableProjectImage src={ppKing} alt="Parallax Poker boss opponent" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Parallax+Poker" />
-        </Box>
+        <HeroImage className="fd-hero-image-desktop" />
       </SimpleGrid>
 
-      <Box
-        className="case-proof-strip"
-        mb={56}
-        py={18}
-        style={{
-          borderTop: '1px solid var(--line)',
-          borderBottom: '1px solid var(--line)',
-        }}
+      <ProjectSection
+        title="What is Parallax Poker?"
+        intro="Poker against characters, not just cards. Each one bets, bluffs, and talks in their own way, and it is up to you to work them out."
       >
-        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing={0} style={{ alignItems: 'stretch' }}>
-          {proofPoints.map((point, index) => (
-            <Box
-              className="case-proof-item"
-              key={point.label}
-              pr={{ base: 0, sm: 20 }}
-              pl={{ base: 0, sm: index === 0 ? 0 : 20 }}
-              py={{ base: index === 0 ? 0 : 14, sm: 0 }}
-            >
-              <Text size="sm" c="dimmed" mb={6}>
-                {point.label}
-              </Text>
-              <Title order={3} style={{ lineHeight: 1.05 }}>
-                {point.value}
-              </Title>
-            </Box>
-          ))}
-        </SimpleGrid>
-      </Box>
+        <ProjectOverview items={overview} />
+      </ProjectSection>
 
-      <Stack gap={4} mb={20}>
-        <Title order={2}>
-          Depth you can verify
-        </Title>
-        <Text size="sm" c="dimmed" maw={920} lh={1.7}>
-          The interesting part here is not just that the game has AI. It is that each layer was built
-          to be testable, tunable, and fair before it was made flashy.
-        </Text>
-      </Stack>
-
-      <Box
-        mb={56}
-        style={{
-          borderTop: '1px solid var(--line)',
-        }}
+      <ProjectSection
+        title="Know who you are playing"
+        intro="The tables get harder from green to red to blue. Pick an opponent to see how they play. Names and outfits are random every run, and every time you open this page."
       >
-        {highlights.map((item, index) => (
-          <Box
-            key={item.title}
-            py={22}
-            style={{
-              borderBottom: index < highlights.length - 1 ? '1px solid var(--line)' : 'none',
-            }}
-          >
-            <Group align="flex-start" gap={18} wrap="nowrap">
-              <Box
-                style={{
-                  width: 38,
-                  height: 38,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'var(--surface-raised)',
-                  border: '1px solid var(--line)',
-                  color: 'var(--accent)',
-                  flex: '0 0 auto',
-                }}
-              >
-                <item.icon size={18} />
-              </Box>
-              <Box>
-                <Text fw={700} mb={4}>
-                  {item.title}
-                </Text>
-                <Text size="sm" c="dimmed" lh={1.7}>
-                  {item.text}
-                </Text>
-              </Box>
-            </Group>
-          </Box>
-        ))}
-      </Box>
+        <Opponents />
+      </ProjectSection>
 
-      <Box
-        mb={56}
-        style={{
-          borderTop: '1px solid var(--line)',
-          borderBottom: '1px solid var(--line)',
-        }}
+      <ProjectSection
+        title="Fair before flashy"
+        intro="I made sure the rules and the opponents held up before making any of it look good."
       >
-        <Box py={22}>
-          <Text size="sm" c="dimmed" mb={18}>
-            Opponent identity
-          </Text>
-          <SimpleGrid cols={{ base: 1, md: 2 }} spacing={20}>
-            {identityBlocks.map((block, index) => (
-              <Box
-                key={block.title}
-                className="parallax-identity-item"
-                style={{
-                  padding: '0 12px 20px 0',
-                  borderRight: index % 2 === 0 ? '1px solid var(--line)' : 'none',
-                  borderBottom: index < 2 ? '1px solid var(--line)' : 'none',
-                }}
-              >
-                <Title order={3} style={{ marginBottom: 8 }}>
-                  {block.title}
-                </Title>
-                <Text size="sm" c="dimmed" lh={1.7}>
-                  {block.text}
-                </Text>
-              </Box>
-            ))}
-          </SimpleGrid>
-        </Box>
-      </Box>
-
-      <Box mb={24}>
-        <Title order={2}>
-          Distinct personalities
-        </Title>
-        <Text size="sm" c="dimmed" maw={720} lh={1.7}>
-          The cast is ordered as a difficulty curve, from easier Green Circuit opponents to harder Red
-          and Blue tiers, so the roster doubles as progression.
-        </Text>
-      </Box>
-
-      <ProjectScreenshotGrid itemCount={gallery.length} baseColumns={1} smallColumns={2} spacing="lg">
-        {gallery.map((shot, index) => (
-          <Box
-            key={shot.label}
-            style={{
-              overflow: 'hidden',
-              border: '1px solid var(--line)',
-              background: 'var(--surface)',
-            }}
-          >
-            <ZoomableProjectImage src={shot.src} alt={shot.label} fallbackSrc="https://placehold.co/600x400/181c26/3e7cb1?text=Project" />
-            <Stack gap={6} p="md">
-              <Group justify="space-between" align="flex-start" gap="md">
-                <Box>
-                  <Text size="sm" c="dimmed" mb={2}>
-                    {shot.archetype}
-                  </Text>
-                  <Text fw={700}>{shot.label}</Text>
-                </Box>
-                <Text
-                  size="sm"
-                  c="dimmed"
-                  style={{ fontFamily: 'var(--mantine-font-family-monospace)' }}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </Text>
-              </Group>
-              <Text size="sm" c="dimmed" lh={1.6}>
-                {shot.behavior}
-              </Text>
-            </Stack>
-          </Box>
-        ))}
-      </ProjectScreenshotGrid>
+        <ProjectOverview items={underTheTable} />
+      </ProjectSection>
 
       <Group justify="center" mt={48}>
         <Button

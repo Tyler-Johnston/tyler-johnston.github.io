@@ -25,7 +25,7 @@ export const projects: Project[] = [
     imagePosition: 'top',
     projectUrl: '/projects/flashcard-dungeon',
     liveUrl: 'https://flashcarddungeon.com/',
-    techStack: ['Angular', 'TypeScript', 'IndexedDB', 'Supabase'],
+    techStack: ['Angular', 'TypeScript', 'IndexedDB', 'Supabase', 'PostgreSQL'],
     category: 'webDev',
     featured: true,
   },

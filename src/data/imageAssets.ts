@@ -5,6 +5,15 @@ import headshot from '../../images/tyler-johnston-headshot.jpg';
 import grad from '../../images/grad.jpeg';
 
 // Parallax Poker characters
+import ppLooksKing from '../../images/parallax_poker/looksKing.webp';
+import ppLooksOldWizard from '../../images/parallax_poker/looksOldWizard.webp';
+import ppLooksBoyWizard from '../../images/parallax_poker/looksBoyWizard.webp';
+import ppLooksAryll from '../../images/parallax_poker/looksAryll.webp';
+import ppLooksAkalite from '../../images/parallax_poker/looksAkalite.webp';
+import ppLooksPrincess from '../../images/parallax_poker/looksPrincess.webp';
+import ppLooksCowboy from '../../images/parallax_poker/looksCowboy.webp';
+import ppLooksSteve from '../../images/parallax_poker/looksSteve.webp';
+import ppLooksMalandro from '../../images/parallax_poker/looksMalandro.webp';
 import ppKing from '../../images/parallax_poker/ppKing.webp';
 import ppPrincess from '../../images/parallax_poker/ppPrincess.webp';
 import ppCowboy from '../../images/parallax_poker/ppCowboy.webp';
@@ -172,6 +181,15 @@ import facialExpression from '../../images/other_projects/facial-expression-reco
 export {
   headshot,
   grad,
+  ppLooksKing,
+  ppLooksOldWizard,
+  ppLooksBoyWizard,
+  ppLooksAryll,
+  ppLooksAkalite,
+  ppLooksPrincess,
+  ppLooksCowboy,
+  ppLooksSteve,
+  ppLooksMalandro,
   ppKing,
   ppOldWizard,
   ppBoyWizard,

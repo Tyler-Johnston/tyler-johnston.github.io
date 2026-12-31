@@ -22,6 +22,8 @@ import {
   IconPlayerPlayFilled,
   IconVolume,
 } from '@tabler/icons-react';
+import { projects } from '../../data/projects';
+import { cardMeanings, cardWords, type CardLanguage, type CardWord } from '../../data/cardWords';
 import { Link } from 'react-router-dom';
 import {
   fdBattleHero,
@@ -167,9 +169,11 @@ import {
   fdFighterOldWizard,
   fdFighterAkalite,
 } from '../../data/imageAssets';
+import { ProjectOverview, ProjectSection, TechLine } from '../../components/ui/ProjectSection';
 import { ZoomableProjectImage } from '../../components/ui/ZoomableProjectImage';
 
-const techStack = ['Angular', 'TypeScript', 'IndexedDB', 'Supabase', 'PostgreSQL'];
+// The same tags as the project card.
+const techStack = projects.find((project) => project.id === 'flashcard-dungeon')?.techStack ?? [];
 
 // When each answer in battle_hero.mp4 is on screen, until the next question. Pausing then
 // goes back to just before that answer was picked, where the clip has a keyframe.
@@ -210,11 +214,15 @@ const bestiaryStory = [
   { src: fdBestiaryFighters, smooth: true, title: 'Mastered', text: 'Beat it with each of your nine fighters.' },
 ];
 
+const overviewIcon = (src: string) => (
+  <img src={src} alt="" width={48} height={48} style={{ flex: 'none', imageRendering: 'pixelated' }} />
+);
+
 const overview = [
-  { icon: fdOverviewPlay, name: 'Play', text: 'Right answers strike enemies and mistakes cost you health. Game modes include typing, matching, listening, and boss battles.' },
-  { icon: fdOverviewCollect, name: 'Collect', text: 'Choose your route through connected rooms, fill your bestiary, unlock fighters, and earn gold for new dungeons, outfits, and gear.' },
-  { icon: fdOverviewStudy, name: 'Study', text: 'Make your own cards or import them from Anki. Courses are planned for major world languages, science, humanities, and technology.' },
-  { icon: fdOverviewTools, name: 'Tools', text: 'Free text-to-speech for major world languages, notes linked to your decks, and stats on your habits and goals.' },
+  { icon: overviewIcon(fdOverviewPlay), name: 'Play', text: 'Right answers strike enemies and mistakes cost you health. Game modes include typing, matching, listening, and boss battles.' },
+  { icon: overviewIcon(fdOverviewCollect), name: 'Collect', text: 'Choose your route through connected rooms, fill your bestiary, unlock fighters, and earn gold for new dungeons, outfits, and gear.' },
+  { icon: overviewIcon(fdOverviewStudy), name: 'Study', text: 'Make your own cards or import them from Anki. Courses are planned for major world languages, science, humanities, and technology.' },
+  { icon: overviewIcon(fdOverviewTools), name: 'Tools', text: 'Free text-to-speech for major world languages, notes linked to your decks, and stats on your habits and goals.' },
 ];
 
 interface Enemy {
@@ -392,7 +400,7 @@ const plannedCourses: SpriteItem[] = [
 interface Voice {
   flag: string;
   name: string;
-  lang: string;
+  lang: CardLanguage;
   /** "Good morning" in this language. */
   phrase: string;
   /** The app's own text-to-speech clip, and the loudness of each 28th of it. Missing means coming soon. */
@@ -517,7 +525,7 @@ const voices: Voice[] = [
 interface IconPack {
   name: string;
   /** Three example cards, shown when the pack is picked. */
-  cards: { icon: string; front: string; back: string }[];
+  cards: { icon: string; word: CardWord }[];
   /** Joins the three card icons on the pack's button. */
   extraIcon: string;
 }
@@ -526,18 +534,18 @@ const freeIconPacks: IconPack[] = [
   {
     name: 'Game Icons',
     cards: [
-      { icon: fdIconKey, front: 'a chave', back: 'the key' },
-      { icon: fdIconBook, front: 'o livro', back: 'the book' },
-      { icon: fdIconCat, front: 'o gato', back: 'the cat' },
+      { icon: fdIconKey, word: 'key' },
+      { icon: fdIconBook, word: 'book' },
+      { icon: fdIconCat, word: 'cat' },
     ],
     extraIcon: fdIconCrown,
   },
   {
     name: 'RPG Icons',
     cards: [
-      { icon: fdRpgBackpack, front: 'a mochila', back: 'the backpack' },
-      { icon: fdRpgLetter, front: 'a carta', back: 'the letter' },
-      { icon: fdRpgCoins, front: 'as moedas', back: 'the coins' },
+      { icon: fdRpgBackpack, word: 'backpack' },
+      { icon: fdRpgLetter, word: 'letter' },
+      { icon: fdRpgCoins, word: 'coins' },
     ],
     extraIcon: fdGoldSword,
   },
@@ -547,45 +555,45 @@ const goldIconPacks: IconPack[] = [
   {
     name: 'Emojis',
     cards: [
-      { icon: fdEmojiHeart, front: 'o coração', back: 'the heart' },
-      { icon: fdEmojiFire, front: 'o fogo', back: 'the fire' },
-      { icon: fdEmojiSkull, front: 'a caveira', back: 'the skull' },
+      { icon: fdEmojiHeart, word: 'heart' },
+      { icon: fdEmojiFire, word: 'fire' },
+      { icon: fdEmojiSkull, word: 'skull' },
     ],
     extraIcon: fdEmojiSunglasses,
   },
   {
     name: 'Farming',
     cards: [
-      { icon: fdFarmingCarrot, front: 'a cenoura', back: 'the carrot' },
-      { icon: fdFarmingApple, front: 'a maçã', back: 'the apple' },
-      { icon: fdFarmingCorn, front: 'o milho', back: 'the corn' },
+      { icon: fdFarmingCarrot, word: 'carrot' },
+      { icon: fdFarmingApple, word: 'apple' },
+      { icon: fdFarmingCorn, word: 'corn' },
     ],
     extraIcon: fdFarmingWatermelon,
   },
   {
     name: 'Planets',
     cards: [
-      { icon: fdPlanetJupiter, front: 'Júpiter', back: 'Jupiter' },
-      { icon: fdPlanetEarth, front: 'a Terra', back: 'Earth' },
-      { icon: fdPlanetMars, front: 'Marte', back: 'Mars' },
+      { icon: fdPlanetJupiter, word: 'jupiter' },
+      { icon: fdPlanetEarth, word: 'earth' },
+      { icon: fdPlanetMars, word: 'mars' },
     ],
     extraIcon: fdPlanetSaturn,
   },
   {
     name: 'Retro',
     cards: [
-      { icon: fdRetroPhone, front: 'o telemóvel', back: 'the phone' },
-      { icon: fdRetroLaptop, front: 'o portátil', back: 'the laptop' },
-      { icon: fdRetroCamera, front: 'a câmara', back: 'the camera' },
+      { icon: fdRetroPhone, word: 'phone' },
+      { icon: fdRetroLaptop, word: 'laptop' },
+      { icon: fdRetroCamera, word: 'camera' },
     ],
     extraIcon: fdRetroMac,
   },
   {
     name: 'Flags',
     cards: [
-      { icon: fdFlagJapanCircle, front: 'o Japão', back: 'Japan' },
-      { icon: fdFlagBrazilHeart, front: 'o Brasil', back: 'Brazil' },
-      { icon: fdFlagFranceRectangle, front: 'a França', back: 'France' },
+      { icon: fdFlagJapanCircle, word: 'japan' },
+      { icon: fdFlagBrazilHeart, word: 'brazil' },
+      { icon: fdFlagFranceRectangle, word: 'france' },
     ],
     extraIcon: fdFlagKoreaSquare,
   },
@@ -625,26 +633,6 @@ const fighters = [
   { src: fdFighterOldWizard, name: 'Old Wizard', level: 32, perk: '+15% damage, 2× shiny chance' },
   { src: fdFighterAkalite, name: 'Akalite', level: 40, perk: '4× shiny chance' },
 ];
-
-function Overview() {
-  return (
-    <SimpleGrid component="ul" cols={{ base: 1, sm: 2 }} spacing={48} verticalSpacing={32} m={0} p={0} style={{ listStyle: 'none', alignItems: 'start' }}>
-      {overview.map((item) => (
-        <Flex component="li" key={item.name} gap={18} align="center">
-          <img src={item.icon} alt="" width={48} height={48} style={{ flex: 'none', imageRendering: 'pixelated' }} />
-          <div>
-            <Text className="mono-title" size="lg" lh={1.3} mb={6}>
-              {item.name}
-            </Text>
-            <Text size="sm" c="dimmed" lh={1.7}>
-              {item.text}
-            </Text>
-          </div>
-        </Flex>
-      ))}
-    </SimpleGrid>
-  );
-}
 
 function LandmarkRow({ name, first = false, children }: { name: string; first?: boolean; children: ReactNode }) {
   return (
@@ -1064,9 +1052,8 @@ function CoursePath() {
   );
 }
 
-function Voices() {
+function Voices({ voice, onPick }: { voice: Voice; onPick: (voice: Voice) => void }) {
   const audio = useRef<HTMLAudioElement>(null);
-  const [voice, setVoice] = useState(voices[0]);
   const [playing, setPlaying] = useState<string | null>(null);
 
   const play = ({ sample }: Voice) => {
@@ -1120,7 +1107,7 @@ function Voices() {
             aria-pressed={option === voice}
             title={option.name}
             onClick={() => {
-              setVoice(option);
+              onPick(option);
               play(option);
             }}
           >
@@ -1132,7 +1119,7 @@ function Voices() {
   );
 }
 
-function IconPacks() {
+function IconPacks({ lang }: { lang: CardLanguage }) {
   const [picked, setPicked] = useState(freeIconPacks[0]);
 
   const packButtons = (title: string, packs: IconPack[]) => (
@@ -1159,10 +1146,10 @@ function IconPacks() {
     <div className="study-split picture-split">
       <ul className="picture-cards" aria-live="polite" aria-label={`Example cards with ${picked.name}`}>
         {picked.cards.map((card) => (
-          <li key={card.front}>
+          <li key={card.word}>
             <img src={card.icon} alt="" width={48} height={48} />
-            <span lang="pt">{card.front}</span>
-            <span>{card.back}</span>
+            <span lang={lang}>{cardWords[lang][card.word]}</span>
+            <span>{cardMeanings[card.word]}</span>
           </li>
         ))}
       </ul>
@@ -1171,6 +1158,22 @@ function IconPacks() {
         {packButtons('More packs to unlock with gold', goldIconPacks)}
       </div>
     </div>
+  );
+}
+
+/** The voice picker and the icon packs, whose example cards follow the picked language. */
+function WordTools() {
+  const [voice, setVoice] = useState(voices[0]);
+
+  return (
+    <>
+      <StudyPart title="Listen as you learn" intro="Free text-to-speech reads your cards aloud. Pick a flag to hear good morning in that language. Native Portuguese recordings and adding your own audio are coming soon.">
+        <Voices voice={voice} onPick={setVoice} />
+      </StudyPart>
+      <StudyPart title="Picture it" intro="Add an icon to a card, deck, or note as a quick visual cue. Pick a pack to see it on a few cards, in the language you chose above.">
+        <IconPacks lang={voice.lang} />
+      </StudyPart>
+    </>
   );
 }
 
@@ -1325,7 +1328,7 @@ function ArcadeRow() {
           <img src={fdAncientDragon} alt="" loading="lazy" />
         </ComingSoonArt>
         <CardCaption icon={fdModeBossBattle} label="Boss Battle">
-          Rapid rounds against a boss.
+          Fight a boss through rapid microgames made for its dungeon.
         </CardCaption>
       </li>
       {[1, 2, 3].map((slot) => (
@@ -1344,35 +1347,6 @@ function ArcadeRow() {
   );
 }
 
-function Section({ title, intro, icon, children }: { title: string; intro: string; icon?: string; children: ReactNode }) {
-  return (
-    <Box component="section" style={{ borderTop: '1px solid var(--line)' }} pt={56} mb={64}>
-      <Stack gap={12} mb={36}>
-        <div className="section-heading" style={{ marginBottom: 0 }}>
-          <Group gap={14} wrap="nowrap">
-            {icon && <img src={icon} alt="" width={32} height={32} style={{ flex: 'none', imageRendering: 'pixelated' }} />}
-            <Title order={2}>{title}</Title>
-          </Group>
-        </div>
-        <Text c="dimmed" maw={720} lh={1.7}>
-          {intro}
-        </Text>
-      </Stack>
-      {children}
-    </Box>
-  );
-}
-
-function TechLine() {
-  return (
-    <Group component="ul" className="tech-list" gap="4px 16px" style={{ fontSize: 14 }}>
-      {techStack.map((tech) => (
-        <li key={tech}>{tech}</li>
-      ))}
-    </Group>
-  );
-}
-
 export function FlashcardDungeon() {
   return (
     <Container size="lg" py={60}>
@@ -1380,13 +1354,13 @@ export function FlashcardDungeon() {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <Stack gap="md">
-              <div className="project-tech-line-desktop"><TechLine /></div>
+              <div className="project-tech-line-desktop"><TechLine items={techStack} /></div>
 
               <Title order={1} className="page-title">
                 Flashcard Dungeon
               </Title>
 
-              <div className="project-tech-line-mobile"><TechLine /></div>
+              <div className="project-tech-line-mobile"><TechLine items={techStack} /></div>
 
               <Box
                 className="fd-hero-image-mobile"
@@ -1432,14 +1406,14 @@ export function FlashcardDungeon() {
         </Box>
       </SimpleGrid>
 
-      <Section
+      <ProjectSection
         title="What is Flashcard Dungeon?"
         intro="A flashcard app you play as a dungeon crawler. It uses FSRS, a scheduler you may know from Anki, to bring each card back just before you forget it. The game makes you want to show up."
       >
-        <Overview />
-      </Section>
+        <ProjectOverview items={overview} />
+      </ProjectSection>
 
-      <Section
+      <ProjectSection
         icon={fdOverviewPlay}
         title="Every card is a fight"
         intro="Modes come in three groups, and the color of your health bar tells you which one you are in. Lose all your health and the run ends."
@@ -1467,9 +1441,9 @@ export function FlashcardDungeon() {
             <ArcadeRow />
           </BattleGroup>
         </Stack>
-      </Section>
+      </ProjectSection>
 
-      <Section
+      <ProjectSection
         icon={fdOverviewCollect}
         title="A reason to come back"
         intro="Every run gets you closer to something: a new enemy, a new fighter, or enough gold for a new dungeon."
@@ -1480,9 +1454,9 @@ export function FlashcardDungeon() {
           <FighterProgression />
           <Gold />
         </Stack>
-      </Section>
+      </ProjectSection>
 
-      <Section
+      <ProjectSection
         icon={fdOverviewStudy}
         title="Less time on what you know"
         intro="Bring anything you want to learn, and spend your time on the cards you are about to forget."
@@ -1529,20 +1503,15 @@ export function FlashcardDungeon() {
             </div>
           </StudyPart>
         </Stack>
-      </Section>
+      </ProjectSection>
 
-      <Section
+      <ProjectSection
         icon={fdOverviewTools}
         title="More than the cards"
         intro="Hear your words, keep notes beside them, and see whether the habit is sticking."
       >
         <Stack gap={64}>
-          <StudyPart title="Listen as you learn" intro="Free text-to-speech reads your cards aloud. Pick a flag to hear good morning in that language. Native Portuguese recordings and adding your own audio are coming soon.">
-            <Voices />
-          </StudyPart>
-          <StudyPart title="Picture it" intro="Add an icon to a card, deck, or note as a quick visual cue. Pick a pack to see it on a few cards.">
-            <IconPacks />
-          </StudyPart>
+          <WordTools />
           <StudyPart title="Keep a notebook" intro="Some things need more room than a flashcard.">
             <div className="study-split">
               <IconRows items={noteTools} />
@@ -1556,7 +1525,7 @@ export function FlashcardDungeon() {
             </div>
           </StudyPart>
         </Stack>
-      </Section>
+      </ProjectSection>
 
       <Text size="xs" c="dimmed" lh={1.7}>
         Monster sprites adapted from{' '}
