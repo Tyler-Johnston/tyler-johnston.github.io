@@ -1,7 +1,12 @@
 # /// script
 # dependencies = ["reportlab==4.2.5"]
 # ///
-"""Builds the one-page CV. Run: uv run scripts/build_cv.py [output.pdf]"""
+"""Builds the one-page CV. Run: uv run scripts/build_cv.py [output.pdf]
+
+The public copy has no phone number. For a private copy, set CV_PHONE and write it outside this repo:
+CV_PHONE="..." uv run scripts/build_cv.py ~/Documents/cv-private.pdf
+"""
+import os
 import sys
 
 from reportlab.lib.pagesizes import letter
@@ -14,7 +19,7 @@ REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
 
 CONTACT = [
     ("Portugal", None),
-    ("", None),
+    *([(os.environ["CV_PHONE"], None)] if os.environ.get("CV_PHONE") else []),
     ("contact.tylerjohnston@proton.me", "mailto:contact.tylerjohnston@proton.me"),
     ("tyler-johnston.github.io", "https://tyler-johnston.github.io"),
     ("linkedin.com/in/tylerjohnstonn", "https://linkedin.com/in/tylerjohnstonn"),
