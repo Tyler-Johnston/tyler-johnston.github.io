@@ -677,7 +677,7 @@ function Route() {
         </div>
         <Box className="route-map" style={{ overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}>
           {dungeon.map ? (
-            <ZoomableProjectImage src={dungeon.map} alt={`Map of ${dungeon.name}, with three paths to choose from`} fallbackSrc="https://placehold.co/600x610/181c26/3e7cb1?text=Project" />
+            <ZoomableProjectImage ratio="1190 / 1210" src={dungeon.map} alt={`Map of ${dungeon.name}, with three paths to choose from`} fallbackSrc="https://placehold.co/600x610/181c26/3e7cb1?text=Project" />
           ) : (
             <div className="map-soon">
               <img src={dungeon.icon} alt="" width={96} height={96} />
@@ -734,11 +734,11 @@ function FighterProgression() {
           >
             <Box w={{ base: '100%', md: 176 }} style={{ flex: '0 0 auto' }}>
               <img
+                loading="lazy"
                 src={fighter.src}
                 alt=""
                 width={720}
                 height={540}
-                loading="lazy"
                 style={{ display: 'block', width: '100%', height: 'auto' }}
               />
             </Box>
@@ -789,7 +789,7 @@ function Bestiary() {
       <ol className="bestiary-story">
         {bestiaryStory.map((step) => (
           <li key={step.title}>
-            <img src={step.src} alt="" loading="lazy" style={step.smooth ? { imageRendering: 'auto' } : undefined} />
+            <img loading="lazy" src={step.src} alt="" style={step.smooth ? { imageRendering: 'auto' } : undefined} />
             <div>
               <Text className="mono-title" lh={1.3} mb={4}>
                 {step.title}
@@ -810,8 +810,8 @@ function Bestiary() {
         {dungeons.map((dungeon) => (
           <li key={dungeon.name}>
             <Group gap={10} wrap="nowrap" className="dungeon-pair">
-              <img className="sprite-pair" src={dungeon.enemy.src} alt={dungeon.enemy.name} loading="lazy" />
-              <img className="sprite-pair" src={dungeon.shiny} alt={`Shiny ${dungeon.enemy.name}`} loading="lazy" />
+              <img loading="lazy" className="sprite-pair" src={dungeon.enemy.src} alt={dungeon.enemy.name} />
+              <img loading="lazy" className="sprite-pair" src={dungeon.shiny} alt={`Shiny ${dungeon.enemy.name}`} />
             </Group>
             <div>
               <Text className="mono-title" lh={1.3} mb={4}>
@@ -835,7 +835,7 @@ function GoldList({ items }: { items: SpriteItem[] }) {
         <li key={item.name}>
           <span className="gold-list-icons">
             {item.icons.map((icon) => (
-              <img key={icon} src={icon} alt="" loading="lazy" />
+              <img loading="lazy" key={icon} src={icon} alt="" />
             ))}
           </span>
           <Box style={{ flex: 1, minWidth: 0 }}>
@@ -909,7 +909,7 @@ function IconRows({ items }: { items: SpriteItem[] }) {
     <Stack component="ul" gap={22} m={0} p={0} style={{ listStyle: 'none' }}>
       {items.map((item) => (
         <Group component="li" key={item.name} gap={18} wrap="nowrap">
-          <img className="gold-icon" src={item.icons[0]} alt="" loading="lazy" style={{ flex: 'none' }} />
+          <img loading="lazy" className="gold-icon" src={item.icons[0]} alt="" style={{ flex: 'none' }} />
           <Box>
             <Text className="mono-title" lh={1.3} mb={2}>
               {item.name}
@@ -1111,7 +1111,7 @@ function Voices({ voice, onPick }: { voice: Voice; onPick: (voice: Voice) => voi
               play(option);
             }}
           >
-            <img src={option.flag} alt="" width={54} height={45} loading="lazy" />
+            <img loading="lazy" src={option.flag} alt="" width={54} height={45} />
           </button>
         ))}
       </div>
@@ -1132,7 +1132,7 @@ function IconPacks({ lang }: { lang: CardLanguage }) {
           <button key={pack.name} type="button" aria-pressed={pack === picked} onClick={() => setPicked(pack)}>
             <span className="icon-pack">
               {[...pack.cards.map((card) => card.icon), pack.extraIcon].map((icon) => (
-                <img key={icon} src={icon} alt="" loading="lazy" />
+                <img loading="lazy" key={icon} src={icon} alt="" />
               ))}
             </span>
             {pack.name}
@@ -1247,7 +1247,7 @@ function CardCaption({ icon, label, children }: { icon?: string; label: string; 
 function ShotCard({ shot }: { shot: Shot }) {
   return (
     <Box h="100%" style={{ overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}>
-      <ZoomableProjectImage src={shot.src} alt={shot.label} fallbackSrc="https://placehold.co/600x726/181c26/3e7cb1?text=Project" />
+      <ZoomableProjectImage ratio="1488 / 1800" src={shot.src} alt={shot.label} fallbackSrc="https://placehold.co/600x726/181c26/3e7cb1?text=Project" />
       <CardCaption icon={shot.icon} label={shot.label}>{shot.note}</CardCaption>
     </Box>
   );
@@ -1325,7 +1325,7 @@ function ArcadeRow() {
     <ul className="arcade-row">
       <li>
         <ComingSoonArt>
-          <img src={fdAncientDragon} alt="" loading="lazy" />
+          <img loading="lazy" src={fdAncientDragon} alt="" />
         </ComingSoonArt>
         <CardCaption icon={fdModeBossBattle} label="Boss Battle">
           Fight a boss through rapid microgames made for its dungeon.
@@ -1370,7 +1370,7 @@ export function FlashcardDungeon() {
                   background: 'var(--surface)',
                 }}
               >
-                <ZoomableProjectImage src={fdBattleHero} clipSrc={fdBattleHeroClip} clipPauseSkips={heroAnswers} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
+                <ZoomableProjectImage eager ratio="1360 / 1490" src={fdBattleHero} clipSrc={fdBattleHeroClip} clipPauseSkips={heroAnswers} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
               </Box>
 
               <Text size="lg" c="dimmed" maw={720} lh={1.75} style={{ textWrap: 'pretty' }}>
@@ -1408,7 +1408,7 @@ export function FlashcardDungeon() {
             background: 'var(--surface)',
           }}
         >
-          <ZoomableProjectImage src={fdBattleHero} clipSrc={fdBattleHeroClip} clipPauseSkips={heroAnswers} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
+          <ZoomableProjectImage eager ratio="1360 / 1490" src={fdBattleHero} clipSrc={fdBattleHeroClip} clipPauseSkips={heroAnswers} alt="Flashcard Dungeon multiple choice battle" fallbackSrc="https://placehold.co/1200x780/181c26/3e7cb1?text=Flashcard+Dungeon" />
         </Box>
       </SimpleGrid>
 

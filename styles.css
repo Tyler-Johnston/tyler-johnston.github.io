@@ -1105,12 +1105,6 @@ a {
   image-rendering: pixelated;
 }
 
-/* Holds the screenshot's space while it loads, so switching opponents never moves the page. */
-.opponent-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-}
-
 .opponent-card {
   overflow: hidden;
   border: 1px solid var(--line);

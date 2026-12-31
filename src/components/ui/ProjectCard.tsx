@@ -1,3 +1,4 @@
+import { renderLazyImage } from './lazyImage';
 import { Card, Image, Text, Group, Stack } from '@mantine/core';
 import { Project } from '../../data/projects';
 import { TextLink } from './TextLink';
@@ -26,6 +27,7 @@ export function ProjectCard({ project, large = false }: ProjectCardProps) {
             src={project.imageUrl}
             h={large ? { base: 210, sm: 240, md: 310 } : 180}
             alt={project.title}
+            renderRoot={renderLazyImage}
             fallbackSrc="https://placehold.co/400x180/181c26/3e7cb1?text=Project"
             style={{ objectPosition: project.imagePosition ?? 'center' }}
           />

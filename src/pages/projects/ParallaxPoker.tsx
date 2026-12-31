@@ -215,7 +215,7 @@ function Opponents() {
         ))}
       </Stack>
       <Box className="opponent-card" aria-live="polite">
-        <ZoomableProjectImage key={picked.origin} src={picked.shot} alt={`A hand against the ${picked.origin}`} fallbackSrc="https://placehold.co/1280x720/181c26/3e7cb1?text=Parallax+Poker" />
+        <ZoomableProjectImage key={picked.origin} ratio="16 / 9" src={picked.shot} alt={`A hand against the ${picked.origin}`} fallbackSrc="https://placehold.co/1280x720/181c26/3e7cb1?text=Parallax+Poker" />
         <Stack gap={6} p="md">
           <Text className="mono-title" size="lg" lh={1.3}>
             {picked.name}
@@ -233,7 +233,7 @@ function Opponents() {
 function HeroImage({ className }: { className: string }) {
   return (
     <Box className={className} style={{ overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}>
-      <ZoomableProjectImage src={ppKing} alt="A hand of poker against the King" fallbackSrc="https://placehold.co/1280x720/181c26/3e7cb1?text=Parallax+Poker" />
+      <ZoomableProjectImage eager ratio="16 / 9" src={ppKing} alt="A hand of poker against the King" fallbackSrc="https://placehold.co/1280x720/181c26/3e7cb1?text=Parallax+Poker" />
     </Box>
   );
 }

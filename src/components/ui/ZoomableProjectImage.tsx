@@ -2,6 +2,7 @@ import { Image, Modal, UnstyledButton } from '@mantine/core';
 import { useState } from 'react';
 import { useDisclosure } from '@mantine/hooks';
 import { IconZoomIn } from '@tabler/icons-react';
+import { renderLazyImage } from './lazyImage';
 import { ClipErrorBoundary } from './ClipErrorBoundary';
 import { LoopingClip, type PauseSkip } from './LoopingClip';
 
@@ -9,6 +10,10 @@ interface ZoomableProjectImageProps {
   src: string;
   alt: string;
   fallbackSrc: string;
+  /** Width / height. Holds the image's space until it loads, so nothing below it moves. */
+  ratio: string;
+  /** Load right away; for images at the top of a page. Others wait until they are near the screen. */
+  eager?: boolean;
   height?: number;
   imagePosition?: string;
   /** A looping video to show in place of the image, which becomes its still and its fallback. */
@@ -17,7 +22,7 @@ interface ZoomableProjectImageProps {
 }
 
 /** A self-contained screenshot trigger and full-size viewer for project pages. */
-export function ZoomableProjectImage({ src, alt, fallbackSrc, height, imagePosition, clipSrc, clipPauseSkips }: ZoomableProjectImageProps) {
+export function ZoomableProjectImage({ src, alt, fallbackSrc, ratio, eager, height, imagePosition, clipSrc, clipPauseSkips }: ZoomableProjectImageProps) {
   const [clipFailed, setClipFailed] = useState(false);
   const clip = clipFailed ? undefined : clipSrc;
   const showStill = () => setClipFailed(true);
@@ -43,7 +48,8 @@ export function ZoomableProjectImage({ src, alt, fallbackSrc, height, imagePosit
               fallbackSrc={fallbackSrc}
               height={height}
               fit={height ? 'contain' : undefined}
-              style={height ? { objectPosition: imagePosition ?? 'center' } : undefined}
+              renderRoot={eager ? undefined : renderLazyImage}
+              style={height ? { objectPosition: imagePosition ?? 'center' } : { aspectRatio: ratio }}
             />
           )}
           <span className="project-image-trigger__hint" aria-hidden="true"><IconZoomIn size={18} /></span>

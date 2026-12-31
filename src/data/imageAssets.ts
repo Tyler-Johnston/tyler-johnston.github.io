@@ -1,8 +1,8 @@
 // Vite-processed image assets — imported as bundled URLs
 
 // Site
-import headshot from '../../images/tyler-johnston-headshot.jpg';
-import grad from '../../images/grad.jpeg';
+import headshot from '../../images/tyler-johnston-headshot.webp';
+import grad from '../../images/grad.webp';
 
 // Parallax Poker characters
 import ppLooksKing from '../../images/parallax_poker/looksKing.webp';
