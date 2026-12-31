@@ -18,7 +18,6 @@ SIZE, LINE = 9.2, 10.8
 REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
 
 CONTACT = [
-    ("Portugal", None),
     *([(os.environ["CV_PHONE"], None)] if os.environ.get("CV_PHONE") else []),
     ("contact.tylerjohnston@proton.me", "mailto:contact.tylerjohnston@proton.me"),
     ("tyler-johnston.github.io", "https://tyler-johnston.github.io"),
