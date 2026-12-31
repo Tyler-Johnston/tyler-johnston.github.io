@@ -85,8 +85,9 @@ import fdDungeonHollow from '../../images/flashcard_dungeon/dungeons/hollow.webp
 import fdDungeonDrain from '../../images/flashcard_dungeon/dungeons/drain.webp';
 import fdGoldStreak from '../../images/flashcard_dungeon/gold/streak.webp';
 import fdGoldSword from '../../images/flashcard_dungeon/gold/sword.webp';
-import fdGoldChestplate from '../../images/flashcard_dungeon/gold/chestplate.webp';
-import fdGoldBoots from '../../images/flashcard_dungeon/gold/boots.webp';
+import fdDrainSword from '../../images/flashcard_dungeon/gold/sword_drain.webp';
+import fdDrainChestplate from '../../images/flashcard_dungeon/gold/chestplate_drain.webp';
+import fdDrainBoots from '../../images/flashcard_dungeon/gold/boots_drain.webp';
 import fdGoldPouch from '../../images/flashcard_dungeon/gold/pouch.webp';
 import fdGoldOutfit1 from '../../images/flashcard_dungeon/gold/outfit_1.webp';
 import fdGoldOutfit2 from '../../images/flashcard_dungeon/gold/outfit_2.webp';
@@ -96,12 +97,12 @@ import fdGoldHumanities from '../../images/flashcard_dungeon/gold/humanities.web
 import fdGoldTechnology from '../../images/flashcard_dungeon/gold/technology.webp';
 import fdStudyWrite from '../../images/flashcard_dungeon/study/write.webp';
 import fdStudyPaste from '../../images/flashcard_dungeon/study/paste.webp';
-import fdStudyAnki from '../../images/flashcard_dungeon/study/anki.webp';
 import fdStudyFile from '../../images/flashcard_dungeon/study/file.webp';
 import fdStudyLanguages from '../../images/flashcard_dungeon/study/languages.webp';
 import fdToolLink from '../../images/flashcard_dungeon/tools/link.webp';
 import fdToolShare from '../../images/flashcard_dungeon/tools/share.webp';
 import fdToolGoal from '../../images/flashcard_dungeon/tools/goal.webp';
+import fdToolPace from '../../images/flashcard_dungeon/tools/pace.webp';
 import fdToolTune from '../../images/flashcard_dungeon/tools/tune.webp';
 import fdFlagMexican from '../../images/flashcard_dungeon/flags/mexican.webp';
 import fdFlagBrazilian from '../../images/flashcard_dungeon/flags/brazilian.webp';
@@ -259,8 +260,9 @@ export {
   fdDungeonDrain,
   fdGoldStreak,
   fdGoldSword,
-  fdGoldChestplate,
-  fdGoldBoots,
+  fdDrainSword,
+  fdDrainChestplate,
+  fdDrainBoots,
   fdGoldPouch,
   fdGoldOutfit1,
   fdGoldOutfit2,
@@ -270,12 +272,12 @@ export {
   fdGoldTechnology,
   fdStudyWrite,
   fdStudyPaste,
-  fdStudyAnki,
   fdStudyFile,
   fdStudyLanguages,
   fdToolLink,
   fdToolShare,
   fdToolGoal,
+  fdToolPace,
   fdToolTune,
   fdFlagMexican,
   fdFlagBrazilian,

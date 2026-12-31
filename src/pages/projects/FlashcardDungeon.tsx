@@ -81,8 +81,9 @@ import {
   fdDungeonDrain,
   fdGoldStreak,
   fdGoldSword,
-  fdGoldChestplate,
-  fdGoldBoots,
+  fdDrainSword,
+  fdDrainChestplate,
+  fdDrainBoots,
   fdGoldPouch,
   fdGoldOutfit1,
   fdGoldOutfit2,
@@ -92,12 +93,12 @@ import {
   fdGoldTechnology,
   fdStudyWrite,
   fdStudyPaste,
-  fdStudyAnki,
   fdStudyFile,
   fdStudyLanguages,
   fdToolLink,
   fdToolShare,
   fdToolGoal,
+  fdToolPace,
   fdToolTune,
   fdFlagMexican,
   fdFlagBrazilian,
@@ -346,7 +347,7 @@ interface SpriteItem {
 const goldEarned: SpriteItem[] = [
   { icons: [fdGoldStreak], name: 'Keep your streak', text: 'Play one run today.' },
   { icons: [fdModeMultipleChoice], name: 'Try a mode', text: 'Play the one picked for the day.' },
-  { icons: [fdGoldSword], name: 'Hunt an enemy', text: 'Track down and beat the day\u2019s target.' },
+  { icons: [fdDrainSword], name: 'Hunt an enemy', text: 'Track down and beat the day\u2019s target.' },
   { icons: [fdGoldPouch], name: 'Achievements', text: 'Like spotting five shinies or studying 30 days in a row.' },
   { icons: [fdModeBossBattle], name: 'Arcade rewards', label: 'Coming soon', text: 'Win gold in Arcade modes.' },
 ];
@@ -356,14 +357,14 @@ const goldSpent: SpriteItem[] = [
   { icons: [fdGoldScience, fdGoldHumanities, fdGoldTechnology], name: 'Roadmaps', text: 'A guided course on a new subject, like World Geography.' },
   { icons: [fdDungeonLabyrinth, fdDungeonHollow, fdDungeonDrain], name: 'Dungeons', text: 'A new place to explore, with its own enemies and boss.' },
   { icons: [fdGoldOutfit1, fdGoldOutfit2, fdGoldOutfit3], name: 'Outfits', text: 'New colors to mix and match, like Malandro\u2019s suit and hat trim.' },
-  { icons: [fdGoldSword, fdGoldChestplate, fdGoldBoots], name: 'Gear', text: 'A boost for one run: more damage, XP, defense, or luck.' },
+  { icons: [fdDrainSword, fdDrainChestplate, fdDrainBoots], name: 'Gear', text: 'A boost for one run: more damage, XP, defense, or luck.' },
   { icons: [fdEmojiSunglasses, fdPlanetJupiter, fdRetroMac], name: 'Icon packs', text: 'Themed sets, like emojis, planets, or retro tech.' },
 ];
 
 const cardSources: SpriteItem[] = [
   { icons: [fdStudyWrite], name: 'Write them', text: 'A prompt on the front, its answer on the back.' },
   { icons: [fdStudyPaste], name: 'Paste a list', text: 'One card per line.' },
-  { icons: [fdStudyAnki], name: 'Move from Anki', text: 'Import the text of your decks, cloze cards included.' },
+  { icons: [fdRpgBackpack], name: 'Move from Anki', text: 'Import the text of your decks, cloze cards included.' },
   { icons: [fdStudyFile], name: 'Open a file', text: 'Excel, CSV, JSON, or plain text.' },
 ];
 
@@ -607,7 +608,7 @@ const noteTools: SpriteItem[] = [
 
 const habitTools: SpriteItem[] = [
   { icons: [fdToolGoal], name: 'Weekly goal', text: 'Choose how many days a week to study.' },
-  { icons: [fdGoldBoots], name: 'Daily pace', text: 'From a casual 10 minutes to an intense 40.' },
+  { icons: [fdToolPace], name: 'Daily pace', text: 'From a casual 10 minutes to an intense 40.' },
   { icons: [fdStudyPaste], name: 'Upcoming reviews', text: 'See what is due over the next 30 days.' },
   { icons: [fdToolTune], name: 'Tuned to you', text: 'Fit the schedule to your own review history.' },
 ];
