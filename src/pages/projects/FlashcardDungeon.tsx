@@ -169,7 +169,7 @@ import {
   fdFighterOldWizard,
   fdFighterAkalite,
 } from '../../data/imageAssets';
-import { ProjectOverview, ProjectSection, TechLine } from '../../components/ui/ProjectSection';
+import { ProjectOverview, ProjectSection, TechLine, WorkInProgress } from '../../components/ui/ProjectSection';
 import { ZoomableProjectImage } from '../../components/ui/ZoomableProjectImage';
 
 // The same tags as the project card.
@@ -1392,6 +1392,12 @@ export function FlashcardDungeon() {
               </Group>
             </Stack>
           </div>
+          <Box mt="md">
+            <WorkInProgress>
+              You can play it today, and I&rsquo;m still building it. More is coming soon, and I&rsquo;ll
+              post updates on this page. iOS and Android releases are planned down the line.
+            </WorkInProgress>
+          </Box>
         </div>
 
         <Box

@@ -51,3 +51,17 @@ export function TechLine({ items }: { items: string[] }) {
     </Group>
   );
 }
+
+/** Tells visitors the project is unfinished, and what is planned. */
+export function WorkInProgress({ children }: { children: ReactNode }) {
+  return (
+    <Box p="md" maw={720} style={{ border: '1px solid var(--highlight)', background: 'var(--surface)' }}>
+      <Text className="mono-title" c="var(--highlight)" lh={1.3} mb={6}>
+        Work in progress
+      </Text>
+      <Text size="sm" lh={1.7}>
+        {children}
+      </Text>
+    </Box>
+  );
+}

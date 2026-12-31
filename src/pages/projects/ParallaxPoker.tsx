@@ -33,7 +33,7 @@ import {
   ppLooksAkalite,
 } from '../../data/imageAssets';
 import { projects } from '../../data/projects';
-import { ProjectOverview, ProjectSection, TechLine } from '../../components/ui/ProjectSection';
+import { ProjectOverview, ProjectSection, TechLine, WorkInProgress } from '../../components/ui/ProjectSection';
 import { ZoomableProjectImage } from '../../components/ui/ZoomableProjectImage';
 
 // The same tags as the project card.
@@ -258,15 +258,10 @@ export function ParallaxPoker() {
             Balatro and Poker Night at the Inventory.
           </Text>
 
-          <Box p="md" maw={720} style={{ border: '1px solid var(--highlight)', background: 'var(--surface)' }}>
-            <Text className="mono-title" c="var(--highlight)" lh={1.3} mb={6}>
-              Work in progress
-            </Text>
-            <Text size="sm" lh={1.7}>
-              This game is still being made, and what you see here may change. More is coming soon, and
-              I&rsquo;ll post updates on this page. A Steam release is planned down the line.
-            </Text>
-          </Box>
+          <WorkInProgress>
+            This game is still being made, and what you see here may change. More is coming soon, and
+            I&rsquo;ll post updates on this page. A Steam release is planned down the line.
+          </WorkInProgress>
         </Stack>
 
         <HeroImage className="fd-hero-image-desktop" />
