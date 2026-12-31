@@ -6,6 +6,7 @@ const titles: Record<string, string> = {
   '/projects': 'Projects | Tyler Johnston',
   '/projects/parallax-poker': 'Parallax Poker | Tyler Johnston',
   '/projects/flashcard-dungeon': 'Flashcard Dungeon | Tyler Johnston',
+  '/projects/multiplayer-snake': 'Multiplayer Snake | Tyler Johnston',
   '/experience': 'Experience | Tyler Johnston',
   '/about': 'About | Tyler Johnston',
 };

@@ -21,6 +21,7 @@ const PAGE_POSITIONS: Record<string, number> = {
   '/projects': 0.75,
   '/projects/flashcard-dungeon': 1.5,
   '/projects/parallax-poker': 2.25,
+  '/projects/multiplayer-snake': 2.6,
   '/experience': 3,
   '/about': 3.75,
 };

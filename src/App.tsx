@@ -13,6 +13,7 @@ import { Projects } from './pages/Projects';
 import { About } from './pages/About';
 import { Experience } from './pages/Experience';
 import { FlashcardDungeon } from './pages/projects/FlashcardDungeon';
+import { MultiplayerSnake } from './pages/projects/MultiplayerSnake';
 import { ParallaxPoker } from './pages/projects/ParallaxPoker';
 import { theme } from './theme/theme';
 
@@ -41,6 +42,7 @@ function PageTrackerWrapper() {
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/parallax-poker" element={<ParallaxPoker />} />
               <Route path="/projects/flashcard-dungeon" element={<FlashcardDungeon />} />
+              <Route path="/projects/multiplayer-snake" element={<MultiplayerSnake />} />
               <Route path="/experience" element={<Experience />} />
               <Route path="/about" element={<About />} />
               {/* Legacy redirects */}

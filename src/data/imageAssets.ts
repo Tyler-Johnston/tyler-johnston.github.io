@@ -169,11 +169,18 @@ import fdFighterKing from '../../images/flashcard_dungeon/fighters/king.webp';
 import fdFighterOldWizard from '../../images/flashcard_dungeon/fighters/old_wizard.webp';
 import fdFighterAkalite from '../../images/flashcard_dungeon/fighters/akalite.webp';
 
+// Multiplayer Snake
+import msCard from '../../images/multiplayer_snake/card.webp';
+import msGameplay from '../../images/multiplayer_snake/gameplay.webp';
+import msGameplayClip from '../../images/multiplayer_snake/gameplay.mp4';
+import msMenu from '../../images/multiplayer_snake/menu.webp';
+import msBurst from '../../images/multiplayer_snake/burst.webp';
+import msGameOver from '../../images/multiplayer_snake/game_over.webp';
+
 // Other projects
 import blockbuilder from '../../images/other_projects/blockbuilder.webp';
 import aws from '../../images/other_projects/aws-widget-requests-thumbnail.svg';
 import vinyltracker from '../../images/other_projects/vinyltracker.webp';
-import snakegame from '../../images/other_projects/snakegame.webp';
 import absentee from '../../images/other_projects/absentee-analysis-thumbnail.svg';
 import jobMarket from '../../images/other_projects/utah-programmer-job-market-analysis-thumbnail.svg';
 import bees from '../../images/other_projects/beehive-weight-prediction-thumbnail.svg';
@@ -346,7 +353,12 @@ export {
   blockbuilder,
   aws,
   vinyltracker,
-  snakegame,
+  msCard,
+  msGameplay,
+  msGameplayClip,
+  msMenu,
+  msBurst,
+  msGameOver,
   absentee,
   jobMarket,
   bees,

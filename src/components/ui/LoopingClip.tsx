@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { UnstyledButton } from '@mantine/core';
-import { IconPlayerPauseFilled, IconPlayerPlayFilled } from '@tabler/icons-react';
+import { IconPlayerPauseFilled, IconPlayerPlayFilled, IconVolume, IconVolumeOff } from '@tabler/icons-react';
 
 export interface PauseSkip {
   from: number;
@@ -20,16 +20,19 @@ interface LoopingClipProps {
   ratio: string;
   /** Busy moments, in seconds: pausing inside one jumps to the calm frame at `to`. */
   pauseSkips?: readonly PauseSkip[];
+  /** The clip has sound: adds a button to turn it on. */
+  hasSound?: boolean;
   /** The browser cannot load or play the clip. */
   onError: () => void;
   style?: CSSProperties;
 }
 
-/** A silent looping clip with a pause button. It plays only while on screen. */
-export function LoopingClip({ src, still, alt, ratio, pauseSkips = [], onError, style }: LoopingClipProps) {
+/** A looping clip with a pause button. It starts silent, and plays only while on screen. */
+export function LoopingClip({ src, still, alt, ratio, pauseSkips = [], hasSound = false, onError, style }: LoopingClipProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [soundOn, setSoundOn] = useState(false);
 
   // Chrome on macOS can hand a bare video to the display hardware, which tints it blue
   // depending on scroll position. Painting the frames on a canvas keeps the colors right.
@@ -91,11 +94,16 @@ export function LoopingClip({ src, still, alt, ratio, pauseSkips = [], onError, 
     }
   };
 
+  const toggleSound = () => {
+    if (!soundOn) setPlaying(true);
+    setSoundOn(!soundOn);
+  };
+
   const Icon = playing ? IconPlayerPauseFilled : IconPlayerPlayFilled;
 
   return (
     <div className="looping-clip" style={style}>
-      <video ref={videoRef} src={src} poster={still} aria-label={alt} style={{ aspectRatio: ratio }} muted loop playsInline preload="none" onError={onError} />
+      <video ref={videoRef} src={src} poster={still} aria-label={alt} style={{ aspectRatio: ratio }} muted={!soundOn} loop playsInline preload="none" onError={onError} />
       <canvas ref={canvasRef} aria-hidden="true" />
       <UnstyledButton
         className="looping-clip__toggle"
@@ -104,6 +112,12 @@ export function LoopingClip({ src, still, alt, ratio, pauseSkips = [], onError, 
       >
         <Icon size={14} aria-hidden="true" />
       </UnstyledButton>
+      {hasSound && (
+        <UnstyledButton className="looping-clip__sound" onClick={toggleSound}>
+          {soundOn ? <IconVolume size={16} aria-hidden="true" /> : <IconVolumeOff size={16} aria-hidden="true" />}
+          {soundOn ? 'Turn sound off' : 'Turn sound on'}
+        </UnstyledButton>
+      )}
     </div>
   );
 }

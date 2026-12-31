@@ -70,6 +70,11 @@ h3,
   line-height: 1.02;
 }
 
+/* For a word too long to fit beside the hero image at full size. */
+.page-title.page-title--long {
+  font-size: clamp(2.25rem, 6.6vw, 5.25rem);
+}
+
 /* Page transition: the real text is hidden while its ASCII version is painted
    on the canvas above it. See components/layout/PageTransition.tsx. */
 .ascii-text-hidden {
@@ -410,6 +415,30 @@ a {
   content: '';
 }
 
+.looping-clip__sound {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(232, 234, 240, 0.38);
+  border-radius: 16px;
+  background: rgba(16, 19, 26, 0.82);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.looping-clip__sound::after {
+  position: absolute;
+  inset: -6px;
+  content: '';
+}
+
+.looping-clip__sound:focus-visible,
 .looping-clip__toggle:focus-visible {
   outline: 2px solid var(--accent-hover);
   outline-offset: 2px;
@@ -1706,5 +1735,131 @@ a {
   .about-photo {
     order: -1;
     max-width: 560px;
+  }
+}
+
+/* Multiplayer Snake: the client and server, with the messages between them. */
+.net {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.net-box {
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.net-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.net-messages {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+  text-align: center;
+}
+
+.net-arrow {
+  display: block;
+  margin: 0 auto;
+  color: var(--highlight);
+}
+
+.net-shared {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 8px 20px;
+  align-items: center;
+}
+
+.net-box .part-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.part-list li {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Fills the top of its card, over the padding. */
+.parts-banner {
+  position: relative;
+  margin: -24px -24px 20px;
+}
+
+.parts-banner canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+  image-rendering: pixelated;
+}
+
+/* Beside the card's title, clear of the art. */
+.parts-banner .looping-clip__toggle {
+  top: calc(100% + 14px);
+  right: 24px;
+  bottom: auto;
+  left: auto;
+}
+
+.lag-arena {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.lag-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 420px);
+  justify-content: start;
+  gap: 20px 32px;
+  align-items: center;
+}
+
+.lag-controls > button {
+  justify-self: start;
+}
+
+@media (max-width: 767px) {
+  .net,
+  .net-shared,
+  .lag-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The boxes stack, so the messages run down and up side by side. */
+  .net-messages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .net-messages > div {
+    text-wrap: balance;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .net-arrow {
+    order: -1;
+    transform: rotate(90deg);
   }
 }

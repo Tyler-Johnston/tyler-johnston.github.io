@@ -1,4 +1,4 @@
-import { fdBattleHero, absentee, aws, vinyltracker, snakegame, jobMarket, bees, facialExpression, ppKing } from './imageAssets';
+import { fdBattleHero, absentee, aws, vinyltracker, jobMarket, bees, facialExpression, ppKing, msCard } from './imageAssets';
 
 export type ProjectCategory = 'webDev' | 'gameDev' | 'dataAnalytics' | 'machineLearning';
 
@@ -75,9 +75,9 @@ export const projects: Project[] = [
     id: 'multiplayer-snake',
     title: 'Multiplayer Snake',
     description:
-      'A competitive multiplayer Snake game built on a multithreaded message-queue server and ECS architecture.',
-    imageUrl: snakegame,
-    projectUrl: 'https://github.com/Tyler-Johnston/Multiplayer-Snake-Game',
+      'Real-time Snake for many players, with a server that settles every crash and movement that feels instant despite lag.',
+    imageUrl: msCard,
+    projectUrl: '/projects/multiplayer-snake',
     techStack: ['C#', '.NET', 'MonoGame', 'ECS'],
     category: 'gameDev',
   },
