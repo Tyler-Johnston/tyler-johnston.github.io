@@ -129,7 +129,8 @@ a {
 }
 
 .site-button.site-button:is([data-variant='filled'], .mantine-Button-root:not([data-variant])):not(:hover),
-.site-button.site-button[aria-selected='true'] {
+.site-button.site-button[aria-selected='true'],
+.site-button.site-button[aria-pressed='true']:not(:hover) {
   --site-button-bg: var(--text);
   --site-button-border: var(--text);
   --site-button-text: var(--ink);
@@ -466,6 +467,1049 @@ a {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Three screenshots side by side. Phones show one at a time, picked by name or by swiping. */
+.shot-row,
+.arcade-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shot-tabs {
+  display: none;
+}
+
+.arcade-row li {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* The same shape as the battle screenshots. */
+.arcade-art {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1488 / 1800;
+  border-bottom: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.arcade-art img {
+  max-width: calc(100% - 24px);
+  height: 96px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.arcade-art p {
+  margin: 0;
+}
+
+.arcade-unknown {
+  color: var(--line-strong);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 72px;
+  line-height: 96px;
+}
+
+@media (max-width: 991px) {
+  .shot-row,
+  .arcade-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .arcade-row {
+    gap: 12px;
+  }
+
+  .shot-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .shot-tab {
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .shot-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .shot-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shot-row > li {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* A tapped button keeps its hover color on touch screens, which would mark the wrong tab after a swipe. */
+@media (hover: none) {
+  .shot-tab.site-button.site-button:hover {
+    --site-button-bg: var(--ink);
+    --site-button-border: var(--line-strong);
+    --site-button-text: var(--text);
+  }
+
+  .shot-tab.site-button.site-button[aria-pressed='true']:hover {
+    --site-button-bg: var(--text);
+    --site-button-border: var(--text);
+    --site-button-text: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-row {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dungeon switcher above the map: one row, two by two on phones. */
+/* Buttons, then the map beside its landmarks; one column on phones. */
+.route-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.dungeon-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .route-layout {
+    grid-template-columns: 41% minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .dungeon-tabs {
+    grid-column: 1 / -1;
+  }
+}
+
+/* On desktop the buttons fill the space above the landmarks, and the pair is centered on the page. */
+@media (min-width: 992px) {
+  .route-layout {
+    grid-template: auto 1fr / 454px 420px;
+    justify-content: center;
+    gap: 20px 64px;
+  }
+
+  .route-map {
+    grid-row: 1 / -1;
+  }
+
+  .route-layout .dungeon-tabs {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.dungeon-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  font-size: 14px;
+}
+
+.dungeon-tab img,
+.map-soon img,
+.landmark-enemy,
+.landmark-boss {
+  image-rendering: pixelated;
+}
+
+/* Same shape as the Bastion's map, so switching dungeons does not move the page. */
+.map-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  aspect-ratio: 1190 / 1210;
+  background:
+    linear-gradient(var(--surface) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--surface) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--ink);
+  color: var(--text-dim);
+}
+
+.landmark-enemy {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.landmark-boss {
+  width: auto;
+  height: 60px;
+}
+
+@media (max-width: 767px) {
+  .dungeon-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dungeon-tab {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+/* One enemy's way through the bestiary: a row joined by arrows, a plain list on phones. */
+.bestiary-story {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Four columns that line up with .bestiary-story, two on phones. */
+.sprite-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sprite-pair {
+  width: 88px;
+  min-width: 0;
+  height: 88px;
+  object-fit: contain;
+  object-position: left bottom;
+  image-rendering: pixelated;
+}
+
+.bestiary-story li {
+  position: relative;
+}
+
+.bestiary-story img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 14px;
+  object-fit: contain;
+  object-position: left bottom;
+  image-rendering: pixelated;
+}
+
+.bestiary-story li + li::before {
+  content: '→' / '';
+  position: absolute;
+  top: 44px;
+  left: -28px;
+  transform: translateX(-50%);
+  color: var(--highlight);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 20px;
+}
+
+/* A list beside a picture; the picture goes underneath on phones. */
+.study-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+  align-items: center;
+}
+
+.list-to-card {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  align-items: center;
+}
+
+.pasted-list {
+  color: var(--text-dim);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: -0.02em;
+}
+
+/* Two more cards peek out from behind the top one. */
+.flashcard,
+.example-note {
+  box-shadow: 7px 7px 0 -1px var(--surface), 7px 7px 0 0 var(--line), 14px 14px 0 -1px var(--surface), 14px 14px 0 0 var(--line);
+}
+
+.flashcard {
+  display: grid;
+  flex: none;
+  margin-right: 14px;
+  width: 176px;
+  height: 208px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 18px;
+}
+
+.flashcard span {
+  display: grid;
+  place-items: center;
+}
+
+.flashcard span + span {
+  margin: 0 16px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--highlight);
+}
+
+.card-hops {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hop,
+.miss {
+  fill: none;
+  stroke: var(--highlight);
+  stroke-width: 2.5;
+}
+
+.miss {
+  stroke: #e0736b;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.hop-head {
+  fill: var(--highlight);
+}
+
+.miss-head {
+  fill: #e0736b;
+}
+
+.hop-wait {
+  fill: var(--text);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.hop-card rect {
+  fill: var(--surface);
+  stroke: #2f9e5b;
+  stroke-width: 1.5;
+}
+
+.hop-card path {
+  fill: none;
+  stroke: #46b974;
+  stroke-width: 3;
+}
+
+.hop-card-open rect {
+  stroke: var(--highlight);
+}
+
+.hop-card text {
+  fill: var(--highlight);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 20px;
+}
+
+.voices {
+  display: grid;
+  gap: 20px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.voice {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.voice-play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.voice-play:disabled {
+  background: var(--surface-raised);
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.voice-text {
+  flex: none;
+  width: 172px;
+}
+
+.voice-phrase {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 24px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.voice-name {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.voice-wave {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  align-items: center;
+  min-width: 0;
+  height: 72px;
+}
+
+.voice-wave span {
+  flex: 1;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+
+.voice-playing .voice-wave span {
+  background: var(--highlight);
+}
+
+.voice-wave p {
+  margin: 0 0 0 auto;
+}
+
+.voice-flags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.voice-flags button {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.voice-flags button:hover {
+  border-color: var(--line-strong);
+}
+
+.voice-flags button[aria-pressed='true'] {
+  border-color: var(--highlight);
+  background: var(--surface);
+}
+
+.voice-flags img {
+  image-rendering: pixelated;
+}
+
+.voice-soon img {
+  opacity: 0.4;
+}
+
+.voice-soon:hover img,
+.voice-soon[aria-pressed='true'] img {
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .voice {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .voice-text {
+    flex: 1 1 140px;
+    width: auto;
+  }
+
+  .voice-wave {
+    flex-basis: 100%;
+    height: 56px;
+  }
+
+  .voice-flags button {
+    height: 60px;
+  }
+}
+
+.picture-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picture-cards li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 180px;
+  padding: 20px 4px;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.picture-cards img {
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin-bottom: 16px;
+}
+
+.picture-cards span + span {
+  margin-top: 2px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .picture-cards li {
+    min-height: 232px;
+  }
+}
+
+.icon-sets {
+  display: grid;
+  gap: 24px;
+}
+
+.icon-packs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 10px;
+}
+
+.icon-packs button {
+  padding: 14px 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.icon-packs button:hover {
+  border-color: var(--line-strong);
+}
+
+.icon-packs button[aria-pressed='true'] {
+  border-color: var(--highlight);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Four icons in a square, or in a row when only two packs share the width. */
+.icon-pack {
+  display: grid;
+  grid-template-columns: repeat(2, 28px);
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.icon-packs button:first-child:nth-last-child(2) .icon-pack,
+.icon-packs button:first-child:nth-last-child(2) + button .icon-pack {
+  grid-template-columns: repeat(4, 28px);
+}
+
+.icon-pack img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 991px) {
+  .icon-packs {
+    gap: 6px;
+  }
+
+  .icon-packs button {
+    padding: 10px 2px 8px;
+    font-size: 12px;
+  }
+
+  .icon-pack {
+    grid-template-columns: repeat(2, 20px);
+    gap: 4px;
+  }
+
+  .icon-pack img {
+    width: 100%;
+    height: 24px;
+  }
+}
+
+.gold-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+}
+
+.gold-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gold-list li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 95px;
+  padding: 14px 0;
+}
+
+.gold-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.gold-list .fighter-level {
+  flex: none;
+  text-align: right;
+}
+
+.gold-list-icons {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.gold-list-icons img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 991px) {
+  .gold-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .gold-list li {
+    min-height: 0;
+  }
+
+  .gold-list-icons img + img {
+    display: none;
+  }
+}
+
+.example-note {
+  /* Leaves room for the 14px stack behind it. */
+  width: min(100% - 28px, 320px);
+  margin: 0 auto 14px;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.example-note-link {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.example-note-link img {
+  image-rendering: pixelated;
+}
+
+.example-weeks {
+  display: grid;
+  grid-template-columns: auto repeat(7, 44px) auto;
+  gap: 8px;
+  align-items: center;
+  justify-content: start;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .habit-split .example-weeks {
+    grid-template-columns: auto repeat(7, 32px) auto;
+    gap: 8px 6px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .habit-split {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+/* Starts the list where the 320px note card above it starts: that card is centered in the same column. */
+@media (min-width: 992px) {
+  .list-right > :last-child {
+    margin-left: calc(50% - 160px) !important;
+  }
+}
+
+.example-weekday {
+  text-align: center;
+}
+
+.example-day {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.example-weeks > :nth-child(9n + 1) {
+  padding-right: 12px;
+}
+
+.example-total {
+  padding-left: 12px;
+  font-family: var(--mantine-font-family-monospace);
+  letter-spacing: -0.02em;
+}
+
+.example-total-reached {
+  color: var(--highlight);
+}
+
+.example-day-studied {
+  border-color: #2f9e5b;
+  background: var(--surface);
+  color: #46b974;
+}
+
+.card-hops-tall {
+  max-width: 244px;
+  margin: 0 auto;
+}
+
+.card-hops-tall .hop {
+  stroke-width: 2;
+}
+
+.card-hops-tall .miss {
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.card-hops-tall .hop-wait {
+  font-size: 14px;
+}
+
+.card-hops-tall .hop-card text {
+  font-size: 14px;
+}
+
+.course-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.course-line path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.course-path {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-path li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  line-height: 48px;
+}
+
+.course-node {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-dim);
+}
+
+.course-path li:last-child .course-node {
+  border-color: var(--highlight);
+  color: var(--highlight);
+}
+
+/* Centered columns, with each arrow in the middle of the gap between two of them. */
+@media (min-width: 768px) {
+  .bestiary-story li,
+  .dungeon-steps li {
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .bestiary-story img {
+    margin-inline: auto;
+    object-position: center bottom;
+  }
+
+  .dungeon-pair {
+    justify-content: center;
+  }
+
+  .dungeon-steps .sprite-pair {
+    object-position: center bottom;
+  }
+}
+
+/* Arrows lead from one dungeon to the next: across on wide screens, down on phones. */
+.dungeon-steps li {
+  position: relative;
+}
+
+.dungeon-pair {
+  margin-bottom: 14px;
+}
+
+.dungeon-steps li + li::before {
+  content: '→' / '';
+  position: absolute;
+  top: 32px;
+  left: -28px;
+  transform: translateX(-50%);
+  color: var(--highlight);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 20px;
+}
+
+@media (max-width: 991px) {
+  .sprite-columns.dungeon-steps {
+    column-gap: 36px;
+  }
+
+  .dungeon-steps li + li::before {
+    top: 24px;
+    left: -18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sprite-columns.dungeon-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .dungeon-steps li {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .dungeon-pair {
+    flex: none;
+    margin: 0;
+  }
+
+  .dungeon-steps li + li::before {
+    content: '↓' / '';
+    top: -36px;
+    left: 65px;
+  }
+}
+
+.gold-icon {
+  width: 48px;
+  min-width: 0;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 991px) {
+  .sprite-columns {
+    gap: 28px 24px;
+  }
+
+  .sprite-pair {
+    width: 72px;
+    height: 72px;
+  }
+
+  .gold-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 991px) {
+  .list-to-card {
+    gap: 12px;
+  }
+
+  .flashcard {
+    width: 128px;
+    height: 160px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .study-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example-weeks {
+    grid-template-columns: auto repeat(7, minmax(0, 1fr)) auto;
+    gap: 6px 4px;
+    font-size: 12px;
+  }
+
+  .example-weeks > :nth-child(9n + 1) {
+    padding-right: 4px;
+  }
+
+  .example-day {
+    height: 30px;
+  }
+
+  .example-total {
+    padding-left: 4px;
+  }
+
+  .pasted-list {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sprite-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sprite-pair {
+    width: 60px;
+    height: 64px;
+  }
+
+  .bestiary-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .bestiary-story li {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .bestiary-story img {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    margin: 0;
+    object-position: center;
+  }
+
+  .bestiary-story li + li::before {
+    content: '↓' / '';
+    top: -36px;
+    left: 40px;
+  }
+}
+
+/* A short sequence joined by arrows. Full-width rules are kept for the breaks between sections. */
+.step-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+.step-path li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.step-path svg {
+  flex: none;
+  color: var(--highlight);
+}
+
+.fighter-level {
+  color: var(--highlight);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  letter-spacing: -0.02em;
 }
 
 /* Label on the left, details on the right; stacked on phones. */
